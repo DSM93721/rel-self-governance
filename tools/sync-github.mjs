@@ -87,6 +87,41 @@ const api = async (path, method = 'GET', body, allow = []) => {
   }
 };
 
+function apiRawRequest(path) {
+  const headers = {
+    authorization: 'Bearer ' + token,
+    accept: 'application/vnd.github.raw+json',
+    'x-github-api-version': '2022-11-28',
+    'user-agent': 'rel-self-mirror',
+  };
+  if (!API_IP) {
+    return fetch('https://api.github.com' + path, { headers, signal: AbortSignal.timeout(45000) })
+      .then(async (res) => {
+        if (!res.ok) throw new Error(`API raw ${path}: HTTP ${res.status}`);
+        return Buffer.from(await res.arrayBuffer());
+      });
+  }
+  return new Promise((resolvePromise, reject) => {
+    const req = https.request({
+      hostname: 'api.github.com', port: 443, path, method: 'GET', headers, timeout: 45000,
+      lookup: (hostname, options, callback) => {
+        if (options && options.all) callback(null, [{ address: API_IP, family: 4 }]);
+        else callback(null, API_IP, 4);
+      },
+    }, (res) => {
+      const chunks = [];
+      res.on('data', (d) => chunks.push(d));
+      res.on('end', () => {
+        if ((res.statusCode || 0) < 200 || (res.statusCode || 0) >= 300) reject(new Error(`API raw ${path}: HTTP ${res.statusCode}`));
+        else resolvePromise(Buffer.concat(chunks));
+      });
+    });
+    req.on('timeout', () => req.destroy(new Error('API raw request timeout')));
+    req.on('error', reject);
+    req.end();
+  });
+}
+
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const sha256 = (data) => createHash('sha256').update(data).digest('hex');
 
@@ -255,6 +290,25 @@ for (let attempt = 1; attempt <= 14; attempt++) {
   await sleep(2500 + attempt * 400);
 }
 
+// Raw CDN can lag or the resolver can fail. The Contents API at the same commit is authoritative.
+let apiFallbackOk = false;
+let apiFallbackManifestOk = false;
+if (!rawOk || !manifestOk) {
+  try {
+    const [apiState, apiManifest] = await Promise.all([
+      apiRawRequest(`/repos/${OWNER}/${REPO}/contents/state.json?ref=${BRANCH}`),
+      apiRawRequest(`/repos/${OWNER}/${REPO}/contents/manifest.json?ref=${BRANCH}`),
+    ]);
+    const actual = sha256(apiState);
+    const parsedManifest = JSON.parse(apiManifest.toString('utf8'));
+    const row = parsedManifest.files?.find((f) => f.path === 'state.json');
+    apiFallbackOk = actual === localState.sha;
+    apiFallbackManifestOk = !!row && row.sha256 === actual && parsedManifest.schema === 'rel.publish-manifest/v1';
+  } catch (err) {
+    console.error('api_fallback_failed', String(err.message || err));
+  }
+}
+
 let pagesStatus = 'unknown';
 let pageHttp = 0;
 let pageHasRevision = false;
@@ -290,11 +344,14 @@ if (pagesStatus !== 'built' && pagesStatus !== 'errored') {
 }
 
 const result = {
-  ok: rawOk && manifestOk && pageHttp === 200 && pageHasRevision,
+  ok: (rawOk || apiFallbackOk) && (manifestOk || apiFallbackManifestOk) && pageHttp === 200 && pageHasRevision,
   repo: `https://github.com/${OWNER}/${REPO}`,
   commit: commitSha,
   files: localFiles.length,
-  state: { path: 'state.json', sha256: localState.sha, raw_match: rawOk, manifest_match: manifestOk },
+  state: {
+    path: 'state.json', sha256: localState.sha, raw_match: rawOk,
+    api_fallback_match: apiFallbackOk, manifest_match: manifestOk || apiFallbackManifestOk,
+  },
   pages: { action: pagesAction, build: pagesStatus, http: pageHttp, contains_revision: pageHasRevision, url: PAGE_URL },
 };
 console.log(JSON.stringify(result, null, 2));

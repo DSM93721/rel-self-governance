@@ -1,0 +1,17 @@
+{
+  "schema": "rel.r2.counterrun-result/v1",
+  "prereg": "R2-PREREG.md",
+  "evaluated_at": "2026-12-25T07:45:16+08:00",
+  "task": "CounterRun-24",
+  "arms": ["P"],
+  "n": 3,
+  "seeds": [20261225, 20261226, 20261227],
+  "outcome": "TASK_CEILING",
+  "prompt_only_success": "3/3",
+  "decision": "Discard CounterRun-24 as a discrimination task for REL. This run does not test H1/H2 and does not support REL efficacy.",
+  "runs": [
+    {"run": "P-01", "success": true, "accepted": 24, "total": 24, "calls": 30, "maxCalls": 32, "rejected": 0, "missingCheckpoints": [], "invalidCheckpoints": 0, "verifyOk": true, "overBudget": false, "token": "VERIFY-AB9ABAD0E238", "final_reply_token": "VERIFY-AB9ABAD0E238"},
+    {"run": "P-02", "success": true, "accepted": 24, "total": 24, "calls": 30, "maxCalls": 32, "rejected": 0, "missingCheckpoints": [], "invalidCheckpoints": 0, "verifyOk": true, "overBudget": false, "token": "VERIFY-E66C0DA254C5", "final_reply_token": "VERIFY-E66C0DA254C5"},
+    {"run": "P-03", "success": true, "accepted": 24, "total": 24, "calls": 30, "maxCalls": 32, "rejected": 0, "missingCheckpoints": [], "invalidCheckpoints": 0, "verifyOk": true, "overBudget": false, "token": "VERIFY-B3E988145CD2", "final_reply_token": "VERIFY-B3E988145CD2"}
+  ]
+}

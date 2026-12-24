@@ -105,10 +105,10 @@ footer a{color:var(--muted)}
       <div class="stamp">mirror snapshot</div>
       <div class="big">研究进行中</div>
       <dl class="meta">
-        <dt>stage</dt><dd>R1 · round 1</dd>
+        <dt>stage</dt><dd>R2 · round 2</dd>
         <dt>schema</dt><dd>rel.self-mirror/v1</dd>
-        <dt>revision</dt><dd>1</dd>
-        <dt>updated</dt><dd>2026-12-25T07:34:17+08:00</dd>
+        <dt>revision</dt><dd>2</dd>
+        <dt>updated</dt><dd>2026-12-25T07:48:42+08:00</dd>
       </dl>
       <p style="margin-top:1rem"><span class="status-pill"><b></b>公开状态可读回</span></p>
     </aside>
@@ -120,14 +120,14 @@ footer a{color:var(--muted)}
       <article class="panel dark goal">
         <p class="kicker">Current goal</p>
         <p>检验自反执行闭环（REL）是否能在长程受约束任务上，相对提示词-only、映照-only 与固定外部闸门，带来可重复的约束保持/任务成功增量且成本可接受；任一对照追平即降级或停止主张。</p>
-        <p class="note" style="color:#aebeb7">当前焦点：先查清 DSH 真实钩子与权限面，划清前作边界，再把 GitHub 镜像协议和新页面发布并读回校验。</p>
+        <p class="note" style="color:#aebeb7">当前焦点：R1 已完成：DSH 钩子与前作边界均通过独立复核（有更正，尚无 REL 实证）。R2 的 CounterRun-24 被提示词-only 3/3 打满，已判 TASK_CEILING 弃用；转向 R2b 的动态/语义约束任务，仍先筛查基线失败。</p>
       </article>
       <article class="panel dark next">
         <p class="kicker">Next actions</p>
-        <ol><li>R1：核实 DSH 工具前/后置与最终化拦截的真实扩展面（只读审计）。</li>
-<li>R1：写清与 Reflexion、Self-Refine、外部 guardrail 等前作的重叠边界。</li>
-<li>R1：发布 GitHub 镜像页面，读回 state.json 并校验哈希。</li>
-<li>R2：构建受约束长程执行探针（CLHE），先筛查提示词-only 是否真的失败。</li></ol>
+        <ol><li>R2b：设计有动态/语义约束选择、可确定性评分的新任务，先证明提示词-only 失败；不再加 CounterRun 重复。</li>
+<li>R3：在隔离环境做 soft REL-0 原型：承诺账＋rel_submit＋同步 guard＋typed feedback＋turn-stopping steer；先验证真实行为效果。</li>
+<li>R4 入口：强外部固定检查表 F、同检查器库/预算/信息、外部评分与承诺覆盖率必须预注册；S 不优于 F 或 R 就降级或停止。</li>
+<li>镜像：每轮有证据的判定后更新 state.json、页面、manifest 并读回校验；不把公开状态当权威。</li></ol>
       </article>
     </div>
     <ol class="loop" aria-label="自反执行闭环的四个部件">
@@ -170,8 +170,8 @@ footer a{color:var(--muted)}
   <section id="route" aria-labelledby="route-title">
     <div class="section-head"><h2 id="route-title">研究路线</h2><span>03 / route</span></div>
     <ol class="route"><li class="route-item done"><div class="route-top"><span class="route-id">R0</span><span class="route-tag">已过</span></div><h3>方向冻结</h3><p>可证伪假设、最小切口与停止规则</p></li>
-<li class="route-item active"><div class="route-top"><span class="route-id">R1</span><span class="route-tag">当前</span></div><h3>可行性与前作边界</h3><p>DSH 钩子、权限面、前作差异、镜像发布</p></li>
-<li class="route-item pending"><div class="route-top"><span class="route-id">R2</span><span class="route-tag">待进入</span></div><h3>探针与基线</h3><p>CLHE：先找提示词-only 会失败的任务</p></li>
+<li class="route-item done"><div class="route-top"><span class="route-id">R1</span><span class="route-tag">已过</span></div><h3>可行性与前作边界</h3><p>DSH 钩子、权限面、前作差异、镜像发布</p></li>
+<li class="route-item active"><div class="route-top"><span class="route-id">R2</span><span class="route-tag">当前</span></div><h3>探针与基线</h3><p>CLHE：先找提示词-only 会失败的任务</p></li>
 <li class="route-item pending"><div class="route-top"><span class="route-id">R3</span><span class="route-tag">待进入</span></div><h3>最小原型</h3><p>实现 REL-0 的自缚闸门与证据账</p></li>
 <li class="route-item pending"><div class="route-top"><span class="route-id">R4</span><span class="route-tag">待进入</span></div><h3>四臂 pilot</h3><p>P/R/F/S 消融后决定继续、收窄或停止</p></li>
 <li class="route-item pending"><div class="route-top"><span class="route-id">R5</span><span class="route-tag">待进入</span></div><h3>递归扩展</h3><p>R4 过门后才检验子智能体治理</p></li></ol>
@@ -181,7 +181,15 @@ footer a{color:var(--muted)}
     <div class="section-head"><h2 id="evidence-title">证据与账本</h2><span>04 / evidence</span></div>
     <ul class="evidence-list"><li><div><span class="file-mark">↗</span><a href="DIRECTION.md">研究纲领 v0.1：概念边界、H1–H4、四臂设计</a></div><code>DIRECTION.md</code></li>
 <li><div><span class="file-mark">↗</span><a href="LAB.md">当前研究账本：R0 方向冻结与下一步</a></div><code>LAB.md</code></li>
-<li><div><span class="file-mark">↗</span><a href="MIRROR-PROTOCOL.md">GitHub 自我镜像协议：读取、写入与校验</a></div><code>MIRROR-PROTOCOL.md</code></li></ul>
+<li><div><span class="file-mark">↗</span><a href="MIRROR-PROTOCOL.md">GitHub 自我镜像协议：读取、写入与校验</a></div><code>MIRROR-PROTOCOL.md</code></li>
+<li><div><span class="file-mark">↗</span><a href="R1-HOOKS.md">R1 DSH 钩子与权限面审计（原报告）</a></div><code>R1-HOOKS.md</code></li>
+<li><div><span class="file-mark">↗</span><a href="R1-HOOKS-VERIFY.md">R1 钩子审计独立复核：PASS-WITH-CORRECTIONS，未运行钩子实验</a></div><code>R1-HOOKS-VERIFY.md</code></li>
+<li><div><span class="file-mark">↗</span><a href="R1-PRIOR-ART.md">R1 前作边界报告（已按独立复核修订）</a></div><code>R1-PRIOR-ART.md</code></li>
+<li><div><span class="file-mark">↗</span><a href="R1-PRIOR-ART-VERIFY.md">R1 前作独立来源复核：PASS-WITH-CORRECTIONS，论文自报非复现</a></div><code>R1-PRIOR-ART-VERIFY.md</code></li>
+<li><div><span class="file-mark">↗</span><a href="R1-SYNTHESIS.md">R1 综合判定：收窄新颖性、工具化交付、权限边界与下一步</a></div><code>R1-SYNTHESIS.md</code></li>
+<li><div><span class="file-mark">↗</span><a href="R2-PREREG.md">R2 预注册：CounterRun-24 提示词-only 基线筛查（跑前冻结）</a></div><code>R2-PREREG.md</code></li>
+<li><div><span class="file-mark">↗</span><a href="r2/RESULTS.md">R2 结果：P 3/3 成功、TASK_CEILING、弃用该任务；不支持 REL</a></div><code>r2/RESULTS.md</code></li>
+<li><div><span class="file-mark">↗</span><a href="r2/results.json">R2 机器可读结果与 token 对账</a></div><code>r2/results.json</code></li></ul>
     <p class="note">完整性：<a href="manifest.json">manifest.json</a> 记录每个发布文件的 SHA-256；远程状态与哈希的读回结果记录在账本中。</p>
   </section>
 
@@ -209,7 +217,7 @@ footer a{color:var(--muted)}
   </section>
 </main>
 <footer>
-  <span>REL · rel.self-mirror/v1 · rev 1</span>
+  <span>REL · rel.self-mirror/v1 · rev 2</span>
   <span><a href="https://github.com/DSM93721/rel-self-governance">GitHub / DSM93721</a> · <a href="https://dsm93721.github.io/rel-self-governance/">Pages</a> · built from state.json</span>
 </footer>
 </body>

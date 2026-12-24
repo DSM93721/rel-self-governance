@@ -42,6 +42,13 @@ putFile('state.json', statePath);
 for (const name of ['build-site.mjs', 'sync-github.mjs', 'read-mirror.mjs']) {
   putFile('tools/' + name, join(root, 'tools', name));
 }
+// R2 probe source is published so the baseline can be inspected; run states (with salts) are not.
+for (const name of ['probe.mjs', 'grade.mjs', 'selftest.mjs']) {
+  putFile('r2/counterrun/' + name, join(root, 'r2', 'counterrun', name));
+}
+for (const name of ['results.json', 'raw-grade.jsonl', 'RESULTS.md']) {
+  putFile('r2/' + name, join(root, 'r2', name));
+}
 // Optional small evidence directory.
 const evidenceDir = join(root, 'evidence');
 if (existsSync(evidenceDir)) {

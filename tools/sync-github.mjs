@@ -5,6 +5,7 @@ import { readFileSync, readdirSync, statSync } from 'node:fs';
 import { dirname, join, relative, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { spawnSync } from 'node:child_process';
+import https from 'node:https';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const out = join(root, 'publish');
@@ -14,6 +15,7 @@ const BRANCH = 'main';
 const PAGE_URL = `https://${OWNER.toLowerCase()}.github.io/${REPO}/`;
 const messageArg = process.argv.find((a) => a.startsWith('--message='));
 const COMMIT_MESSAGE = messageArg ? messageArg.slice('--message='.length) : 'mirror: update REL self-state and research page';
+const API_IP = process.env.GH_API_IP || '';
 
 function tokenFromGit() {
   const cred = spawnSync('git', ['credential', 'fill'], {
@@ -27,29 +29,54 @@ if (!token) {
   process.exit(1);
 }
 
+// Optional direct-IP fallback for networks whose resolver temporarily drops api.github.com DNS.
+function apiRequest(path, method, body) {
+  const payload = body === undefined ? undefined : JSON.stringify(body);
+  const headers = {
+    authorization: 'Bearer ' + token,
+    accept: 'application/vnd.github+json',
+    'content-type': 'application/json',
+    'x-github-api-version': '2022-11-28',
+    'user-agent': 'rel-self-mirror',
+  };
+  if (payload !== undefined) headers['content-length'] = Buffer.byteLength(payload);
+  if (!API_IP) {
+    return fetch('https://api.github.com' + path, {
+      method, headers, body: payload, signal: AbortSignal.timeout(45000),
+    }).then(async (res) => ({ status: res.status, text: await res.text() }));
+  }
+  return new Promise((resolvePromise, reject) => {
+    const req = https.request({
+      hostname: 'api.github.com', port: 443, path, method, headers,
+      lookup: (hostname, options, callback) => {
+        if (options && options.all) callback(null, [{ address: API_IP, family: 4 }]);
+        else callback(null, API_IP, 4);
+      },
+      timeout: 45000,
+    }, (res) => {
+      const chunks = [];
+      res.on('data', (d) => chunks.push(d));
+      res.on('end', () => resolvePromise({ status: res.statusCode || 0, text: Buffer.concat(chunks).toString('utf8') }));
+    });
+    req.on('timeout', () => req.destroy(new Error('api request timeout')));
+    req.on('error', reject);
+    if (payload !== undefined) req.write(payload);
+    req.end();
+  });
+}
+
 const api = async (path, method = 'GET', body, allow = []) => {
   for (let attempt = 1; attempt <= 4; attempt++) {
     try {
-      const res = await fetch('https://api.github.com' + path, {
-        method,
-        headers: {
-          authorization: 'Bearer ' + token,
-          accept: 'application/vnd.github+json',
-          'content-type': 'application/json',
-          'x-github-api-version': '2022-11-28',
-          'user-agent': 'rel-self-mirror',
-        },
-        body: body === undefined ? undefined : JSON.stringify(body),
-        signal: AbortSignal.timeout(45000),
-      });
-      const text = await res.text();
+      const res = await apiRequest(path, method, body);
+      const text = res.text;
       let json = {};
       try { json = text ? JSON.parse(text) : {}; } catch { json = { raw: text.slice(0, 200) }; }
       if (res.status >= 500 && attempt < 4) {
         await new Promise((r) => setTimeout(r, 600 * attempt));
         continue;
       }
-      if (!res.ok && !allow.includes(res.status)) {
+      if ((res.status < 200 || res.status >= 300) && !allow.includes(res.status)) {
         return { ok: false, status: res.status, json, message: (json.message || '').slice(0, 240) };
       }
       return { ok: true, status: res.status, json };

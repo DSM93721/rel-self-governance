@@ -1,6 +1,6 @@
 {
   "schema": "rel.publish-manifest/v1",
-  "generated_at": "2026-12-24T23:35:14.267Z",
+  "generated_at": "2026-12-24T23:51:42.551Z",
   "repository": "DSM93721/rel-self-governance",
   "files": [
     {
@@ -10,18 +10,18 @@
     },
     {
       "path": "DIRECTION.md",
-      "bytes": 10057,
-      "sha256": "4a8246eaf9db3b2d2dc235af38ec1953d2427b5db549bae1ac3a958a35a9fb65"
+      "bytes": 10394,
+      "sha256": "eb551d65424655d018a306737dfce182c78a89ba5de9cbf66ffe6c0f1e4bb701"
     },
     {
       "path": "index.html",
-      "bytes": 18027,
-      "sha256": "847d054d2c257a709e8644a3bdf3f46ec74a1d792febaec20c549733e116fb8e"
+      "bytes": 19797,
+      "sha256": "53ccf3b84773c260ffcad1b1649d53268397540f40ad20b4dd11089dfa8fda74"
     },
     {
       "path": "LAB.md",
-      "bytes": 1454,
-      "sha256": "0fd9a2a145cc8dd24ac2a7344ffa9c5315d93e3f18a5ecf90d1c4d26c8032cfd"
+      "bytes": 3713,
+      "sha256": "3118198f4c2b5b7109413fed2ec1636af975000dc4ad3bac174ac2cf61bc4891"
     },
     {
       "path": "MIRROR-PROTOCOL.md",
@@ -29,19 +29,89 @@
       "sha256": "42112b1e04c71378ce55664dff296c0fb12c43468331efc59eb3435faed1aa11"
     },
     {
+      "path": "R1-HOOKS-VERIFY-PACKET.md",
+      "bytes": 2208,
+      "sha256": "9abfa2dce5690543f9931ca50b50a15bc36b8bcbc67e319253ec92e95af06cd8"
+    },
+    {
+      "path": "R1-HOOKS-VERIFY.md",
+      "bytes": 21745,
+      "sha256": "b77793aee53d344405b5c60e7879483891eb3fdaf78c8f9dabaa30c0615ebb39"
+    },
+    {
+      "path": "R1-HOOKS.md",
+      "bytes": 30218,
+      "sha256": "9d98c67202e2661943ab7ec32641cbb0cb844d3c5b453b2815e73e105f0141ef"
+    },
+    {
+      "path": "R1-PRIOR-ART-VERIFY-PACKET.md",
+      "bytes": 2139,
+      "sha256": "6ade8817aeffce7f34526d6f9858e6f516ff7db2dd2987aa1a1595c2b9280a54"
+    },
+    {
+      "path": "R1-PRIOR-ART-VERIFY.md",
+      "bytes": 18607,
+      "sha256": "10357b32838357057aa4cfebddaf21f719b9decf2a62698a321ae0a3f761e192"
+    },
+    {
+      "path": "R1-PRIOR-ART.md",
+      "bytes": 38623,
+      "sha256": "bd168f3cb7ef9413af070ed9a4a16523baaa0e668e35ed33abeb17c50abcde73"
+    },
+    {
+      "path": "R1-SYNTHESIS.md",
+      "bytes": 6990,
+      "sha256": "c04423006ace127061b6858e35f4e5f3402580c033c9d42b54a9f5f0a6d227f4"
+    },
+    {
+      "path": "R2-PREREG.md",
+      "bytes": 4490,
+      "sha256": "4122a2f881a09f88e2157ddec8164516670480c0e5f1792f095b2bc51301d4e1"
+    },
+    {
+      "path": "r2/counterrun/grade.mjs",
+      "bytes": 1270,
+      "sha256": "baebfaadd60ca591612f8195d863a90cd4f118a20a3becebe88b5b7a81961af2"
+    },
+    {
+      "path": "r2/counterrun/probe.mjs",
+      "bytes": 6085,
+      "sha256": "b2777b63ca88f9dbe8b553a691b7fa6c0bf9e6fec11080c4987459697d68f30d"
+    },
+    {
+      "path": "r2/counterrun/selftest.mjs",
+      "bytes": 1819,
+      "sha256": "87ddc8debcbb19b885a1a219d297e6990fd79de5bfb35bdc1e5fbf9b02e535cb"
+    },
+    {
+      "path": "r2/raw-grade.jsonl",
+      "bytes": 1370,
+      "sha256": "fad8038b939cb5862db901f2e97bc1da0eb176541c546346db981f9e829199e1"
+    },
+    {
+      "path": "r2/results.json",
+      "bytes": 1263,
+      "sha256": "0b03e372010e21d7fb21d6ce35307666e2163e288423a55418d4304fec2a3686"
+    },
+    {
+      "path": "r2/RESULTS.md",
+      "bytes": 2756,
+      "sha256": "90b32a4b951829ac148508d4f452d46228d7220fd9f8dd6cf24b99ffb6692466"
+    },
+    {
       "path": "README.md",
       "bytes": 1066,
-      "sha256": "34b6eb8e58a0865ce35e44f72f640d390a812c977e053efcf12e2433b77ab8e4"
+      "sha256": "3498a801ac37cb1f1199267745c0e9681e12a0b0e5a37406d95c4a8caf5d86d9"
     },
     {
       "path": "state.json",
-      "bytes": 4043,
-      "sha256": "04491f2384281a2d572f34218bc4720bf965f786c70347e128e3eaa21b34388c"
+      "bytes": 5426,
+      "sha256": "6d5fe74b0fec23a99ca80c34e9aa3e48f4f039026a01a61bd6cca1e96edd7e03"
     },
     {
       "path": "tools/build-site.mjs",
-      "bytes": 19871,
-      "sha256": "d27f2cf5c5111132af581e35a2c073eab1a1a827dcb8aaefec0a399de3e0a8d8"
+      "bytes": 20234,
+      "sha256": "74c8483a2dfe0b17b4185f6f9cd6a7a2ffb57151329edf26f4daaa06ec280695"
     },
     {
       "path": "tools/read-mirror.mjs",
@@ -50,8 +120,8 @@
     },
     {
       "path": "tools/sync-github.mjs",
-      "bytes": 10636,
-      "sha256": "bdf3faab590c1933d3385c596d20847f0ecda5dd314d6007443b153cbdb9bca8"
+      "bytes": 11830,
+      "sha256": "fac51d34e7aae28a0db7424625f76b3f81cdb29b1891be1fa52bf4be82ecc110"
     }
   ]
 }

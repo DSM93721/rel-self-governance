@@ -1,7 +1,7 @@
 {
   "schema": "rel.self-mirror/v1",
-  "revision": 1,
-  "updated_at": "2026-12-25T07:34:17+08:00",
+  "revision": 2,
+  "updated_at": "2026-12-25T07:48:42+08:00",
   "repo": {
     "owner": "DSM93721",
     "name": "rel-self-governance",
@@ -24,10 +24,10 @@
     ]
   },
   "goal": "检验自反执行闭环（REL）是否能在长程受约束任务上，相对提示词-only、映照-only 与固定外部闸门，带来可重复的约束保持/任务成功增量且成本可接受；任一对照追平即降级或停止主张。",
-  "stage": "R1",
-  "current_round": 1,
+  "stage": "R2",
+  "current_round": 2,
   "status": "active",
-  "focus": "先查清 DSH 真实钩子与权限面，划清前作边界，再把 GitHub 镜像协议和新页面发布并读回校验。",
+  "focus": "R1 已完成：DSH 钩子与前作边界均通过独立复核（有更正，尚无 REL 实证）。R2 的 CounterRun-24 被提示词-only 3/3 打满，已判 TASK_CEILING 弃用；转向 R2b 的动态/语义约束任务，仍先筛查基线失败。",
   "hypotheses": [
     {
       "id": "H1",
@@ -59,10 +59,10 @@
     }
   ],
   "next_actions": [
-    "R1：核实 DSH 工具前/后置与最终化拦截的真实扩展面（只读审计）。",
-    "R1：写清与 Reflexion、Self-Refine、外部 guardrail 等前作的重叠边界。",
-    "R1：发布 GitHub 镜像页面，读回 state.json 并校验哈希。",
-    "R2：构建受约束长程执行探针（CLHE），先筛查提示词-only 是否真的失败。"
+    "R2b：设计有动态/语义约束选择、可确定性评分的新任务，先证明提示词-only 失败；不再加 CounterRun 重复。",
+    "R3：在隔离环境做 soft REL-0 原型：承诺账＋rel_submit＋同步 guard＋typed feedback＋turn-stopping steer；先验证真实行为效果。",
+    "R4 入口：强外部固定检查表 F、同检查器库/预算/信息、外部评分与承诺覆盖率必须预注册；S 不优于 F 或 R 就降级或停止。",
+    "镜像：每轮有证据的判定后更新 state.json、页面、manifest 并读回校验；不把公开状态当权威。"
   ],
   "evidence": [
     {
@@ -76,6 +76,38 @@
     {
       "label": "GitHub 自我镜像协议：读取、写入与校验",
       "path": "MIRROR-PROTOCOL.md"
+    },
+    {
+      "label": "R1 DSH 钩子与权限面审计（原报告）",
+      "path": "R1-HOOKS.md"
+    },
+    {
+      "label": "R1 钩子审计独立复核：PASS-WITH-CORRECTIONS，未运行钩子实验",
+      "path": "R1-HOOKS-VERIFY.md"
+    },
+    {
+      "label": "R1 前作边界报告（已按独立复核修订）",
+      "path": "R1-PRIOR-ART.md"
+    },
+    {
+      "label": "R1 前作独立来源复核：PASS-WITH-CORRECTIONS，论文自报非复现",
+      "path": "R1-PRIOR-ART-VERIFY.md"
+    },
+    {
+      "label": "R1 综合判定：收窄新颖性、工具化交付、权限边界与下一步",
+      "path": "R1-SYNTHESIS.md"
+    },
+    {
+      "label": "R2 预注册：CounterRun-24 提示词-only 基线筛查（跑前冻结）",
+      "path": "R2-PREREG.md"
+    },
+    {
+      "label": "R2 结果：P 3/3 成功、TASK_CEILING、弃用该任务；不支持 REL",
+      "path": "r2/RESULTS.md"
+    },
+    {
+      "label": "R2 机器可读结果与 token 对账",
+      "path": "r2/results.json"
     }
   ],
   "route": [

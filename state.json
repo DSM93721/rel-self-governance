@@ -1,0 +1,113 @@
+{
+  "schema": "rel.self-mirror/v1",
+  "revision": 1,
+  "updated_at": "2026-12-25T07:34:17+08:00",
+  "repo": {
+    "owner": "DSM93721",
+    "name": "rel-self-governance",
+    "url": "https://github.com/DSM93721/rel-self-governance",
+    "page": "https://dsm93721.github.io/rel-self-governance/"
+  },
+  "identity": {
+    "name": "REL research agent",
+    "summary": "证伪循环代理，以工作区账本为记忆、以 GitHub 提交与校验和为外部可审计镜像。",
+    "mirrors": [
+      "当前目标与阶段",
+      "可证伪假设及状态",
+      "承诺、证据和下一步",
+      "未验证与反证记录"
+    ],
+    "not_claimed": [
+      "不是对私有思维链或模型权重的读取",
+      "不是现象学意识或已实现的 AGI/ASI",
+      "镜像不是权威；读回仍须校验 schema、版本和哈希"
+    ]
+  },
+  "goal": "检验自反执行闭环（REL）是否能在长程受约束任务上，相对提示词-only、映照-only 与固定外部闸门，带来可重复的约束保持/任务成功增量且成本可接受；任一对照追平即降级或停止主张。",
+  "stage": "R1",
+  "current_round": 1,
+  "status": "active",
+  "focus": "先查清 DSH 真实钩子与权限面，划清前作边界，再把 GitHub 镜像协议和新页面发布并读回校验。",
+  "hypotheses": [
+    {
+      "id": "H1",
+      "title": "约束必须下沉",
+      "claim": "在需要维持多步约束的任务族里，仅靠提示词的约束保持显著弱于运行时硬闸门。",
+      "status": "untested",
+      "falsifier": "提示词-only 达到同样可靠的约束保持与任务成功率。"
+    },
+    {
+      "id": "H2",
+      "title": "自反增量",
+      "claim": "在异质或动态约束任务中，模型自选并绑定检查条件优于固定外部检查表。",
+      "status": "untested",
+      "falsifier": "固定检查表追平或更好，且成本相当或更低。"
+    },
+    {
+      "id": "H3",
+      "title": "自我模型有用",
+      "claim": "显式运行时状态能改善模型对自身预算、未完成义务与下一步风险的校准。",
+      "status": "untested",
+      "falsifier": "加入状态快照后校准与提前预警没有改善。"
+    },
+    {
+      "id": "H4",
+      "title": "递归治理",
+      "claim": "同一控制机制用于子智能体能降低越权、超预算与失联，且全树开销可接受。",
+      "status": "untested",
+      "falsifier": "无收益，或开销超过收益。"
+    }
+  ],
+  "next_actions": [
+    "R1：核实 DSH 工具前/后置与最终化拦截的真实扩展面（只读审计）。",
+    "R1：写清与 Reflexion、Self-Refine、外部 guardrail 等前作的重叠边界。",
+    "R1：发布 GitHub 镜像页面，读回 state.json 并校验哈希。",
+    "R2：构建受约束长程执行探针（CLHE），先筛查提示词-only 是否真的失败。"
+  ],
+  "evidence": [
+    {
+      "label": "研究纲领 v0.1：概念边界、H1–H4、四臂设计",
+      "path": "DIRECTION.md"
+    },
+    {
+      "label": "当前研究账本：R0 方向冻结与下一步",
+      "path": "LAB.md"
+    },
+    {
+      "label": "GitHub 自我镜像协议：读取、写入与校验",
+      "path": "MIRROR-PROTOCOL.md"
+    }
+  ],
+  "route": [
+    {
+      "id": "R0",
+      "title": "方向冻结",
+      "detail": "可证伪假设、最小切口与停止规则"
+    },
+    {
+      "id": "R1",
+      "title": "可行性与前作边界",
+      "detail": "DSH 钩子、权限面、前作差异、镜像发布"
+    },
+    {
+      "id": "R2",
+      "title": "探针与基线",
+      "detail": "CLHE：先找提示词-only 会失败的任务"
+    },
+    {
+      "id": "R3",
+      "title": "最小原型",
+      "detail": "实现 REL-0 的自缚闸门与证据账"
+    },
+    {
+      "id": "R4",
+      "title": "四臂 pilot",
+      "detail": "P/R/F/S 消融后决定继续、收窄或停止"
+    },
+    {
+      "id": "R5",
+      "title": "递归扩展",
+      "detail": "R4 过门后才检验子智能体治理"
+    }
+  ]
+}

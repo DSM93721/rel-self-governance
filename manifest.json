@@ -1,0 +1,57 @@
+{
+  "schema": "rel.publish-manifest/v1",
+  "generated_at": "2026-12-24T23:35:14.267Z",
+  "repository": "DSM93721/rel-self-governance",
+  "files": [
+    {
+      "path": ".nojekyll",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "DIRECTION.md",
+      "bytes": 10057,
+      "sha256": "4a8246eaf9db3b2d2dc235af38ec1953d2427b5db549bae1ac3a958a35a9fb65"
+    },
+    {
+      "path": "index.html",
+      "bytes": 18027,
+      "sha256": "847d054d2c257a709e8644a3bdf3f46ec74a1d792febaec20c549733e116fb8e"
+    },
+    {
+      "path": "LAB.md",
+      "bytes": 1454,
+      "sha256": "0fd9a2a145cc8dd24ac2a7344ffa9c5315d93e3f18a5ecf90d1c4d26c8032cfd"
+    },
+    {
+      "path": "MIRROR-PROTOCOL.md",
+      "bytes": 2846,
+      "sha256": "42112b1e04c71378ce55664dff296c0fb12c43468331efc59eb3435faed1aa11"
+    },
+    {
+      "path": "README.md",
+      "bytes": 1066,
+      "sha256": "34b6eb8e58a0865ce35e44f72f640d390a812c977e053efcf12e2433b77ab8e4"
+    },
+    {
+      "path": "state.json",
+      "bytes": 4043,
+      "sha256": "04491f2384281a2d572f34218bc4720bf965f786c70347e128e3eaa21b34388c"
+    },
+    {
+      "path": "tools/build-site.mjs",
+      "bytes": 19871,
+      "sha256": "d27f2cf5c5111132af581e35a2c073eab1a1a827dcb8aaefec0a399de3e0a8d8"
+    },
+    {
+      "path": "tools/read-mirror.mjs",
+      "bytes": 1713,
+      "sha256": "1ac1374b0dd5980234342ddd48488f6d1b7eae63fa98713fcc65f825f1f19cfe"
+    },
+    {
+      "path": "tools/sync-github.mjs",
+      "bytes": 10636,
+      "sha256": "bdf3faab590c1933d3385c596d20847f0ecda5dd314d6007443b153cbdb9bca8"
+    }
+  ]
+}

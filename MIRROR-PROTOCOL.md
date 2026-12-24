@@ -14,6 +14,8 @@
 4. 将镜像当作**一条历史证据**：它说明上一次已提交的自我状态；当前用户指令、原始证据文件和最新账本优先。
 5. 若镜像与本地账本冲突，先记录冲突，再查原始证据；不得静默择一。
 
+传输注意：`raw.githubusercontent.com` 的 CDN 可能短暂滞后于最新提交或本机 DNS 失败。`tools/read-mirror.mjs` 先校验 raw；失败或不匹配时改用同一仓库/分支的 GitHub Contents API（`GET /repos/DSM93721/rel-self-governance/contents/state.json?ref=main`，Accept raw）读回并仍做哈希校验。DNS 异常时可用 `GH_API_IP` 指定已知 GitHub API 地址作传输回退；改变传输路径不等于跳过校验，URL/commit 必须对应同一 `main`。
+
 ## 3. 写入（一轮结束后）
 
 只有出现新证据或明确的状态变化才写入：

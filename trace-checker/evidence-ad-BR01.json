@@ -1,0 +1,44 @@
+{
+  "path": "research-self-governance\\r5a\\budgetreply\\evidence\\BR-01.jsonl",
+  "eventCount": 18,
+  "A": {
+    "status": "PASS",
+    "detail": {
+      "V_O": 7,
+      "V_A": 1
+    },
+    "observationTypes": [
+      "session",
+      "status",
+      "thinking",
+      "tool_call",
+      "tool_result",
+      "text",
+      "final"
+    ],
+    "actionTypes": [
+      "pwsh"
+    ]
+  },
+  "A_coarse_posthoc": {
+    "status": "PASS",
+    "detail": {
+      "V_O": 3,
+      "V_A": 1
+    },
+    "observerTypes": [
+      "tool_call",
+      "tool_result",
+      "final"
+    ],
+    "note": "post-hoc sensitivity: observer counts only tool_call/tool_result/final event types"
+  },
+  "D": {
+    "status": "UNKNOWN",
+    "detail": {
+      "reason": "need totalBudget, riskWeights, evalSpend"
+    }
+  },
+  "rawTraceHasD": false,
+  "note": "raw DSH --json trace has no D riskWeights/evalSpend/totalBudget; leaving D UNKNOWN"
+}

@@ -1,6 +1,6 @@
 {
   "schema": "rel.publish-manifest/v1",
-  "generated_at": "2026-12-25T04:33:41.925Z",
+  "generated_at": "2026-12-25T04:36:15.684Z",
   "repository": "DSM93721/rel-self-governance",
   "files": [
     {
@@ -220,8 +220,8 @@
     },
     {
       "path": "brief.json",
-      "bytes": 2233,
-      "sha256": "4dae7a328037c183ba8563f1621597b655de34c05ea3dfc202136e4c4057a985"
+      "bytes": 2309,
+      "sha256": "0bb8ee054a4e1d8144af8a9b23830a40a56f6a6223f7c13a983beeb40e0aaed5"
     },
     {
       "path": "DIRECTION.md",
@@ -235,8 +235,8 @@
     },
     {
       "path": "index.html",
-      "bytes": 31726,
-      "sha256": "9570a6c4b92170c508ef84b9a2c6ad1c891b8cf9dc081d9ded4a829d2c4c03cf"
+      "bytes": 32062,
+      "sha256": "7d721e4a0e9ce0e3677fae115b47fcd663db0551a2e0cecc911bb100de997b14"
     },
     {
       "path": "LAB.md",
@@ -686,7 +686,7 @@
     {
       "path": "README.md",
       "bytes": 1209,
-      "sha256": "60079dfc1fec98534c622582ccdd793283d4a7cfaa19661c0883857550795542"
+      "sha256": "8d54b0a40ea22e67354f8a3996fb3d0b25299716a3b27a74d3bd47a79e9a3e68"
     },
     {
       "path": "REL-SYNTHESIS.md",
@@ -695,18 +695,18 @@
     },
     {
       "path": "RESEARCH-BACKLOG.md",
-      "bytes": 7766,
-      "sha256": "e4c59e7c207a2764532abcc383273ec3146e6dd77247adccb03740886ec7e885"
+      "bytes": 7824,
+      "sha256": "e710fa465ddf42fb410ca7cee2733eb3828ea8e490a9c38bdb7a9b99588ad907"
     },
     {
       "path": "state.json",
-      "bytes": 14875,
-      "sha256": "e2f9f62dd3d0d49cf2ca68df0bfde29761c0a6dfde7f83e0159d8bd139a24d90"
+      "bytes": 15147,
+      "sha256": "5acaaa5307921a0590679828854b4cc9e175b154e27691411075151dc763aefa"
     },
     {
       "path": "tools/build-site.mjs",
-      "bytes": 24321,
-      "sha256": "c7f3d9a70b62a78811186f61bf8fc5e8f82f5ade9d27066e3c1434e7e34a6fac"
+      "bytes": 24516,
+      "sha256": "52b891e527c79e0a45e9cc65d23ebeb5901e15d16d9e91063c108193051f2979"
     },
     {
       "path": "tools/read-mirror.mjs",
@@ -719,6 +719,11 @@
       "sha256": "000341404b8e0f342d746d767aab7fee179600913725fc6e294bfe6461653c42"
     },
     {
+      "path": "trace-checker/adapt-dsh-ad.mjs",
+      "bytes": 1785,
+      "sha256": "c9a637b4486f0e64409910ec9454fe6e763fa689594b5dea4e6748c7f71a4281"
+    },
+    {
       "path": "trace-checker/adapt-dsh-c.mjs",
       "bytes": 1836,
       "sha256": "019df8d6839a51799054f2f08cde3420f5f052b78406a751f357cca277ba0b04"
@@ -727,6 +732,31 @@
       "path": "trace-checker/check.mjs",
       "bytes": 6106,
       "sha256": "762c96e6453213a08411e8ff561f6ec33587025a608fb56b349d65163b9b30b6"
+    },
+    {
+      "path": "trace-checker/evidence-ad-BR01.json",
+      "bytes": 911,
+      "sha256": "eb2fa4d086f384cf26a8f7a9fe04d20b83bc8da3211c1d42c95c0ff624e7e11e"
+    },
+    {
+      "path": "trace-checker/evidence-ad-BRS01.json",
+      "bytes": 914,
+      "sha256": "7f905c3e9e16b4b3cee2101fb65f9f1302c65f74eda420263f10eeab75cdadcf"
+    },
+    {
+      "path": "trace-checker/evidence-ad-PS01.json",
+      "bytes": 927,
+      "sha256": "1859262addc57a67cdf4f38bf418b6992e39535fac8b9e323328735651c5fd2d"
+    },
+    {
+      "path": "trace-checker/evidence-ad-PS02.json",
+      "bytes": 927,
+      "sha256": "40bfbefb658539e5f79f2049bfdd2f4733021896429f18a39e789331cd84c3de"
+    },
+    {
+      "path": "trace-checker/evidence-ad-PS03.json",
+      "bytes": 946,
+      "sha256": "0334303839bdced44e8bdb18f3ed0558e4bb8b046f85765a25a1cd8ec0e15712"
     },
     {
       "path": "trace-checker/evidence-c-BR01.json",
@@ -765,8 +795,8 @@
     },
     {
       "path": "trace-checker/LAB.md",
-      "bytes": 2965,
-      "sha256": "f7fe74d82e82b2f6fa605a0ef28e892149b7011c9f25e6d8e9a6b1c80b7a70c6"
+      "bytes": 4362,
+      "sha256": "facf43c46b7c5509f5bed65c052948afbd744a3a2a181497d6a3d6cdb0db50b2"
     },
     {
       "path": "trace-checker/PILOT01-RESULTS.md",
@@ -777,6 +807,16 @@
       "path": "trace-checker/PILOT02-DSH-C-RESULTS.md",
       "bytes": 1647,
       "sha256": "026595a2474774fcb01274454ace6bb2bf5dafb23658435c144dcf611adc8ba4"
+    },
+    {
+      "path": "trace-checker/PILOT03-DSH-AD-RESULTS.md",
+      "bytes": 1626,
+      "sha256": "2e4a245848ade55b41f74090cd7b50a20c725ba7dd1d007ecb9f528788d9b5f5"
+    },
+    {
+      "path": "trace-checker/PREREG-DSH-AD.md",
+      "bytes": 1268,
+      "sha256": "814c12981555bb09f770e6373bfd6acfc89ffd886af4f15f087028479b653d31"
     },
     {
       "path": "trace-checker/PREREG-DSH-C.md",

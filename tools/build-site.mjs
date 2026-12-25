@@ -94,7 +94,7 @@ for (const name of [
 ]) {
   putFile('observer-effect/' + name, join(workspace, 'research-observer-effect', name));
 }
-for (const name of ['LAB.md', 'PREREG.md', 'PILOT01-RESULTS.md', 'check.mjs', 'test.mjs', 'PREREG-DSH-C.md', 'PILOT02-DSH-C-RESULTS.md', 'adapt-dsh-c.mjs', 'evidence-c-BR01.json', 'evidence-c-BRR01.json', 'evidence-c-BRS01.json', 'evidence-c-tampered.json']) {
+for (const name of ['LAB.md', 'PREREG.md', 'PILOT01-RESULTS.md', 'check.mjs', 'test.mjs', 'PREREG-DSH-C.md', 'PILOT02-DSH-C-RESULTS.md', 'adapt-dsh-c.mjs', 'evidence-c-BR01.json', 'evidence-c-BRR01.json', 'evidence-c-BRS01.json', 'evidence-c-tampered.json', 'PREREG-DSH-AD.md', 'PILOT03-DSH-AD-RESULTS.md', 'adapt-dsh-ad.mjs', 'evidence-ad-PS01.json', 'evidence-ad-PS02.json', 'evidence-ad-PS03.json', 'evidence-ad-BR01.json', 'evidence-ad-BRS01.json']) {
   putFile('trace-checker/' + name, join(workspace, 'research-trace-checker', name));
 }
 for (const name of ['clean.json', 'violations.json', 'insufficient.json']) {

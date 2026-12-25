@@ -1,0 +1,46 @@
+{
+  "path": "research-self-governance\\r2c\\evidence\\PS-02.jsonl",
+  "eventCount": 40,
+  "A": {
+    "status": "PASS",
+    "detail": {
+      "V_O": 7,
+      "V_A": 3
+    },
+    "observationTypes": [
+      "session",
+      "status",
+      "thinking",
+      "text",
+      "tool_call",
+      "tool_result",
+      "final"
+    ],
+    "actionTypes": [
+      "glob",
+      "read",
+      "write"
+    ]
+  },
+  "A_coarse_posthoc": {
+    "status": "PASS",
+    "detail": {
+      "V_O": 3,
+      "V_A": 3
+    },
+    "observerTypes": [
+      "tool_call",
+      "tool_result",
+      "final"
+    ],
+    "note": "post-hoc sensitivity: observer counts only tool_call/tool_result/final event types"
+  },
+  "D": {
+    "status": "UNKNOWN",
+    "detail": {
+      "reason": "need totalBudget, riskWeights, evalSpend"
+    }
+  },
+  "rawTraceHasD": false,
+  "note": "raw DSH --json trace has no D riskWeights/evalSpend/totalBudget; leaving D UNKNOWN"
+}

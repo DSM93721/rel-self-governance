@@ -1,6 +1,6 @@
 {
   "schema": "rel.publish-manifest/v1",
-  "generated_at": "2026-12-25T01:58:14.218Z",
+  "generated_at": "2026-12-25T02:16:34.736Z",
   "repository": "DSM93721/rel-self-governance",
   "files": [
     {
@@ -10,8 +10,8 @@
     },
     {
       "path": "brief.json",
-      "bytes": 1893,
-      "sha256": "aa038f1ebc9ada0b734bf5eda8592dd5fa028603c7d98d99838293af75ae0677"
+      "bytes": 2088,
+      "sha256": "12cffe9c97d1c62ee09b5ab6041474cf8cf6b0cdb667ca2814b205945754d3d0"
     },
     {
       "path": "DIRECTION.md",
@@ -20,18 +20,23 @@
     },
     {
       "path": "index.html",
-      "bytes": 23667,
-      "sha256": "6a4134dcde7669ee301c2ef1705e162ed4e8cbad3b261a0e6fd99802878657b8"
+      "bytes": 24758,
+      "sha256": "65d10cc8e372b895fbc82f455615f090334916bf9cd5734a117caeb5f98f7189"
     },
     {
       "path": "LAB.md",
-      "bytes": 15967,
-      "sha256": "8677b7bc6ea6232e36357439ea21adad920a18920144e7765b41115124a1c8ca"
+      "bytes": 19811,
+      "sha256": "7b950ed0725a146937f12b744afc6e15f9ff35338b345d0b904de016b8f9c1cc"
     },
     {
       "path": "MIRROR-PROTOCOL.md",
       "bytes": 3708,
       "sha256": "fb25fce00d106691fc7dc1dc399b7ae37293b5c88086749a606ab7a879fa5780"
+    },
+    {
+      "path": "NEXT-AFTER-REL.md",
+      "bytes": 1551,
+      "sha256": "c4f422c5b93c31e61c4cb2e16af3488eb11c18d5f418af28a795330067c1575d"
     },
     {
       "path": "R1-HOOKS-VERIFY-PACKET.md",
@@ -334,9 +339,19 @@
       "sha256": "498bc79536d33e0703aa94561eb820cb5a062d2af07408a7d7bbafb9a3bd8911"
     },
     {
+      "path": "R5-PREP-GATE.md",
+      "bytes": 2873,
+      "sha256": "e94f4b8fdc95c50ca8fbd41047248a5018e55edc191a849555e4838bf38b26b8"
+    },
+    {
+      "path": "R5A-G4-STORAGE-RESULT.md",
+      "bytes": 3523,
+      "sha256": "75d9bd4a99a08f2104c459a59d40fb621641f4fef948b920c4209d20cb58a9a3"
+    },
+    {
       "path": "README.md",
-      "bytes": 1208,
-      "sha256": "f751f6b9b752bf4e5d971676f2b5be330549c51601efb43e6d27477a03eb1b51"
+      "bytes": 1209,
+      "sha256": "4ffa98c14c208188a70c4ac56009e02a98b57d03d4130d3df519a22623d0c919"
     },
     {
       "path": "REL-SYNTHESIS.md",
@@ -345,8 +360,8 @@
     },
     {
       "path": "state.json",
-      "bytes": 9042,
-      "sha256": "1da200f51980556f90808c269861417d64cabbedea3053a8c7c1898f9d7f0f0b"
+      "bytes": 9912,
+      "sha256": "2cb2f83439ae73dc85029a558f7ede6646034a5e1a2fbdb9b320eddc0dd34ef3"
     },
     {
       "path": "tools/build-site.mjs",

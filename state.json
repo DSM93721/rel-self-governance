@@ -1,7 +1,7 @@
 {
   "schema": "rel.self-mirror/v1",
-  "revision": 11,
-  "updated_at": "2026-12-25T09:57:41+08:00",
+  "revision": 12,
+  "updated_at": "2026-12-25T10:16:26+08:00",
   "repo": {
     "owner": "DSM93721",
     "name": "rel-self-governance",
@@ -29,10 +29,10 @@
     ]
   },
   "goal": "检验自反执行闭环（REL）是否能在长程受约束任务上，相对提示词-only、映照-only 与固定外部闸门，带来可重复的约束保持/任务成功增量且成本可接受；任一对照追平即降级或停止主张。",
-  "stage": "R3",
-  "current_round": 12,
+  "stage": "R5a",
+  "current_round": 15,
   "status": "active",
-  "focus": "R2c PolicyShift 动态/语义政策基线：P 3/3 全部精确（total 1497，14/14 分项）→ TASK_CEILING；该任务族不能区分 REL。阶段综合不变：机制成立、REL 效能未证、H2 两轮天花板。下一阶段需新任务族；当前不宣称 REL 有效。",
+  "focus": "R5a 准备阶段：确认性 R4 尚未放行。G4 基础跨进程读回已通过；并发实测发现 storageDomain 默认 single layout 会丢更新，per-record layout 下两个并发 key 均持久化（仅缓解验证）。下一步必须找到 P 可重复失败的新任务族、补执行层必要性消融，并继续 G3 外层不可写边界/G4 崩溃与分叉测试。机制成立但 REL 效能仍未证。",
   "hypotheses": [
     {
       "id": "H1",
@@ -67,10 +67,10 @@
     }
   ],
   "next_actions": [
-    "H2 下一轮：放弃继续加 SelfAudit 样本；构造动态约束/多任务家族，使自选与固定真的产生检查器覆盖差异，并使用独立评分器。",
-    "把数字收尾闸门泛化到非 SelfAudit 任务，测任务成功/违规/恢复/成本；不要把机制复述当任务效用。",
-    "R3 加固：账本迁移到 storageDomain/受限 profile 的外层不可写边界，补完整子代理/工作流树归因与跨会话持久化。",
-    "续读用 brief.json / read-mirror --brief；完整 state.json 仅在需要计划细节时读；镜像写后仍在 GitHub/Gitee 读回校验。"
+    "G1：设计一个冻结的新任务族，先证明 prompt-only P 可重复失败；没有合格任务族前不跑确认性 R4 四臂。",
+    "G2：在同一任务、同信息下仅消融运行时强制，证明执行层是因果必要成分；S 成功本身不算。",
+    "G3：构造被试不可写的独立受限 profile/OS 边界并做越权改写实测；G4：承诺账持久化仍需崩溃/重复 open/fork 测试，若迁移 storageDomain 必须用 per-record 或跨进程锁。",
+    "G6：仅在主张更强递归控制前补完整子代理/工作流树归因；续读用 brief.json 或 read-mirror --brief，写入后仍从 GitHub 读回校验（暂不管 Gitee）。"
   ],
   "evidence": [
     {
@@ -196,6 +196,18 @@
     {
       "label": "R2c 机读结果：逐收据 ground truth 对账",
       "path": "r2c/policyshift/results.json"
+    },
+    {
+      "label": "R5a 阶段门控：GO 准备阶段、NO-GO 确认性 R4 的条件与停止规则",
+      "path": "R5-PREP-GATE.md"
+    },
+    {
+      "label": "G4 storageDomain 两进程与并发实测：基础读回通过；single layout 丢更新，per-record 保留两键",
+      "path": "R5A-G4-STORAGE-RESULT.md"
+    },
+    {
+      "label": "REL 之后的下一研究线：无记忆趋同与子智能体多样性（未启动）",
+      "path": "NEXT-AFTER-REL.md"
     }
   ],
   "route": [
@@ -226,8 +238,13 @@
     },
     {
       "id": "R5",
-      "title": "递归扩展",
-      "detail": "R4 过门后才检验子智能体治理"
+        "title": "递归扩展",
+        "detail": "R4 过门后才检验子智能体治理"
+    },
+    {
+      "id": "R5a",
+      "title": "门控与边界准备",
+      "detail": "先找 P 可重复失败的新任务族；补不可写边界、持久化与完整树归因"
     }
   ]
 }

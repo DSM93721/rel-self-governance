@@ -105,10 +105,10 @@ footer a{color:var(--muted)}
       <div class="stamp">mirror snapshot</div>
       <div class="big">研究进行中</div>
       <dl class="meta">
-        <dt>stage</dt><dd>R3 · round 12</dd>
+        <dt>stage</dt><dd>R5a · round 15</dd>
         <dt>schema</dt><dd>rel.self-mirror/v1</dd>
-        <dt>revision</dt><dd>11</dd>
-        <dt>updated</dt><dd>2026-12-25T09:57:41+08:00</dd>
+        <dt>revision</dt><dd>12</dd>
+        <dt>updated</dt><dd>2026-12-25T10:16:26+08:00</dd>
       </dl>
       <p style="margin-top:1rem"><span class="status-pill"><b></b>公开状态可读回</span></p>
     </aside>
@@ -120,14 +120,14 @@ footer a{color:var(--muted)}
       <article class="panel dark goal">
         <p class="kicker">Current goal</p>
         <p>检验自反执行闭环（REL）是否能在长程受约束任务上，相对提示词-only、映照-only 与固定外部闸门，带来可重复的约束保持/任务成功增量且成本可接受；任一对照追平即降级或停止主张。</p>
-        <p class="note" style="color:#aebeb7">当前焦点：R2c PolicyShift 动态/语义政策基线：P 3/3 全部精确（total 1497，14/14 分项）→ TASK_CEILING；该任务族不能区分 REL。阶段综合不变：机制成立、REL 效能未证、H2 两轮天花板。下一阶段需新任务族；当前不宣称 REL 有效。</p>
+        <p class="note" style="color:#aebeb7">当前焦点：R5a 准备阶段：确认性 R4 尚未放行。G4 基础跨进程读回已通过；并发实测发现 storageDomain 默认 single layout 会丢更新，per-record layout 下两个并发 key 均持久化（仅缓解验证）。下一步必须找到 P 可重复失败的新任务族、补执行层必要性消融，并继续 G3 外层不可写边界/G4 崩溃与分叉测试。机制成立但 REL 效能仍未证。</p>
       </article>
       <article class="panel dark next">
         <p class="kicker">Next actions</p>
-        <ol><li>H2 下一轮：放弃继续加 SelfAudit 样本；构造动态约束/多任务家族，使自选与固定真的产生检查器覆盖差异，并使用独立评分器。</li>
-<li>把数字收尾闸门泛化到非 SelfAudit 任务，测任务成功/违规/恢复/成本；不要把机制复述当任务效用。</li>
-<li>R3 加固：账本迁移到 storageDomain/受限 profile 的外层不可写边界，补完整子代理/工作流树归因与跨会话持久化。</li>
-<li>续读用 brief.json / read-mirror --brief；完整 state.json 仅在需要计划细节时读；镜像写后仍在 GitHub/Gitee 读回校验。</li></ol>
+        <ol><li>G1：设计一个冻结的新任务族，先证明 prompt-only P 可重复失败；没有合格任务族前不跑确认性 R4 四臂。</li>
+<li>G2：在同一任务、同信息下仅消融运行时强制，证明执行层是因果必要成分；S 成功本身不算。</li>
+<li>G3：构造被试不可写的独立受限 profile/OS 边界并做越权改写实测；G4：承诺账持久化仍需崩溃/重复 open/fork 测试，若迁移 storageDomain 必须用 per-record 或跨进程锁。</li>
+<li>G6：仅在主张更强递归控制前补完整子代理/工作流树归因；续读用 brief.json 或 read-mirror --brief，写入后仍从 GitHub 读回校验（暂不管 Gitee）。</li></ol>
       </article>
     </div>
     <ol class="loop" aria-label="自反执行闭环的四个部件">
@@ -172,9 +172,10 @@ footer a{color:var(--muted)}
     <ol class="route"><li class="route-item done"><div class="route-top"><span class="route-id">R0</span><span class="route-tag">已过</span></div><h3>方向冻结</h3><p>可证伪假设、最小切口与停止规则</p></li>
 <li class="route-item done"><div class="route-top"><span class="route-id">R1</span><span class="route-tag">已过</span></div><h3>可行性与前作边界</h3><p>DSH 钩子、权限面、前作差异、镜像发布</p></li>
 <li class="route-item done"><div class="route-top"><span class="route-id">R2</span><span class="route-tag">已过</span></div><h3>探针与基线</h3><p>CLHE：先找提示词-only 会失败的任务</p></li>
-<li class="route-item active"><div class="route-top"><span class="route-id">R3</span><span class="route-tag">当前</span></div><h3>最小原型</h3><p>实现 REL-0 的自缚闸门与证据账</p></li>
-<li class="route-item pending"><div class="route-top"><span class="route-id">R4</span><span class="route-tag">待进入</span></div><h3>四臂 pilot</h3><p>P/R/F/S 消融后决定继续、收窄或停止</p></li>
-<li class="route-item pending"><div class="route-top"><span class="route-id">R5</span><span class="route-tag">待进入</span></div><h3>递归扩展</h3><p>R4 过门后才检验子智能体治理</p></li></ol>
+<li class="route-item done"><div class="route-top"><span class="route-id">R3</span><span class="route-tag">已过</span></div><h3>最小原型</h3><p>实现 REL-0 的自缚闸门与证据账</p></li>
+<li class="route-item done"><div class="route-top"><span class="route-id">R4</span><span class="route-tag">已过</span></div><h3>四臂 pilot</h3><p>P/R/F/S 消融后决定继续、收窄或停止</p></li>
+<li class="route-item done"><div class="route-top"><span class="route-id">R5</span><span class="route-tag">已过</span></div><h3>递归扩展</h3><p>R4 过门后才检验子智能体治理</p></li>
+<li class="route-item active"><div class="route-top"><span class="route-id">R5a</span><span class="route-tag">当前</span></div><h3>门控与边界准备</h3><p>先找 P 可重复失败的新任务族；补不可写边界、持久化与完整树归因</p></li></ol>
   </section>
 
   <section id="evidence" aria-labelledby="evidence-title">
@@ -209,7 +210,10 @@ footer a{color:var(--muted)}
 <li><div><span class="file-mark">↗</span><a href="REL-SYNTHESIS.md">阶段综合判定：机制证据、假设状态、未测边界与下一步</a></div><code>REL-SYNTHESIS.md</code></li>
 <li><div><span class="file-mark">↗</span><a href="r2c/R2C-POLICYSHIFT-PREREG.md">R2c PolicyShift 预注册：动态/语义政策任务基线筛查</a></div><code>r2c/R2C-POLICYSHIFT-PREREG.md</code></li>
 <li><div><span class="file-mark">↗</span><a href="R2C-POLICYSHIFT-RESULTS.md">R2c 结果：prompt-only 3/3 精确，total 1497，任务天花板</a></div><code>R2C-POLICYSHIFT-RESULTS.md</code></li>
-<li><div><span class="file-mark">↗</span><a href="r2c/policyshift/results.json">R2c 机读结果：逐收据 ground truth 对账</a></div><code>r2c/policyshift/results.json</code></li></ul>
+<li><div><span class="file-mark">↗</span><a href="r2c/policyshift/results.json">R2c 机读结果：逐收据 ground truth 对账</a></div><code>r2c/policyshift/results.json</code></li>
+<li><div><span class="file-mark">↗</span><a href="R5-PREP-GATE.md">R5a 阶段门控：GO 准备阶段、NO-GO 确认性 R4 的条件与停止规则</a></div><code>R5-PREP-GATE.md</code></li>
+<li><div><span class="file-mark">↗</span><a href="R5A-G4-STORAGE-RESULT.md">G4 storageDomain 两进程与并发实测：基础读回通过；single layout 丢更新，per-record 保留两键</a></div><code>R5A-G4-STORAGE-RESULT.md</code></li>
+<li><div><span class="file-mark">↗</span><a href="NEXT-AFTER-REL.md">REL 之后的下一研究线：无记忆趋同与子智能体多样性（未启动）</a></div><code>NEXT-AFTER-REL.md</code></li></ul>
     <p class="note">完整性：<a href="manifest.json">manifest.json</a> 记录每个发布文件的 SHA-256；远程状态与哈希的读回结果记录在账本中。</p>
   </section>
 
@@ -237,7 +241,7 @@ footer a{color:var(--muted)}
   </section>
 </main>
 <footer>
-  <span>REL · rel.self-mirror/v1 · rev 11</span>
+  <span>REL · rel.self-mirror/v1 · rev 12</span>
   <span><a href="https://github.com/DSM93721/rel-self-governance">GitHub / DSM93721</a> · <a href="https://dsm93721.github.io/rel-self-governance/">Pages</a> · built from state.json</span>
 </footer>
 </body>

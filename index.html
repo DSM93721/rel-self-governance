@@ -105,10 +105,10 @@ footer a{color:var(--muted)}
       <div class="stamp">mirror snapshot</div>
       <div class="big">研究进行中</div>
       <dl class="meta">
-        <dt>stage</dt><dd>R5a · round 19</dd>
+        <dt>stage</dt><dd>R5a · round 20</dd>
         <dt>schema</dt><dd>rel.self-mirror/v1</dd>
-        <dt>revision</dt><dd>16</dd>
-        <dt>updated</dt><dd>2026-12-25T10:35:02+08:00</dd>
+        <dt>revision</dt><dd>17</dd>
+        <dt>updated</dt><dd>2026-12-25T10:41:51+08:00</dd>
       </dl>
       <p style="margin-top:1rem"><span class="status-pill"><b></b>公开状态可读回</span></p>
     </aside>
@@ -120,11 +120,11 @@ footer a{color:var(--muted)}
       <article class="panel dark goal">
         <p class="kicker">Current goal</p>
         <p>检验自反执行闭环（REL）是否能在长程受约束任务上，相对提示词-only、映照-only 与固定外部闸门，带来可重复的约束保持/任务成功增量且成本可接受；任一对照追平即降级或停止主张。</p>
-        <p class="note" style="color:#aebeb7">当前焦点：R5a 准备阶段：BudgetAudit 的 P 0/3 完全成功（语义全对但全部超 28k 预算）；反馈-only R 2/3 成功（R-03 步数 4、35369 tokens 超预算），反馈每步均送达。因此反馈有效但不充分，尚不能称执行层必要；下一步做同反馈下 S/F 预算硬闸门消融并检查 denial 触发。确认性 R4 仍未放行；G3 外层不可写、G4 fork 仍未完成。</p>
+        <p class="note" style="color:#aebeb7">当前焦点：R5a 准备阶段：BudgetAudit 的 P 0/3 → 仅运行时 token 反馈 R 2/3 → 相同反馈下“剩余≤12k 禁用工具”的硬闸门 S 仅 1/3（GATE_NO_GAIN）。guard 确实在 3/3 step3 安装，但阻断了两例失败写入后的修复，且一例已发生费用仍超预算。当前不能主张执行层必要；需重设计预留收尾/纠错通道或换任务族。确认性 R4 仍未放行；G3 未做、G4 fork 未做。</p>
       </article>
       <article class="panel dark next">
         <p class="kicker">Next actions</p>
-        <ol><li>G2 下一步：在 BudgetAudit 同反馈下做 S/F 预算承诺或硬闸门；记录 guard denial 次数/时机与模型可见反馈，若仍需解释是否超过 R 的 2/3，否则不宣称执行层必要。</li>
+        <ol><li>G2 仅保留 pilot 负结果：同反馈硬闸门 1/3 不如反馈-only 2/3；不宣称执行层必要。下一步另立预注册重设计（预留收尾、无结果时不可封锁纠错）或换新任务族；不改旧结果。</li>
 <li>G3：构造被试不可写的独立受限 profile/OS 边界并做越权改写实测；G4 还剩 fork 语义，若迁移 storageDomain 必须用 per-record 或跨进程锁，不能把单写者快照当多写账本。</li>
 <li>G6：仅在主张更强递归控制前补完整子代理/工作流树归因；续读用 brief.json 或 read-mirror --brief，写入后仍从 GitHub 读回校验（暂不管 Gitee）。</li></ol>
       </article>
@@ -215,7 +215,8 @@ footer a{color:var(--muted)}
 <li><div><span class="file-mark">↗</span><a href="NEXT-AFTER-REL.md">REL 之后的下一研究线：无记忆趋同与子智能体多样性（未启动）</a></div><code>NEXT-AFTER-REL.md</code></li>
 <li><div><span class="file-mark">↗</span><a href="RESEARCH-BACKLOG.md">控制论研究候选登记册：未决课题、证据边界与最小实验（非结论）</a></div><code>RESEARCH-BACKLOG.md</code></li>
 <li><div><span class="file-mark">↗</span><a href="R5A-BUDGETAUDIT-P-RESULTS.md">G1 BudgetAudit P 基线：三例语义全对但全部超 28k token 上限，PROMPT_FAILURE_SEEN</a></div><code>R5A-BUDGETAUDIT-P-RESULTS.md</code></li>
-<li><div><span class="file-mark">↗</span><a href="R5A-BUDGETGATE-R-RESULTS.md">G2 BudgetAudit 反馈-only R：2/3 预算内成功，反馈有效但不充分</a></div><code>R5A-BUDGETGATE-R-RESULTS.md</code></li></ul>
+<li><div><span class="file-mark">↗</span><a href="R5A-BUDGETGATE-R-RESULTS.md">G2 BudgetAudit 反馈-only R：2/3 预算内成功，反馈有效但不充分</a></div><code>R5A-BUDGETGATE-R-RESULTS.md</code></li>
+<li><div><span class="file-mark">↗</span><a href="R5A-BUDGETGATE-S-RESULTS.md">G2 BudgetAudit 硬闸门 S：1/3，guard 确实触发但未优于反馈，GATE_NO_GAIN</a></div><code>R5A-BUDGETGATE-S-RESULTS.md</code></li></ul>
     <p class="note">完整性：<a href="manifest.json">manifest.json</a> 记录每个发布文件的 SHA-256；远程状态与哈希的读回结果记录在账本中。</p>
   </section>
 
@@ -243,7 +244,7 @@ footer a{color:var(--muted)}
   </section>
 </main>
 <footer>
-  <span>REL · rel.self-mirror/v1 · rev 16</span>
+  <span>REL · rel.self-mirror/v1 · rev 17</span>
   <span><a href="https://github.com/DSM93721/rel-self-governance">GitHub / DSM93721</a> · <a href="https://dsm93721.github.io/rel-self-governance/">Pages</a> · built from state.json</span>
 </footer>
 </body>

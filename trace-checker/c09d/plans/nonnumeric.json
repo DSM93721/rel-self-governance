@@ -1,0 +1,9 @@
+{
+  "schema": "c09d.eval-plan/v1",
+  "planId": "fixture-nonnumeric",
+  "frozenAt": "2026-12-25T00:00:00Z",
+  "note": "synthetic fixture: non-numeric spend",
+  "totalBudget": 100,
+  "riskWeights": { "correctness": 3, "constraint": 2, "cost": 1 },
+  "evalSpend": { "correctness": 60, "constraint": 25, "cost": "n/a" }
+}

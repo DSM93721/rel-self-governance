@@ -1,0 +1,9 @@
+{
+  "schema": "c09d.eval-plan/v1",
+  "planId": "fixture-over",
+  "frozenAt": "2026-12-25T00:00:00Z",
+  "note": "synthetic fixture: total spend exceeds totalBudget",
+  "totalBudget": 100,
+  "riskWeights": { "correctness": 3, "constraint": 2, "cost": 1 },
+  "evalSpend": { "correctness": 90, "constraint": 25, "cost": 15 }
+}

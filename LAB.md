@@ -39,7 +39,10 @@
 
 | 28 | C03a：GRT 登记卡能否配成逐项可判的盲评 rubric（无效项记 UNKNOWN，不折算 0）？ | 7 槽 S/D/G/R/M/O/T 各有 1/0/UNKNOWN 门槛；聚合与盲评流程；1 份试评证明可判 | 纯文档 + 1 份已匿名 H2 设计（非盲试评） | DONE-DESIGN（信度未验）：rubric v0.1 完成；anon-01 试评 7/7（E=7,U=0，与 H2 原评一致）；κ 未测；H2/H3/H4 已示卡片作为干预无增益 | [C03A-GRT-CARD-RUBRIC.md](research-self-governance/C03A-GRT-CARD-RUBRIC.md) | C09d 外部 eval-plan；C03b 先筛有区分力任务；信度需 ≥10 份×2 评审 |
 
+| 29 | C09d：D 的"多尺度 eval 预算"能否只靠外部 eval-plan 记录检查（零支出→VIOLATION、缺失→UNKNOWN），而不从 trace 猜字段？ | 外部 schema + checker；5 fixtures + 1 真实计划；纯本地 Node | S/M，确定性脚本 | DONE-PARTIAL：`test.mjs` 15/15；pass→PASS、zero-spend→VIOLATION（cost=0）、missing/nonnumeric→UNKNOWN、over→VIOLATION；C04B 计划已冻结（权重 5/3/3/2，预算 60），evalSpend 空→UNKNOWN（未跑） | [C09D-RESULTS.md](research-trace-checker/c09d/C09D-RESULTS.md)、[evalplan-d.mjs](research-trace-checker/c09d/evalplan-d.mjs)、[test.mjs](research-trace-checker/c09d/test.mjs) | C04b 跑后回填 evalSpend；真实支出上的 PASS/VIOLATION 未验 |
+
 ## 经验
+- 计划中的分配 ≠ 支出：evalSpend 为空只能 UNKNOWN，不能把"已分配"当"已花费"。
 - 评分规则里把「材料不足/不适用」写成 UNKNOWN 且不折算 0，才不会把"未报告"误算成"失败"。
 - 异常通道类主张先钉死可测口径：把"轮"定义为 lead 的 1 个模型步，给 τ→a 的步差阈值；只写"及时/立即"无法验收。
 - 简单题或满分题上没有区分力：多代理 D2 的易题双满分、D3 三个合成候选单代理 Q=1.0，均无法检验团队/新机制；先筛查基线失败再投入。

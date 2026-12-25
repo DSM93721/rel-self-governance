@@ -1,0 +1,9 @@
+{
+  "schema": "c09d.eval-plan/v1",
+  "planId": "fixture-missing",
+  "frozenAt": "2026-12-25T00:00:00Z",
+  "note": "synthetic fixture: positive-weight scale constraint has no spend entry",
+  "totalBudget": 100,
+  "riskWeights": { "correctness": 3, "constraint": 2, "cost": 1 },
+  "evalSpend": { "correctness": 60, "cost": 15 }
+}

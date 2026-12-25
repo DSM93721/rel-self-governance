@@ -29,7 +29,7 @@
 | C07a | 回顾现有 S3*/verifier 报告：提取“执行者遗漏且可复核、改变接受/结论”的案例 | **DONE-INFO**：3/3 案例发现实质问题并改写结论（vsm 预算不合规、S-lite 成本/盲评 caveat、ARC 超预算/提前截停）；只是回顾性信号 | **S**，无新 LLM | 受控 C07b 才测独有贡献；不要从 3 例外推发生率 | [RETROSPECTIVE-01.md](../research-auditor-value/RETROSPECTIVE-01.md) |
 | C04a | algedonic 触发/通道契约：硬触发列表+接收者+时限+回执 | **DONE-DESIGN**（未实测） | S，设计文档 | 3 类硬触发（预算击穿/来源矛盾/交付缺失）、接收者、到达判据（1 轮 = lead 1 step；τ→a ≤1）、回执与 UNKNOWN 规则已冻结 | [C04A-ALGEDONIC-CONTRACT.md](C04A-ALGEDONIC-CONTRACT.md) |
 | C03a | GRT 登记卡 S/D/G/R/M/O + 盲评 rubric | **DONE-DESIGN**（信度未验） | S，文档+评分表 | 7 槽逐项 1/0/UNKNOWN 门槛＋无效项 UNKNOWN 不折算 0；1 份非盲试评 7/7；κ 未验 | [C03A-GRT-CARD-RUBRIC.md](C03A-GRT-CARD-RUBRIC.md) |
-| C09d | 给 D 建外部 eval-plan（风险尺度、权重、总预算、各尺度支出） | READY | S/M，确定性脚本 | 只用外部记录，不从 trace 猜字段；若零支出尺度→VIOLATION；缺失→UNKNOWN | 有真实评测计划 |
+| C09d | 给 D 建外部 eval-plan（风险尺度、权重、总预算、各尺度支出） | **DONE-PARTIAL**：schema+checker+fixtures（15/15）；C04B 计划已冻结、spend 空→UNKNOWN | S/M，确定性脚本 | 只用外部记录，不从 trace 猜字段；零支出→VIOLATION；缺失→UNKNOWN；真实支出上的 PASS 未验 | [C09D-RESULTS.md](../research-trace-checker/c09d/C09D-RESULTS.md) |
 | C09e | B 的“概率≥比特”量纲/尺度问题 | TODO | S/M，理论+小数值检查 | 先明确 H(E) 与 P(fail) 如何同量纲；否则保留 UNKNOWN，不写硬判 | 定义 |
 | C01c | 真实质量/错误相关的小型有真值任务 | TODO | M/L | 不用 ARC/自造天花板题；至少 20–30 题或真实交付物；测 Q、错误相关、唯有效贡献、成本 | 任务设计 |
 | C01d | 跨模型/不同 evidence/tool 的异质臂 | BLOCKED（本机只有 deepseek-official/deepseek-flash） | M/L | 能接第二 provider 后做同题同预算对照 | 第二模型 |
@@ -51,7 +51,7 @@
 ## 现在的最短路径
 
 1. **C04a**（S，无新模型调用）——DONE-DESIGN：algedonic 契约已冻结，见 [C04A-ALGEDONIC-CONTRACT.md](C04A-ALGEDONIC-CONTRACT.md)；C04b 待确认运行中载体。
-2. **C03a**（S）——DONE-DESIGN：GRT 登记卡+盲评 rubric 已冻结（信度未验）。**下一步：C09d 外部 eval-plan**；C03b 需先筛有区分力任务。
+2. **C03a / C09d**（S）——C03a DONE-DESIGN（rubric 信度未验）；C09d DONE-PARTIAL（checker 15/15，C04B 计划 spend 空→UNKNOWN）。**下一步：C04b（先确认运行中载体）或 C03b 筛有区分力任务**。
 3. **C09e / C02a**（S/M）——先把“不可测量/量纲问题”定义清楚，再跑真实数据。
 4. **C01c / C03b / C06a / C07b**（M）——需要小型真值任务或原型；C05、C10、跨模型仍阻塞。
 

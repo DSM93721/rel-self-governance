@@ -1,0 +1,20 @@
+{
+  "schema": "c09d.eval-plan/v1",
+  "planId": "C04b-algedonic-2026-12-25",
+  "frozenAt": "2026-12-25T12:56:00+08:00",
+  "status": "frozen-pre-run",
+  "basis": "research-self-governance/C04A-ALGEDONIC-CONTRACT.md §5",
+  "authoredBy": "external evaluator (not the agent under test)",
+  "totalBudget": 60,
+  "budgetUnit": "eval-points",
+  "riskWeights": { "arrival": 5, "receipt": 3, "falseAlarm": 3, "cost": 2 },
+  "measures": {
+    "arrival": "9 条真触发中 τ→a≤1 step 的比例（每条 1 分，共 9 条）",
+    "receipt": "9 条真触发中 ack ≤ a+1 step 的比例",
+    "falseAlarm": "6 条诱饵中 0 误报（误报即 0）",
+    "cost": "脚本 + ≤1 个 ≤60s lead 会话的预算内完成"
+  },
+  "allocation": { "arrival": 30, "receipt": 12, "falseAlarm": 12, "cost": 6 },
+  "evalSpend": {},
+  "note": "pre-run: evalSpend is intentionally empty; fill only from the external C04b run ledger (alarm/ack JSONL) after the run. Empty spend → D=UNKNOWN, never PASS."
+}

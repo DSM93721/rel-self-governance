@@ -1,7 +1,7 @@
 {
   "schema": "rel.self-mirror/v1",
-  "revision": 27,
-  "updated_at": "2026-12-25T11:36:58+08:00",
+  "revision": 28,
+  "updated_at": "2026-12-25T11:47:52+08:00",
   "repo": {
     "owner": "DSM93721",
     "name": "rel-self-governance",
@@ -30,9 +30,9 @@
   },
   "goal": "检验自反执行闭环（REL）是否能在长程受约束任务上，相对提示词-only、映照-only 与固定外部闸门，带来可重复的约束保持/任务成功增量且成本可接受；任一对照追平即降级或停止主张。",
   "stage": "C01",
-  "current_round": 31,
+  "current_round": 32,
   "status": "active",
-  "focus": "C01 行为多样性：pilot01–03 显示 Role/Evidence 降重合增覆盖，但 Clone 批次波动 0.508–0.833。pilot04 ARC 4 题因 8 路 high-reasoning 长生成卡顿；停止指令后 8/8 返回完整答案，事后探索计分：Clone meanQ .5625 vs Method .4375，答案一致率 .4167 vs .2083；不满足方法多样性/质量预设，且为非干净 post-stop 结果。REL 主线因 G3 阻塞暂挂。",
+  "focus": "C01 行为多样性：pilot01–03 显示角色/证据异质降重合增覆盖，但 Clone 批次波动大；pilot04 ARC 的事后探索显示 Method 比 Clone 更低重合但正确率更差，且运行被超长推理拖垮。pilot05 尝试 low reasoning、2 并发清洁复制仍只完成 1/8 并中止；ARC 不再作为常规协作实验载体。下一步换短小客观真值任务（数值估计/短逻辑），控制输出长度再测质量/错误相关。REL 主线因 G3 阻塞暂挂。",
   "hypotheses": [
     {
       "id": "H1",
@@ -67,7 +67,7 @@
     }
   ],
   "next_actions": [
-    "C01 下一步：低 reasoning/2–3 并发做干净 ARC 复制；方法/角色多样性可能只是噪音，必须同时报正确率、独有有效贡献与成本，不能把不重合当收益。",
+    "C01 下一步：放弃 ARC 作为常规载体；设计小、短、输出 <1k tokens 的客观真值任务，用角色/证据/方法异质臂测正确率、独有有效贡献、错误相关与成本。",
     "REL 主线暂挂：G3 仍需独立低权限账户或容器/VM；在到位前不宣称外层不可写或强自控；R4 未放行。",
     "G3：构造被试不可写的独立受限 profile/OS 边界并做越权改写实测；G4 还剩 fork 语义，若迁移 storageDomain 必须用 per-record 或跨进程锁，不能把单写者快照当多写账本。",
     "G6：仅在主张更强递归控制前补完整子代理/工作流树归因；续读用 brief.json 或 read-mirror --brief，写入后仍从 GitHub 读回校验（暂不管 Gitee）。"
@@ -272,6 +272,10 @@
     {
       "label": "C01 pilot 04 事后探索计分：Clone Q .5625 vs Method .4375；更低重合未提升质量",
       "path": "behavioral-diversity/PILOT04-RESULTS.md"
+    },
+    {
+      "label": "C01 pilot 05 预注册与中止：low reasoning/2 并发仍只有 1/8 完成，ARC 实验载体不可行",
+      "path": "behavioral-diversity/LAB.md"
     }
   ],
   "route": [

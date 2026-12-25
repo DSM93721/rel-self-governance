@@ -109,6 +109,9 @@ for (const name of ['pass.json', 'zero-spend.json', 'missing.json', 'over.json',
 for (const name of ['LAB.md', 'RETROSPECTIVE-01.md']) {
   putFile('auditor-value/' + name, join(workspace, 'research-auditor-value', name));
 }
+for (const name of ['LAB.md', 'C12A-MAPPING-PREREG.md', 'C12B-HERITAGE.md', 'sim.mjs', 'sim.test.mjs', 'RESULTS-C12C.md']) {
+  putFile('ogas/' + name, join(workspace, 'research-ogas', name));
+}
 for (const [repoPath, localPath] of [
   ['r3/dsh-rel-0/README.md', 'r3/dsh-rel-0/README.md'],
   ['r3/dsh-rel-0/docs/DETAIL.md', 'r3/dsh-rel-0/docs/DETAIL.md'],

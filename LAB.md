@@ -43,7 +43,10 @@
 
 | 30 | C12 立项：OGAS 与现行 REL/控制论线的交集能否拆成按成本/速度排序、可证伪的小实验？ | 新线登记：C12a–f 分题表各带成本/判据/依赖；主线 C12e 预注册骨架与停止规则；不改写既有结论 | S（纯文档/登记，无模型调用） | DONE-DESIGN（立项）：C12 入 BACKLOG；C12a/b/c/d 起步 S–S/M，C12e/f 主线 M；依赖链 C12a→C12c→C12d→C12e→C12f，C12b 独立；C04b 为 C12e 前置 | [C12-OGAS-MINI-REPLICATION.md](research-self-governance/C12-OGAS-MINI-REPLICATION.md) | 先 C12a/C12b（S，无模型），再 C12c（S/M 本地模拟器）→ C12d 筛查 |
 
+| 31 | C12a–c：OGAS→可测代理的映射/预注册、存世核查、Mini-OGAS 模拟器+oracle 能否在无新模型下先立地基？ | C12a 预注册冻结；C12b 只采信可溯源来源、无工作复现如实写无；C12c 固定种子可复算、oracle=brute-force、测试通过 | S–S/M，纯本地文档+Node，无 LLM | C12a DONE-DESIGN；C12b DONE-INFO（有档案/书籍，无工作复现/无公开源码）；C12c DONE：test 12/12，worldHash 2c221f…，oracle 114（38/38/38） | [C12A-MAPPING-PREREG.md](research-ogas/C12A-MAPPING-PREREG.md)、[C12B-HERITAGE.md](research-ogas/C12B-HERITAGE.md)、[RESULTS-C12C.md](research-ogas/RESULTS-C12C.md)、[sim.mjs](research-ogas/sim.mjs) | C12d 单代理筛查（Q=served/114；≤0.60 才许 C12e） |
+
 ## 经验
+- 先把 oracle 和种子钉死，“复现/超越”才有可复算的分母；没有分母就只是叙事。
 - 引入历史架构（OGAS）时先拆成可对照的微缩实验与成本阶梯；历史叙事本身不构成实验证据。
 - 计划中的分配 ≠ 支出：evalSpend 为空只能 UNKNOWN，不能把"已分配"当"已花费"。
 - 评分规则里把「材料不足/不适用」写成 UNKNOWN 且不折算 0，才不会把"未报告"误算成"失败"。

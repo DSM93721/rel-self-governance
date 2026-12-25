@@ -1,7 +1,7 @@
 {
   "schema": "rel.self-mirror/v1",
-  "revision": 43,
-  "updated_at": "2026-12-25T13:02:57+08:00",
+  "revision": 44,
+  "updated_at": "2026-12-25T13:06:22+08:00",
   "repo": {
     "owner": "DSM93721",
     "name": "rel-self-governance",
@@ -30,9 +30,9 @@
   },
   "goal": "检验自反执行闭环（REL）是否能在长程受约束任务上，相对提示词-only、映照-only 与固定外部闸门，带来可重复的约束保持/任务成功增量且成本可接受；任一对照追平即降级或停止主张。",
   "stage": "C07",
-  "current_round": 46,
+  "current_round": 47,
   "status": "active",
-  "focus": "新增 C12「OGAS 微缩复现线（Mini-OGAS）」：把层级上报→中央计划→反馈微缩成确定性小任务，拆 C12a–f 按成本排序（C12a/b S 文档；C12c 模拟器 S/M；C12d 单代理筛查 Q≤0.60 才跑；C12e 架构对照 M 需 C04b；C12f 全量 vs 异常上浮）。S 级三件仍为设计/部分完成（C04a 未实测、C03a 信度未验、C09d 真实 spend 未验）。REL 因 G3 暂挂。",
+  "focus": "C12 线推进：C12a 预注册、C12b 存世/复现快查（有档案/书籍，无工作复现）、C12c 确定性 Mini-OGAS 模拟器+oracle（test 12/12，worldHash 2c221f…，oracle 114）已 DONE（均无新模型）；下一步 C12d 单代理筛查（Q=served/114，≤0.60 才许 C12e）。S 级三件仍为设计/部分完成（C04a 未实测、C03a 信度未验、C09d 真实 spend 未验）。REL 因 G3 暂挂。",
   "hypotheses": [
     {
       "id": "H1",
@@ -71,7 +71,7 @@
     "REL 主线暂挂：G3 仍需独立低权限账户或容器/VM；在到位前不宣称外层不可写或强自控；R4 未放行。",
     "G3：构造被试不可写的独立受限 profile/OS 边界并做越权改写实测；G4 还剩 fork 语义，若迁移 storageDomain 必须用 per-record 或跨进程锁，不能把单写者快照当多写账本。",
     "G6：仅在主张更强递归控制前补完整子代理/工作流树归因；续读用 brief.json 或 read-mirror --brief，写入后仍从 GitHub 读回校验（暂不管 Gitee）。",
-    "C12 线：先 C12a（映射+Mini-OGAS 预注册）与 C12b（存世/复现核查）均 S 无模型；再 C12c 模拟器（S/M 本地）→ C12d 单代理筛查（Q≤0.60 才许跑团队臂）→ C12e 架构对照（M，需 C04b/alarm_emit）→ C12f 异常上浮 vs 全量上报。"
+    "C12 线：C12a/b/c 已 DONE（无新模型）；下一步 C12d 单代理筛查（S，Q=served/114，≤0.60 才许 C12e）→ C12e 架构对照（M，需 C04b/alarm_emit）→ C12f 异常上浮 vs 全量上报。"
   ],
   "evidence": [
     {
@@ -341,6 +341,18 @@
     {
       "label": "C12 OGAS 微缩复现线：分题与成本排序（规划，未跑）",
       "path": "C12-OGAS-MINI-REPLICATION.md"
+    },
+    {
+      "label": "C12a OGAS→REL 映射 + Mini-OGAS 预注册 v0.1",
+      "path": "ogas/C12A-MAPPING-PREREG.md"
+    },
+    {
+      "label": "C12b OGAS 存世与复现记录快查（有档案/书籍，无工作复现）",
+      "path": "ogas/C12B-HERITAGE.md"
+    },
+    {
+      "label": "C12c Mini-OGAS 模拟器+oracle：test 12/12，oracle 114（worldHash 2c221f…）",
+      "path": "ogas/RESULTS-C12C.md"
     }
   ],
   "route": [

@@ -18,12 +18,13 @@
 - **C04a（设计，未实测）**：algedonic 异常通道契约 v0.1 已冻结（3 类硬触发、lead 为唯一接收者、1 轮=lead 1 step 且 τ→a≤1、回执、漏 1 条即无效）；缺口是运行中子代理→lead 的载体未验证。
 - **C03a（设计，信度未验）**：GRT 登记卡+盲评 rubric 已冻结（7 槽 1/0/UNKNOWN 门槛、无效项记 UNKNOWN 不折算 0）；1 份非盲试评 7/7，κ 未测；卡片作为干预的 H2/H3/H4 无增益边界照旧。
 - **C09d（DONE-PARTIAL）**：D 的外部 eval-plan schema + 确定性 checker 完成（15/15；零支出→VIOLATION、缺失→UNKNOWN）；C04B 真实计划已冻结但 `evalSpend` 空 → UNKNOWN（未跑）。
+- **C12（进行中）**：C12a 预注册、C12b 存世/复现快查、C12c Mini-OGAS 模拟器+oracle 已完成（均无模型）；worldHash 2c221f…、oracle 114（38/38/38）；无工作复现记录；下一步 C12d 单代理筛查。
 
 ## 下一步（按成本/速度）
 
 已补 S 级三件：**C04a 异常通道契约**（[C04A-ALGEDONIC-CONTRACT.md](C04A-ALGEDONIC-CONTRACT.md)）、**C03a GRT 登记卡+盲评 rubric**（[C03A-GRT-CARD-RUBRIC.md](C03A-GRT-CARD-RUBRIC.md)）、**C09d 外部 eval-plan**（[C09D-RESULTS.md](../research-trace-checker/c09d/C09D-RESULTS.md)），均无新模型调用（C09d 仅本地脚本）。
 下一步按成本：C04b（先确认运行中载体或补 `alarm_emit`；跑后回填 evalSpend）、C03b（先筛有区分力任务）、rubric 信度检验（≥10 份×2 评审）。
-新增 **C12「OGAS 微缩复现线」**（[C12-OGAS-MINI-REPLICATION.md](C12-OGAS-MINI-REPLICATION.md)）：C12a/C12b（S，无模型）→ C12c 模拟器（S/M 本地）→ C12d 单代理筛查 → 过门才 C12e 架构对照（M，需 C04b）→ C12f 异常上浮 vs 全量上报。
+新增 **C12「OGAS 微缩复现线」**（[C12-OGAS-MINI-REPLICATION.md](C12-OGAS-MINI-REPLICATION.md)）：C12a/b/c 已 DONE（[C12A 预注册](../research-ogas/C12A-MAPPING-PREREG.md)、[C12B 快查](../research-ogas/C12B-HERITAGE.md)、[C12c 结果](../research-ogas/RESULTS-C12C.md)）；下一步 **C12d 单代理筛查**（S，Q=served/114；≤0.60 才许 C12e）→ C12e（M，需 C04b）→ C12f（M）。
 然后：C01c 小型有真值质量任务、C06a、C07b 受控 ±S3*；C05/C10 需外部环境/真正困难任务；C11 文献线独立。
 
 ## 工作方式与坑

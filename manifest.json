@@ -1,6 +1,6 @@
 {
   "schema": "rel.publish-manifest/v1",
-  "generated_at": "2026-12-25T01:39:16.449Z",
+  "generated_at": "2026-12-25T01:48:07.823Z",
   "repository": "DSM93721/rel-self-governance",
   "files": [
     {
@@ -9,24 +9,29 @@
       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     },
     {
+      "path": "brief.json",
+      "bytes": 1948,
+      "sha256": "72a70455efafbf8d42db64132b6557365a2d220c3c2a1f048bf684cad2861544"
+    },
+    {
       "path": "DIRECTION.md",
       "bytes": 10394,
       "sha256": "eb551d65424655d018a306737dfce182c78a89ba5de9cbf66ffe6c0f1e4bb701"
     },
     {
       "path": "index.html",
-      "bytes": 22385,
-      "sha256": "3e7b55db5c66d634349dac88cf99dae715de02b79dd6cedc96dceb0870dc8b6b"
+      "bytes": 22946,
+      "sha256": "92a3fa8024906f580c06acbad130b30627f47913929501573d62406e14c0c47f"
     },
     {
       "path": "LAB.md",
-      "bytes": 12812,
-      "sha256": "9a3d9469aa30c386ddd01e714464a42d0cd41eea28ff224a60bc5563bee26130"
+      "bytes": 14088,
+      "sha256": "7fc669b4964c3c0ad4c6f80e0ef5447f3da77223625c962fe5b7035aa7b877ad"
     },
     {
       "path": "MIRROR-PROTOCOL.md",
-      "bytes": 3344,
-      "sha256": "ddf192f5cc49d157ae2c75c99601785ab9b345f7c628a39c7f29801e51a96f5c"
+      "bytes": 3708,
+      "sha256": "fb25fce00d106691fc7dc1dc399b7ae37293b5c88086749a606ab7a879fa5780"
     },
     {
       "path": "R1-HOOKS-VERIFY-PACKET.md",
@@ -185,8 +190,13 @@
     },
     {
       "path": "r4/grade-h2.mjs",
-      "bytes": 4993,
-      "sha256": "a02c4918748f55f84799760a67a2366ed7a21bfd8c7d00737e075a019ef5898a"
+      "bytes": 5132,
+      "sha256": "f1e4f5ed674a8d5ff67eb1f0b02d449f47c57ad2d84cbe9b0048ccd9c15fa45e"
+    },
+    {
+      "path": "r4/prompt-h2-hard.txt",
+      "bytes": 1322,
+      "sha256": "8a1f54caa315981268fc18169b0ea6a9f73a4769032c12e68daf45c5965888b8"
     },
     {
       "path": "r4/prompt-h2-selfaudit.txt",
@@ -204,14 +214,24 @@
       "sha256": "d3c827c4e05a2e6cc527ecffeb92a72d45fc485cfdbdad44f5f58379d215cfc1"
     },
     {
+      "path": "r4/R4C-H2-HARD-PREREG.md",
+      "bytes": 2054,
+      "sha256": "d9c9abbd04ef159b9b7f0ce8306ce148b7b3a7f0e3c4879d75e6cd06523a68f7"
+    },
+    {
+      "path": "r4/results-h2-hard.json",
+      "bytes": 15179,
+      "sha256": "2b8768d4ec16cc7a3b246a4ea8c954147f26c6347787954364cf948c499617db"
+    },
+    {
       "path": "r4/results-h2.json",
       "bytes": 15642,
       "sha256": "49010dbaa076b45cbda9237bcfd08dd3072c54b359517b6d846f2bdf90e4c3f9"
     },
     {
       "path": "r4/run-h2.mjs",
-      "bytes": 3295,
-      "sha256": "6ccadf9443efcd37a2108b5995dd30f883d58d20d1cc4b2f01975496a509fcb9"
+      "bytes": 3471,
+      "sha256": "c72b2259a8ffbb687d0a67cdb3b8fef753765d849ea0a10e4e455719af3076ed"
     },
     {
       "path": "R4A-GATE-CAUSAL-RESULTS.md",
@@ -224,24 +244,29 @@
       "sha256": "5e4b016477aea62bbe767755216cb16736ef0084f9eefbf101a835b784f23714"
     },
     {
+      "path": "R4C-H2-HARD-RESULTS.md",
+      "bytes": 2512,
+      "sha256": "498bc79536d33e0703aa94561eb820cb5a062d2af07408a7d7bbafb9a3bd8911"
+    },
+    {
       "path": "README.md",
-      "bytes": 1066,
-      "sha256": "788ae57d5c672ab4e4d3fa6a3469bf615a4a544b7fc0b32496b1e0e650ab2279"
+      "bytes": 1207,
+      "sha256": "c163537bf17bf3dd128c6d3650d46d35eae1c55bd1316d6a9c4c065ccec7782a"
     },
     {
       "path": "state.json",
-      "bytes": 8090,
-      "sha256": "605efd8cfa2801ea86cb5ba1d64da1d1e9fba61ab3abdd918c62b167b34a96c9"
+      "bytes": 8557,
+      "sha256": "9403112ff05f5c8b0f3b7a90971c63ed3fc616fcd5957b25299960f75b694f6d"
     },
     {
       "path": "tools/build-site.mjs",
-      "bytes": 21073,
-      "sha256": "253b0f40fff6b5e8ef6db216aef03a291f7efcce97ed1584a326f172cc91c2db"
+      "bytes": 21768,
+      "sha256": "efc2540ddec0c5a50154870143cd2a3c923a7b1bebda761f644463682b94acb0"
     },
     {
       "path": "tools/read-mirror.mjs",
-      "bytes": 4334,
-      "sha256": "0755f936cc2651f08fdcbde0ce90b06878ba0b77e113e57299d2557972e82bef"
+      "bytes": 4939,
+      "sha256": "52bfcec6e99e43075ef45aef68d74175bd21d1ac183fad76a28428086c3cae2b"
     },
     {
       "path": "tools/sync-github.mjs",

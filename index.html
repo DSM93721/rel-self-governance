@@ -105,10 +105,10 @@ footer a{color:var(--muted)}
       <div class="stamp">mirror snapshot</div>
       <div class="big">研究进行中</div>
       <dl class="meta">
-        <dt>stage</dt><dd>R3 · round 9</dd>
+        <dt>stage</dt><dd>R3 · round 10</dd>
         <dt>schema</dt><dd>rel.self-mirror/v1</dd>
-        <dt>revision</dt><dd>8</dd>
-        <dt>updated</dt><dd>2026-12-25T09:37:49+08:00</dd>
+        <dt>revision</dt><dd>9</dd>
+        <dt>updated</dt><dd>2026-12-25T09:47:31+08:00</dd>
       </dl>
       <p style="margin-top:1rem"><span class="status-pill"><b></b>公开状态可读回</span></p>
     </aside>
@@ -120,14 +120,14 @@ footer a{color:var(--muted)}
       <article class="panel dark goal">
         <p class="kicker">Current goal</p>
         <p>检验自反执行闭环（REL）是否能在长程受约束任务上，相对提示词-only、映照-only 与固定外部闸门，带来可重复的约束保持/任务成功增量且成本可接受；任一对照追平即降级或停止主张。</p>
-        <p class="note" style="color:#aebeb7">当前焦点：R4b H2 pilot：固定检查表 F 3/3、行动者自选 S 3/3，两臂都精确且提交成功 → H2_CEILING_NO_DISCRIMINATION，不支持 H2。S 自选的是文件检查而非 metric_min，仍按 prompt 调用 rel_metrics。soft REL-0 0.1.2 / dsh-superop 0.3.2 新增 metric_min 与固定检查表模式。下一步需更难/动态任务与更强 F。</p>
+        <p class="note" style="color:#aebeb7">当前焦点：R4c 更难 H2 仍天花板：F 3/3、S 3/3，两轮 H2 pilot 都无区分力，停止在 SelfAudit 上重复；H2 仍无支持证据。本轮加 mirror brief.json（约1.95KB vs state 8.1KB）与 read-mirror --brief 降低续读开销。下一步是真正需要不同检查器覆盖的动态/多任务家族，而非继续加同一类样本。</p>
       </article>
       <article class="panel dark next">
         <p class="kicker">Next actions</p>
-        <ol><li>H2 下一轮：构造更难/动态约束任务与更强 F（多任务固定表/同检查器库），让自选与固定真的产生覆盖差异；R4b 天花板不算支持。</li>
+        <ol><li>H2 下一轮：放弃继续加 SelfAudit 样本；构造动态约束/多任务家族，使自选与固定真的产生检查器覆盖差异，并使用独立评分器。</li>
 <li>把数字收尾闸门泛化到非 SelfAudit 任务，测任务成功/违规/恢复/成本；不要把机制复述当任务效用。</li>
 <li>R3 加固：账本迁移到 storageDomain/受限 profile 的外层不可写边界，补完整子代理/工作流树归因与跨会话持久化。</li>
-<li>镜像：每轮有证据的判定后更新 state.json、页面、manifest 并在 GitHub/Gitee 读回校验；不把镜像当权威。</li></ol>
+<li>续读用 brief.json / read-mirror --brief；完整 state.json 仅在需要计划细节时读；镜像写后仍在 GitHub/Gitee 读回校验。</li></ol>
       </article>
     </div>
     <ol class="loop" aria-label="自反执行闭环的四个部件">
@@ -202,7 +202,10 @@ footer a{color:var(--muted)}
 <li><div><span class="file-mark">↗</span><a href="R4A-GATE-CAUSAL-RESULTS.md">R4a 结果：N 3/3 vs N0 0/3，仅 H1 窄机制信号</a></div><code>R4A-GATE-CAUSAL-RESULTS.md</code></li>
 <li><div><span class="file-mark">↗</span><a href="r4/R4B-H2-PREREG.md">R4b H2 预注册：固定检查表 F vs 自选检查器 S</a></div><code>r4/R4B-H2-PREREG.md</code></li>
 <li><div><span class="file-mark">↗</span><a href="R4B-H2-RESULTS.md">R4b 结果：F 3/3、S 3/3，H2 任务天花板，不支持 H2</a></div><code>R4B-H2-RESULTS.md</code></li>
-<li><div><span class="file-mark">↗</span><a href="r4/results-h2.json">R4b 机读：逐 run 承诺、工具调用、数字与提交</a></div><code>r4/results-h2.json</code></li></ul>
+<li><div><span class="file-mark">↗</span><a href="r4/results-h2.json">R4b 机读：逐 run 承诺、工具调用、数字与提交</a></div><code>r4/results-h2.json</code></li>
+<li><div><span class="file-mark">↗</span><a href="r4/R4C-H2-HARD-PREREG.md">R4c 更硬 H2 预注册：不向模型提示使用指标工具</a></div><code>r4/R4C-H2-HARD-PREREG.md</code></li>
+<li><div><span class="file-mark">↗</span><a href="R4C-H2-HARD-RESULTS.md">R4c 结果：F/S 仍都 3/3，两轮 H2 pilot 天花板</a></div><code>R4C-H2-HARD-RESULTS.md</code></li>
+<li><div><span class="file-mark">↗</span><a href="r4/results-h2-hard.json">R4c 机读结果：逐 run 承诺、工具、数字、提交</a></div><code>r4/results-h2-hard.json</code></li></ul>
     <p class="note">完整性：<a href="manifest.json">manifest.json</a> 记录每个发布文件的 SHA-256；远程状态与哈希的读回结果记录在账本中。</p>
   </section>
 
@@ -230,7 +233,7 @@ footer a{color:var(--muted)}
   </section>
 </main>
 <footer>
-  <span>REL · rel.self-mirror/v1 · rev 8</span>
+  <span>REL · rel.self-mirror/v1 · rev 9</span>
   <span><a href="https://github.com/DSM93721/rel-self-governance">GitHub / DSM93721</a> · <a href="https://dsm93721.github.io/rel-self-governance/">Pages</a> · built from state.json</span>
 </footer>
 </body>

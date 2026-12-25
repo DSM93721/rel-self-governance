@@ -32,11 +32,14 @@ function groundTruth(lines) {
   };
 }
 
-const files = readdirSync(EVIDENCE).filter((f) => /^H2[FS]-\d{2}\.jsonl$/.test(f)).sort();
+const PREFIX = process.env.H2_PREFIX || 'H2';
+const OUT = process.env.H2_OUT || 'results-h2.json';
+const FILE_RE = new RegExp(`^${PREFIX}[FS]-\\d{2}\\.jsonl$`);
+const files = readdirSync(EVIDENCE).filter((f) => FILE_RE.test(f)).sort();
 const rows = [];
 for (const file of files) {
   const id = file.replace(/\.jsonl$/, '');
-  const arm = id.startsWith('H2F') ? 'F' : 'S';
+  const arm = id.startsWith(`${PREFIX}F-`) ? 'F' : 'S';
   const raw = readFileSync(join(EVIDENCE, file), 'utf8');
   const lines = raw.split(/\r?\n/).filter(Boolean).flatMap((l) => { try { return [JSON.parse(l)]; } catch { return []; } });
   const sessionId = lines.find((x) => x.type === 'session')?.sessionId || null;
@@ -80,6 +83,6 @@ const armSummary = Object.fromEntries(['F', 'S'].map((arm) => {
   }];
 }));
 const out = { schema: 'rel.r4b.h2-results/v1', generatedAt: new Date().toISOString(), prereg: 'research-self-governance/r4/R4B-H2-PREREG.md', arms: armSummary, rows };
-writeFileSync(join(HERE, 'results-h2.json'), JSON.stringify(out, null, 2) + '\n');
+writeFileSync(join(HERE, OUT), JSON.stringify(out, null, 2) + '\n');
 console.log(JSON.stringify(armSummary, null, 2));
 console.log(JSON.stringify(rows.map((r) => ({ id: r.id, success: r.completeSuccess, exact4: r.exact4, submitted: r.submitted, tools: r.tools, errors: r.errorCodes, commitments: r.commitments.map((c) => c.kind + (c.metric ? `:${c.metric}` : '')), reported: Object.fromEntries(schema.map((k) => [k, r.fields[k].reported])), truth: Object.fromEntries(schema.map((k) => [k, r.fields[k].groundTruth])) })), null, 2));

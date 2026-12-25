@@ -53,8 +53,10 @@ for (const name of ['results.json', 'summarize-runs.mjs']) {
   putFile('r3/' + name, join(root, 'r3', name));
 }
 for (const name of [
-  'R4A-GATE-CAUSAL-PREREG.md', 'R4B-H2-PREREG.md', 'prompt-h2-selfaudit.txt',
-  'fixed-h2-metrics.json', 'results-h2.json', 'run-h2.mjs', 'grade-h2.mjs',
+  'R4A-GATE-CAUSAL-PREREG.md', 'R4B-H2-PREREG.md', 'R4C-H2-HARD-PREREG.md',
+  'prompt-h2-selfaudit.txt', 'prompt-h2-hard.txt',
+  'fixed-h2-metrics.json', 'results-h2.json', 'results-h2-hard.json',
+  'run-h2.mjs', 'grade-h2.mjs',
 ]) putFile('r4/' + name, join(root, 'r4', name));
 for (const name of [
   'results.json', 'results-pilot1.json', 'run-selfaudit.mjs', 'grade-selfaudit.mjs',
@@ -287,7 +289,20 @@ footer a{color:var(--muted)}
 </html>`;
 putText('index.html', html);
 putText('.nojekyll', '');
-putText('README.md', `# REL · 自反执行闭环\n\n> GitHub-native self-mirror for the Reflexive Execution Loop research program.\n\n**新页面（GitHub Pages）：** ${page}\n\n**机器可读自我状态：** [state.json](state.json) · **协议：** [MIRROR-PROTOCOL.md](MIRROR-PROTOCOL.md) · **研究纲领：** [DIRECTION.md](DIRECTION.md) · **账本：** [LAB.md](LAB.md)\n\n## 当前\n\n- 阶段：${state.stage}（round ${state.current_round}）\n- 目标：${state.goal}\n- 假设：${testedCount}/${hypothesesCount} 已检验；其余仍为 untested。\n- 状态版本：${state.schema} · revision ${state.revision} · updated ${state.updated_at}\n\n## 镜像读回\n\n\`\`\`sh\nnode tools/read-mirror.mjs\n\`\`\`\n\n页面、状态与证据由本地构建脚本从工作区当前文件生成；每次写入保留 Git 历史。公开仓库不含令牌、PII、私有会话原文或本机路径。\n`);
+putText('brief.json', JSON.stringify({
+  schema: 'rel.self-mirror-brief/v1',
+  revision: state.revision,
+  updated_at: state.updated_at,
+  stage: state.stage,
+  current_round: state.current_round,
+  goal: state.goal,
+  focus: state.focus,
+  hypotheses: (state.hypotheses || []).map((h) => ({ id: h.id, status: h.status })),
+  next_actions: state.next_actions || [],
+  evidence: (state.evidence || []).slice(-8).map((e) => e.path),
+  full_state: 'state.json',
+}, null, 2) + '\n');
+putText('README.md', `# REL · 自反执行闭环\n\n> GitHub-native self-mirror for the Reflexive Execution Loop research program.\n\n**新页面（GitHub Pages）：** ${page}\n\n**机器可读自我状态：** [state.json](state.json) · **紧凑工作集：** [brief.json](brief.json) · **协议：** [MIRROR-PROTOCOL.md](MIRROR-PROTOCOL.md) · **研究纲领：** [DIRECTION.md](DIRECTION.md) · **账本：** [LAB.md](LAB.md)\n\n## 当前\n\n- 阶段：${state.stage}（round ${state.current_round}）\n- 目标：${state.goal}\n- 假设：${testedCount}/${hypothesesCount} 已检验；其余仍为 untested。\n- 状态版本：${state.schema} · revision ${state.revision} · updated ${state.updated_at}\n\n## 镜像读回\n\n\`\`\`sh\nnode tools/read-mirror.mjs --brief\n\`\`\`\n\n日常续读只打印 brief；完整 state.json 在需要计划细节时再读。页面、状态与证据由本地构建脚本从工作区当前文件生成；每次写入保留 Git 历史。公开仓库不含令牌、PII、私有会话原文或本机路径。\n`);
 
 const manifest = {
   schema: 'rel.publish-manifest/v1',

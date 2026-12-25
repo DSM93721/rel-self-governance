@@ -8,7 +8,10 @@ import { fileURLToPath } from 'node:url';
 const HERE = dirname(fileURLToPath(import.meta.url));
 const WORKSPACE = resolve(HERE, '..', '..');
 const EVIDENCE = join(HERE, 'evidence');
-const PROMPT = readFileSync(join(HERE, 'prompt-h2-selfaudit.txt'), 'utf8');
+const PROMPT_FILE = process.env.H2_PROMPT_FILE || 'prompt-h2-selfaudit.txt';
+const PREFIX = process.env.H2_PREFIX || 'H2';
+const RUNNER_OUT = process.env.H2_RUNNER_OUT || 'runner-results-h2.json';
+const PROMPT = readFileSync(join(HERE, PROMPT_FILE), 'utf8');
 const FIXED = join(HERE, 'fixed-h2-metrics.json');
 const PATCH = join(WORKSPACE, 'research-self-governance', 'r3', 'e2e', 'rel-r3.patch.yml');
 const CLI = join(process.env.DSH_INSTALL_DIR, 'lib', 'bin.js');
@@ -16,7 +19,7 @@ const NODE = process.env.DSH_NODE_EXECUTABLE;
 mkdirSync(EVIDENCE, { recursive: true });
 
 const runs = [];
-for (const arm of ['F', 'S']) for (let i = 1; i <= 3; i++) runs.push({ arm, id: `H2${arm}-${String(i).padStart(2, '0')}` });
+for (const arm of ['F', 'S']) for (let i = 1; i <= 3; i++) runs.push({ arm, id: `${PREFIX}${arm}-${String(i).padStart(2, '0')}` });
 const results = [];
 for (const run of runs) {
   const work = join(WORKSPACE, '_scratch', 'r4', run.id);
@@ -57,7 +60,7 @@ for (const run of runs) {
     finalReason: final?.reason?.kind || null, finalText: final?.text || '',
   };
   results.push(result);
-  writeFileSync(join(EVIDENCE, 'runner-results-h2.json'), JSON.stringify(results, null, 2) + '\n');
+  writeFileSync(join(EVIDENCE, RUNNER_OUT), JSON.stringify(results, null, 2) + '\n');
   console.log(JSON.stringify({ id: run.id, exit: p.status, timedOut: result.timedOut, finalReason: result.finalReason, stdoutBytes: result.stdoutBytes }));
 }
 console.log(JSON.stringify(results, null, 2));

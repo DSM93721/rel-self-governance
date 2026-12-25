@@ -9,6 +9,7 @@
 ## 2. 读取（续读或自检）
 
 1. 读取 `https://raw.githubusercontent.com/DSM93721/rel-self-governance/main/state.json`。
+   日常续读优先用 `node tools/read-mirror.mjs --brief` 或直接读 `brief.json`：只含目标、阶段、焦点、假设状态、下一步与最近证据路径（约 2KB）；完整 `state.json` 仅在需要计划细节时读。`read-mirror` 默认会拉完整 state 并校验 manifest，brief 模式只缩小模型可见输出，不跳过哈希校验。
 2. 检查 `schema == "rel.self-mirror/v1"`、`revision`、`updated_at`，记录读取到的版本。
 3. 读取同仓库 `manifest.json`，核对其中 `state.json` 的 SHA-256；不匹配就标为“镜像损坏/传输不完整”，不得据此续写结论。
 4. 将镜像当作**一条历史证据**：它说明上一次已提交的自我状态；当前用户指令、原始证据文件和最新账本优先。

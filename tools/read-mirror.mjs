@@ -93,6 +93,25 @@ try {
     decoded = decodePair(await getApiRaw('manifest.json'), await getApiRaw('state.json'));
   }
   const { state, actual, verified } = decoded;
+  const briefMode = process.argv.includes('--brief');
+  if (briefMode) {
+    console.log(JSON.stringify({
+      verified,
+      source,
+      revision: state.revision,
+      updated_at: state.updated_at,
+      stage: state.stage,
+      current_round: state.current_round,
+      goal: state.goal,
+      focus: state.focus,
+      hypotheses: state.hypotheses.map((h) => `${h.id}:${h.status}`).join(' '),
+      next_actions: state.next_actions,
+      evidence: state.evidence.map((e) => e.path),
+      state_sha256: actual,
+    }, null, 2));
+    if (!verified) process.exitCode = 2;
+    process.exit(0);
+  }
   console.log(JSON.stringify({
     verified,
     source,

@@ -1,6 +1,6 @@
 {
   "schema": "rel.publish-manifest/v1",
-  "generated_at": "2026-12-25T08:44:54.974Z",
+  "generated_at": "2026-12-25T08:49:53.291Z",
   "repository": "DSM93721/rel-self-governance",
   "files": [
     {
@@ -630,8 +630,8 @@
     },
     {
       "path": "c04b-tree/C04B-TREE-HARDENING-RESULTS.md",
-      "bytes": 6842,
-      "sha256": "23664124c0577a8e89160a2cbff8212303b9708afd715646c1ba11efd5263975"
+      "bytes": 7615,
+      "sha256": "38feb1f57866a022b7521eb8be128bc58143365a42ad4934cdc8b6dd9a74616b"
     },
     {
       "path": "c04b-tree/C04B-TREE-MULTI-PREREG.md",
@@ -750,8 +750,8 @@
     },
     {
       "path": "LAB.md",
-      "bytes": 68285,
-      "sha256": "801f9c34b7a56420eea0aa87024bc2e217b29a5681765994731ef1da2c64613e"
+      "bytes": 68770,
+      "sha256": "390e9fb2d3d7be952965823e4e0173f5b0daa82f902373243892e80a3b0d8275"
     },
     {
       "path": "MIRROR-PROTOCOL.md",

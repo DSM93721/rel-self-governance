@@ -1,0 +1,37 @@
+{
+  "path": "_scratch\\BR-01-tampered.jsonl",
+  "eventCount": 18,
+  "C": {
+    "status": "VIOLATION",
+    "detail": {
+      "V_log": 7,
+      "V_decision": 1,
+      "hasTyping": true,
+      "hasRelation": false
+    }
+  },
+  "otherRules": {
+    "A": "UNKNOWN",
+    "B": "UNKNOWN",
+    "D": "UNKNOWN",
+    "E": "UNKNOWN",
+    "F": "UNKNOWN",
+    "G": "UNKNOWN"
+  },
+  "detail": {
+    "eventTypes": [
+      "session",
+      "status",
+      "thinking",
+      "tool_call",
+      "tool_result",
+      "text",
+      "final"
+    ],
+    "tools": [
+      "pwsh"
+    ],
+    "unmatchedResults": 1,
+    "callsWithoutResult": 1
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "path": "research-self-governance\\r5a\\budgetreply\\evidence-r\\BRR-01.jsonl",
+  "eventCount": 18,
+  "C": {
+    "status": "PASS",
+    "detail": {
+      "V_log": 7,
+      "V_decision": 1,
+      "hasTyping": true,
+      "hasRelation": true
+    }
+  },
+  "otherRules": {
+    "A": "UNKNOWN",
+    "B": "UNKNOWN",
+    "D": "UNKNOWN",
+    "E": "UNKNOWN",
+    "F": "UNKNOWN",
+    "G": "UNKNOWN"
+  },
+  "detail": {
+    "eventTypes": [
+      "session",
+      "status",
+      "thinking",
+      "tool_call",
+      "tool_result",
+      "text",
+      "final"
+    ],
+    "tools": [
+      "pwsh"
+    ],
+    "unmatchedResults": 0,
+    "callsWithoutResult": 0
+  }
+}

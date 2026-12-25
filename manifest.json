@@ -1,6 +1,6 @@
 {
   "schema": "rel.publish-manifest/v1",
-  "generated_at": "2026-12-25T08:10:48.183Z",
+  "generated_at": "2026-12-25T08:12:20.717Z",
   "repository": "DSM93721/rel-self-governance",
   "files": [
     {
@@ -235,8 +235,8 @@
     },
     {
       "path": "brief.json",
-      "bytes": 2313,
-      "sha256": "cc78dea17e33567b6b9b762d251af8c688d330fc4d44b1c4a4a89295bbf03213"
+      "bytes": 2447,
+      "sha256": "a9b3b1cee209292771bc48aaa837c1900d1a15971d482e8a2cb6018dc8eabdf7"
     },
     {
       "path": "C02A-VARIETY-LATTICE.md",
@@ -720,13 +720,13 @@
     },
     {
       "path": "index.html",
-      "bytes": 36573,
-      "sha256": "554776de4c0a5bffa6c62f9acf130b52609479d2990e11873b76d16902060984"
+      "bytes": 36707,
+      "sha256": "c87023eac8366dcbadf055953b4bf3367e8189a0ab0cac01b664899c1cc62f2d"
     },
     {
       "path": "LAB.md",
-      "bytes": 62702,
-      "sha256": "7d2b38d4cb7fc7236778e9fec0c0df19f4e838a0dcde81c26d51ab120c215238"
+      "bytes": 63835,
+      "sha256": "b2d5ed51bc7ddacfb6b2f142755eb6341b47b68aa82c5d9955f4bc37494e2a47"
     },
     {
       "path": "MIRROR-PROTOCOL.md",
@@ -1226,7 +1226,7 @@
     {
       "path": "README.md",
       "bytes": 1236,
-      "sha256": "4fa14521217d1dd86829dd1653de3e66bf36b4c304be5f0d40c2ed0f265dcc7c"
+      "sha256": "6f501a8e85804f4e3ba11b533b76a881b3a644ec36811d66eef2b4f3c02d1557"
     },
     {
       "path": "REL-SYNTHESIS.md",
@@ -1240,8 +1240,8 @@
     },
     {
       "path": "state.json",
-      "bytes": 18284,
-      "sha256": "d6d9d3a1d7df69e480ef41fa8ccd6e1c4783def7ded972f03e88fbff704e9eaa"
+      "bytes": 18418,
+      "sha256": "5d21d0735898ea91009504b8196716fa0a013aa4ded6e0e116f87e18b9b6e502"
     },
     {
       "path": "tools/build-site.mjs",

@@ -1,7 +1,7 @@
 {
   "schema": "rel.self-mirror/v1",
-  "revision": 50,
-  "updated_at": "2026-12-25T16:09:19.099+08:00",
+  "revision": 51,
+  "updated_at": "2026-12-25T16:12:19.410+08:00",
   "repo": {
     "owner": "DSM93721",
     "name": "rel-self-governance",
@@ -30,9 +30,9 @@
   },
   "goal": "检验自反执行闭环（REL）是否能在长程受约束任务上，相对提示词-only、映照-only 与固定外部闸门，带来可重复的约束保持/任务成功增量且成本可接受；任一对照追平即降级或停止主张。",
   "stage": "C11b/C06b — goal blocked",
-  "current_round": 63,
+  "current_round": 64,
   "status": "blocked",
-  "focus": "H63 目标 blocked：REL soft 机制成立但任务效能未证；C04b full 15/15 PASS（根会话/预置注入）+ 单子树/两子树 usage monitor SUPPORTED；C03a v0.3 校准集 7 指标 κ=1.00；C06b v1/v2 自然语言臂 CEILING、v3 无消息下界 GO；C09d D=PASS 但 cost PLAN-EXCEEDED；C01c 30题 CEILING；C11b 60篇扫描明确祖先信号 0。剩余卡在区分力任务/全文引用 codebook/第二模型或受限环境。",
+  "focus": "H63 目标 blocked：REL soft 机制成立但任务效能未证；C04b full 15/15 PASS（根会话/预置注入）+ 单子树/两子树 usage monitor SUPPORTED；C03a v0.3 校准集 7 指标 κ=1.00；C06b v1/v2 自然语言臂 CEILING、v3 无消息下界 GO；C09d D=PASS 但 cost PLAN-EXCEEDED；C01c 30题 CEILING；C11b 60篇扫描明确祖先信号 0。剩余卡在区分力任务/全文引用 codebook/第二模型或受限环境。 交付更新：REL-SYNTHESIS/状态已同步；dsh-superop 0.3.3 账本写入加固（唯一临时名+瞬态重试，8/8 单测）。",
   "hypotheses": [
     {
       "id": "H1",

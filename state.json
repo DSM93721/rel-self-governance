@@ -1,7 +1,7 @@
 {
   "schema": "rel.self-mirror/v1",
-  "revision": 51,
-  "updated_at": "2026-12-25T16:12:19.410+08:00",
+  "revision": 52,
+  "updated_at": "2026-12-25T16:44:18.889+08:00",
   "repo": {
     "owner": "DSM93721",
     "name": "rel-self-governance",
@@ -29,10 +29,10 @@
     ]
   },
   "goal": "检验自反执行闭环（REL）是否能在长程受约束任务上，相对提示词-only、映照-only 与固定外部闸门，带来可重复的约束保持/任务成功增量且成本可接受；任一对照追平即降级或停止主张。",
-  "stage": "C11b/C06b — goal blocked",
-  "current_round": 64,
+  "stage": "C04b tree monitor hardened — 主目标 blocked",
+  "current_round": 69,
   "status": "blocked",
-  "focus": "H63 目标 blocked：REL soft 机制成立但任务效能未证；C04b full 15/15 PASS（根会话/预置注入）+ 单子树/两子树 usage monitor SUPPORTED；C03a v0.3 校准集 7 指标 κ=1.00；C06b v1/v2 自然语言臂 CEILING、v3 无消息下界 GO；C09d D=PASS 但 cost PLAN-EXCEEDED；C01c 30题 CEILING；C11b 60篇扫描明确祖先信号 0。剩余卡在区分力任务/全文引用 codebook/第二模型或受限环境。 交付更新：REL-SYNTHESIS/状态已同步；dsh-superop 0.3.3 账本写入加固（唯一临时名+瞬态重试，8/8 单测）。",
+  "focus": "C04b 树预算监控加固 CLOSED（M1–M4）：M1–M3 纯单测 18/18；M4 单次预注册两子 E2E cap40000：rootBefore 25201 + 子 8196 + 8287 = 41684>40000，root+任一单子<40000，1 alarm/emit/inject/ack 同 id，trigger3→inject4→ack4，final TREE_HARDENED_ACKED，sidecar emitted=true/final treeCumulative 59898。边界：单写者 sidecar temp+rename，非多进程事务；无新 decoy、无真实嵌套孙 E2E、未测多写/崩溃瞬间/实时流/提交动作缺失。主目标仍 blocked：REL 机制成立但任务效能未证；C06b 自然语言臂天花板、C11b 明确祖先信号 0；等待区分力任务/全文引用 codebook/第二模型或受限环境。",
   "hypotheses": [
     {
       "id": "H1",
@@ -71,7 +71,7 @@
     "C03b/C07b/C01c：先找有区分力任务（H2/H3、C12d、C01c 30题已天花板）；不因信度达标自动开跑。",
     "C11b：需全文引用上下文语料与冻结 codebook；当前60篇摘要/被引标题明确 cybernetics/control 信号为0，按现行标签 κ 会 UNDEFINED。",
     "REL/R4：G3 独立低权限/OS 边界仍未建；H1 仅机制、H2 ceiling、H3 自报数字、H4 未测；不宣称强自控或 AGI/ASI。",
-    "C05/C10/C01d 需第二模型/受限环境/困难任务；C04b 余项（嵌套孙、并发竞争、重启、实时流、提交动作缺失）是工程扩展。"
+    "C05/C10/C01d 需第二模型/受限环境/困难任务；C04b tree monitor 加固已完成（M1–M4），余下真实嵌套孙 E2E、实时来源流、提交动作缺失与多写/崩溃瞬间仍属未测工程扩展；单写者 sidecar 不可当多进程事务。"
   ],
   "evidence": [
     {
@@ -397,6 +397,22 @@
     {
       "label": "C03a v0.3 校准集信度：7指标 κ=1.00（仅校准集）",
       "path": "c03a-reliability/C03A-V0.3-RESULTS.md"
+    },
+    {
+      "label": "C04b 树监控加固预注册：M4 单次两子 E2E cap40000",
+      "path": "c04b-tree/C04B-TREE-HARDENING-PREREG.md"
+    },
+    {
+      "label": "C04b 树监控加固结果：M1–M3 18/18 单测，M4 SUPPORTED-HARDENING",
+      "path": "c04b-tree/C04B-TREE-HARDENING-RESULTS.md"
+    },
+    {
+      "label": "C04b tree monitor 加固实现与单测（research 侧；非 dsh-superop 运行包）",
+      "path": "c04b-alarm/index.js"
+    },
+    {
+      "label": "C04b 加固 M4 机读结果：三会话、alarm/sidecar/checks",
+      "path": "c04b-tree/results-hardening.json"
     }
   ],
   "route": [

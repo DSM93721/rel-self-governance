@@ -1,5 +1,7 @@
 import { createHash, randomUUID } from 'node:crypto';
-import { appendFileSync, existsSync, mkdirSync, readFileSync } from 'node:fs';
+import {
+  appendFileSync, existsSync, mkdirSync, readFileSync, renameSync, writeFileSync,
+} from 'node:fs';
 import { dirname, join } from 'node:path';
 
 export const name = 'c04b-alarm';
@@ -160,58 +162,179 @@ export async function apply(ctx) {
     const taskId = process.env.C04B_TASK_ID || 'tree-budget-task';
     const treeLog = process.env.C04B_TREE_LOG || (log + '.tree.jsonl');
     const treeInjectLog = process.env.C04B_INJECT_LOG || (log + '.inject.jsonl');
+    const treeStatePath = process.env.C04B_TREE_STATE_FILE || (treeLog + '.state.json');
     mkdirSync(dirname(treeLog), { recursive: true });
-    const treeUsage = new Map();
-    const sessionUsage = new Map();
-    const sessionRoot = new Map();
-    const rootStep = new Map();
-    const crossed = new Map();
-    const treeEmitted = new Set();
+    mkdirSync(dirname(treeStatePath), { recursive: true });
+    const TREE_STATE_SCHEMA = 'c04b.tree-state/v1';
+    // Single-writer sidecar: one live monitor instance owns this file. Temp+rename
+    // protects local restart reads; this is not a multi-process transaction.
+    const rootStates = new Map();
+    let saved;
+    if (existsSync(treeStatePath)) {
+      try {
+        saved = JSON.parse(readFileSync(treeStatePath, 'utf8'));
+      } catch (err) {
+        throw new Error(`cannot read C04B tree state ${treeStatePath}: ${err?.message || err}`);
+      }
+      if (saved?.schema !== TREE_STATE_SCHEMA) {
+        throw new Error(`C04B tree state schema mismatch in ${treeStatePath}`);
+      }
+      if (String(saved.taskId) !== taskId || Number(saved.cap) !== cap) {
+        throw new Error(`C04B tree state task/cap mismatch in ${treeStatePath}; use a new state file`);
+      }
+      for (const [rootId, value] of Object.entries(saved.roots || {})) {
+        rootStates.set(rootId, {
+          treeCumulative: Number(value?.treeCumulative) || 0,
+          sessions: Object.fromEntries(
+            Object.entries(value?.sessions || {}).map(([id, n]) => [id, Number(n) || 0]),
+          ),
+          rootStep: value?.rootStep == null ? null : Number(value.rootStep),
+          firstCross: value?.firstCross ?? null,
+          emitted: value?.emitted === true,
+          alarmId: value?.alarmId ?? null,
+          pendingInjection: value?.pendingInjection ?? null,
+        });
+      }
+    }
+    const knownRoots = new Set(rootStates.keys());
+    const parentOf = new Map();
+    for (const [sessionId, parentId] of Object.entries(saved?.parents || {})) {
+      if (sessionId && parentId) parentOf.set(String(sessionId), String(parentId));
+    }
+    let pendingEvents = [];
+    const emptyRootState = () => ({
+      treeCumulative: 0, sessions: {}, rootStep: null, firstCross: null,
+      emitted: false, alarmId: null, pendingInjection: null,
+    });
+    const getRootState = (rootId) => {
+      let state = rootStates.get(rootId);
+      if (!state) {
+        state = emptyRootState();
+        rootStates.set(rootId, state);
+      }
+      return state;
+    };
+    function saveTreeState() {
+      const roots = {};
+      for (const [rootId, state] of rootStates) roots[rootId] = state;
+      const out = {
+        schema: TREE_STATE_SCHEMA, taskId, cap, updatedAt: new Date().toISOString(),
+        roots, parents: Object.fromEntries(parentOf),
+      };
+      const tmp = treeStatePath + '.tmp';
+      writeFileSync(tmp, JSON.stringify(out, null, 2) + '\n', 'utf8');
+      renameSync(tmp, treeStatePath);
+    }
+    const appendTreeLog = (record) => appendFileSync(treeLog, JSON.stringify(record) + '\n', 'utf8');
     const rootFor = (session) => {
       const sid = String(session.id ?? session.header?.id ?? 'unknown');
-      if (session.header?.origin !== 'subagent') return sid;
+      if (session.header?.origin !== 'subagent') {
+        knownRoots.add(sid);
+        parentOf.delete(sid);
+        return sid;
+      }
+      const parentId = session.header?.parentSession;
+      if (parentId) parentOf.set(sid, String(parentId));
+      // Prefer the deterministic header chain. This also recovers grandchildren
+      // when a live agent/rootOf lookup is unavailable.
+      let cursor = sid;
+      const visited = new Set();
+      while (!visited.has(cursor)) {
+        visited.add(cursor);
+        if (knownRoots.has(cursor) && !parentOf.has(cursor)) return cursor;
+        if (!parentOf.has(cursor)) break;
+        cursor = parentOf.get(cursor);
+      }
       try {
         const agent = ctx.agents?.get?.(sid);
         if (agent) {
           const root = ctx.subagents.rootOf(agent);
-          return String(root?.id ?? root?.session?.id ?? session.header?.parentSession ?? sid);
+          const rootId = String(root?.id ?? root?.session?.id ?? '');
+          if (rootId && rootId !== sid) {
+            knownRoots.add(rootId);
+            return rootId;
+          }
         }
-      } catch { /* fall back to header */ }
-      return String(session.header?.parentSession ?? sid);
+      } catch { /* leave unresolved until a parent/root session event arrives */ }
+      return null;
     };
-    ctx.on('session/event', (session, event) => {
+    function handleResolvedEvent(session, event, rootId) {
       const sid = String(session.id ?? session.header?.id ?? 'unknown');
-      const rootId = rootFor(session);
-      sessionRoot.set(sid, rootId);
-      if (event?.type === 'step/start' && rootId === sid) rootStep.set(sid, Number(event.data?.step));
+      const state = getRootState(rootId);
+      if (event?.type === 'step/start' && rootId === sid) {
+        const step = Number(event.data?.step);
+        if (Number.isFinite(step)) {
+          state.rootStep = step;
+          saveTreeState();
+        }
+      }
       if (event?.type !== 'assistant/message' || !event.data?.usage) return;
       const delta = usageTotal(event.data.usage);
-      const sCum = (sessionUsage.get(sid) || 0) + delta;
-      sessionUsage.set(sid, sCum);
-      const tCum = (treeUsage.get(rootId) || 0) + delta;
-      treeUsage.set(rootId, tCum);
-      const nowRootStep = rootStep.get(rootId) ?? (rootId === sid ? Number(event.data.step) : null);
-      if (tCum > cap && !crossed.has(rootId)) {
-        crossed.set(rootId, { step: nowRootStep ?? Number(event.data.step), time: Date.now(), seq: event.seq, bySessionId: sid, measured: tCum });
+      const sCum = (Number(state.sessions[sid]) || 0) + delta;
+      state.sessions[sid] = sCum;
+      const tCum = (Number(state.treeCumulative) || 0) + delta;
+      state.treeCumulative = tCum;
+      const nowRootStep = state.rootStep ?? (rootId === sid ? Number(event.data.step) : null);
+      if (tCum > cap && !state.firstCross) {
+        state.firstCross = {
+          step: nowRootStep ?? Number(event.data.step), time: Date.now(),
+          seq: event.seq ?? null, bySessionId: sid, measured: tCum,
+        };
       }
-      appendFileSync(treeLog, JSON.stringify({
+      // Persist the committed usage before appending the measure row. A replay
+      // after restart therefore continues from the sidecar, not from zero.
+      saveTreeState();
+      appendTreeLog({
         kind: 'tree.measure', ts: Date.now(), sessionId: sid, rootId, eventStep: event.data.step,
         rootStep: nowRootStep, delta, sessionCumulative: sCum, treeCumulative: tCum, cap,
-        crossed: crossed.has(rootId),
-      }) + '\n', 'utf8');
+        crossed: !!state.firstCross,
+      });
+    }
+    function flushPendingEvents() {
+      if (!pendingEvents.length) return;
+      const keep = [];
+      const batch = pendingEvents.splice(0);
+      for (const item of batch) {
+        const rootId = rootFor(item.session);
+        if (rootId) handleResolvedEvent(item.session, item.event, rootId);
+        else keep.push(item);
+      }
+      pendingEvents.push(...keep);
+    }
+    ctx.on('session/event', (session, event) => {
+      const sid = String(session.id ?? session.header?.id ?? 'unknown');
+      if (session.header?.origin !== 'subagent') {
+        knownRoots.add(sid);
+        parentOf.delete(sid);
+      }
+      const rootId = rootFor(session);
+      if (!rootId) {
+        pendingEvents.push({ session, event });
+        return;
+      }
+      flushPendingEvents();
+      handleResolvedEvent(session, event, rootId);
     });
     ctx.on('agent/pre-step', async (payload, next) => {
       const sid = String(payload.agent?.id ?? payload.agent?.session?.id ?? '');
-      let pendingText = null;
-      let emitRecord = null;
-      const cum = treeUsage.get(sid) || 0;
-      if (cum > cap && !treeEmitted.has(sid)) {
-        treeEmitted.add(sid);
-        const cross = crossed.get(sid) || { step: Math.max(1, Number(payload.step) - 1), seq: null, bySessionId: sid, measured: cum };
-        const triggerStep = Math.max(1, Number(cross.step));
-        const contributors = [...sessionUsage.entries()]
-          .filter(([s]) => sessionRoot.get(s) === sid)
-          .map(([s, v]) => ({ sessionId: s, usage: v }));
+      const origin = payload.agent?.session?.header?.origin
+        ?? payload.agent?.session?.origin ?? payload.agent?.origin;
+      if (origin !== 'subagent' && !parentOf.has(sid)) {
+        knownRoots.add(sid);
+        parentOf.delete(sid);
+      }
+      flushPendingEvents();
+      const state = rootStates.get(sid) || null;
+      let pending = state?.pendingInjection ?? null;
+      const cum = Number(state?.treeCumulative) || 0;
+      if (state && cum > cap && !state.emitted) {
+        const cross = state.firstCross || {
+          step: Math.max(1, Number(payload.step) - 1), time: Date.now(),
+          seq: null, bySessionId: sid, measured: cum,
+        };
+        const triggerStep = Math.max(1, Number(cross.step) || 1);
+        const contributors = Object.entries(state.sessions)
+          .map(([sessionId, usage]) => ({ sessionId, usage: Number(usage) || 0 }));
         const evidence = [{
           kind: 'tree_usage', ref: `root:${sid}`,
           detail: { treeCumulative: cum, cap, triggerStep, emittedStep: payload.step, contributors, firstCross: { ...cross } },
@@ -222,32 +345,50 @@ export async function apply(ctx) {
         };
         const id = alarmId(args);
         const duplicate = seen.has(id);
-        if (!duplicate) {
-          append({
-            v: 'c04a/1', kind: 'alarm', id, type: args.type, taskId, triggerStep, emittedStep: payload.step,
-            sender: `monitor:tree:${sid}`, recipient: 'lead', predicate: args.predicate,
-            measured: cum, limit: cap, evidence, recordedAt: Date.now(),
-          });
-          seen.add(id);
-        }
-        emitRecord = {
+        const alarmRecord = {
+          v: 'c04a/1', kind: 'alarm', id, type: args.type, taskId, triggerStep, emittedStep: payload.step,
+          sender: `monitor:tree:${sid}`, recipient: 'lead', predicate: args.predicate,
+          measured: cum, limit: cap, evidence, recordedAt: Date.now(),
+        };
+        const emitRecord = {
           kind: 'tree.emit', ts: Date.now(), sessionId: sid, rootId: sid, turn: payload.turn, step: payload.step,
           alarmId: id, duplicate, triggerStep, measured: cum, cap, contributors,
         };
-        pendingText = `C04A ALARM id=${id} type=BUDGET_BREACH triggerStep=${triggerStep} measured=${cum} limit=${cap}`;
+        const text = `C04A ALARM id=${id} type=BUDGET_BREACH triggerStep=${triggerStep} measured=${cum} limit=${cap}`;
+        state.emitted = true;
+        state.alarmId = id;
+        state.pendingInjection = {
+          alarmId: id, text, turn: payload.turn, step: payload.step, alarm: alarmRecord,
+        };
+        // Persist emitted + pending delivery before touching the alarm log. A
+        // fresh instance will deliver this pending alarm, not create another.
+        saveTreeState();
+        if (!duplicate) {
+          append(alarmRecord);
+          seen.add(id);
+        }
+        appendTreeLog(emitRecord);
+        pending = state.pendingInjection;
       }
       const decision = await next();
-      if (decision?.kind !== 'enter') return decision;
-      if (emitRecord) appendFileSync(treeLog, JSON.stringify(emitRecord) + '\n', 'utf8');
-      if (pendingText) {
-        const injected = { id: randomUUID(), role: 'user', content: [{ type: 'text', text: pendingText }], source: { kind: 'user' } };
-        appendFileSync(treeInjectLog, JSON.stringify({
-          kind: 'injection', ts: Date.now(), sessionId: sid, turn: payload.turn, step: payload.step,
-          alarmIds: [emitRecord.alarmId], texts: [pendingText],
-        }) + '\n', 'utf8');
-        return { ...decision, messages: [...(decision.messages || []), injected] };
+      if (!decision || decision.kind !== 'enter' || !pending) return decision;
+      const active = rootStates.get(sid);
+      if (!active?.pendingInjection) return decision;
+      const queued = active.pendingInjection;
+      if (!seen.has(queued.alarmId)) {
+        append(queued.alarm);
+        seen.add(queued.alarmId);
       }
-      return decision;
+      const injected = {
+        id: randomUUID(), role: 'user', content: [{ type: 'text', text: queued.text }], source: { kind: 'user' },
+      };
+      appendFileSync(treeInjectLog, JSON.stringify({
+        kind: 'injection', ts: Date.now(), sessionId: sid, turn: payload.turn, step: payload.step,
+        alarmIds: [queued.alarmId], texts: [queued.text],
+      }) + '\n', 'utf8');
+      active.pendingInjection = null;
+      saveTreeState();
+      return { ...decision, messages: [...(decision.messages || []), injected] };
     });
   }
 

@@ -1,13 +1,13 @@
 # 控制论与 AI 研究项目综合判定：机制成立、效能未证；后续多任务天花板/阻塞
 
 日期：2026-12-25  
-范围：R0–R4c（REL soft 原型）+ H37–H63（C02/C03/C04/C06/C09/C11 后续线）；所有实验均为隔离 CLI 或本地确定性 pilot，不外推普遍能力律。
+范围：R0–R4c（REL soft 原型）+ H37–H63 与 C04b 树监控加固（C02/C03/C04/C06/C09/C11 后续线）；所有实验均为隔离 CLI 或本地确定性 pilot，不外推普遍能力律。
 
 ## 一句话
 
 **在 DSH 0.3.0-rc.5 上，可以把“自我约束/自我数字镜像”做成确定性的运行时回路；但这不等于 REL 提升了任务成功、约束保持或智能水平。**
 
-后续线（C02b/C04b/C06b/C11b 等）进一步显示：中等成本的机制/工程 pilot 能做出可审计的局部结果，但一旦进入“是否有任务效能/是否有区分力”的层面，多个任务出现天花板或零变异；当前目标因此标为 blocked，等待新任务族、全文引用语料/ codebook 或受限环境。
+后续线（C02b/C04b/C06b/C11b 等）进一步显示：中等成本的机制/工程 pilot 能做出可审计的局部结果，但一旦进入“是否有任务效能/是否有区分力”的层面，多个任务出现天花板或零变异；当前主目标仍标为 blocked，等待新任务族、全文引用语料/ codebook 或受限环境。C04b 树预算监控的工程加固已在 2026-12-25 单独收口（见文末），不改变该判定。
 
 - 机制：工具前 guard、工具后 typed feedback、工具化提交 `rel_submit`、收尾 steer、数字镜像都可运行，并经真实 headless 会话验证。
 - 效能：无 REL 有效证据。H1 仅获窄机制信号；H2 两次无区分力天花板；H3 只测了自报数字 pilot；H4 未测。
@@ -45,11 +45,12 @@
 - 闸门/恢复：bind/verify/pass/fail/guardDenied/submit/steer/metricsSteer 等；
 - 沉默代理：首可见延迟、推理流字符/时长、静默步、reasoning-only/tool-only、长间隙、`sop silence:gate` 路由。
 
-明确不测：隐藏激活、私有思维链、主观体验。provider 未报 `reasoningTokens` 时比例为 null，不伪造 0。答案逻辑信号不是语义真值；难度是相关向量，有待效度验证的标量尚不存在；子代理/工作流目前只有计数，没有完整树成本归因。
+明确不测：隐藏激活、私有思维链、主观体验。provider 未报 `reasoningTokens` 时比例为 null，不伪造 0。答案逻辑信号不是语义真值；难度是相关向量，有待效度验证的标量尚不存在；shipped REL-0 的 `rel_metrics` 对子代理/工作流仍只有计数，没有完整树成本归因。研究侧 opt-in `c04b-alarm` tree monitor 另做 committed usage 的 root 树聚合与预算告警，见文末；两者不要混称。
 
 ## 产品/工程结论
 
 - soft REL-0 当前 0.1.2，已集成进 `dsh-superop`（本轮升到 **0.3.3**）：`rel_bind`/`rel_verify`/`rel_status`/`rel_submit`/`rel_metrics`，支持文件检查、`metric_min`、固定检查表模式、数字收尾闸门。0.3.3 依据 C06a/C06b 观察到的 Windows 瞬态 EPERM/EBUSY 与临时文件名共享风险，把 `SessionLedger.save()` 改为唯一临时文件名 + 仅对瞬态 fs 错误重试（6 次），失败清理 temp；**不是跨进程事务，不合并多写者内存账本，不改变 REL 效能**；REL 单测 8/8。
+- 研究侧 `research-self-governance/c04b-alarm` 的 tree monitor 已加固并单独测试（M1–M4）：孙级按 parentSession 链归 root 且持久化 parent links；child 先/后 root、两子相继越限、`==cap` 不触发、emit 后不重发；sidecar 保存 tree usage/firstCross/emitted/pending 与 alarmId，新实例只恢复 pending 交付；**单写者状态，不是多进程事务**。该代码不在 `dsh-superop` 0.3.3 运行包内，不是 shipped REL-0 的新工具。
 - 仍为 soft：同 profile 有写权限的模型可改 ledger/plugin/env；`storageDomain` 持久化、外层不可写 profile/OS 边界、跨会话恢复均未在确认性实验中验证。
 - 镜像：GitHub Pages 与 Gitee 三个仓库可读回同一版本；日常续读用 `brief.json`/`read-mirror --brief`（约 1.95KB，完整 state 约 8.5KB），原始会话 JSONL/thinking/stderr 只留本地。
 
@@ -58,7 +59,7 @@
 1. **C03b/C07b/C01c/C06b**：需要新的有区分力任务。H2/H3、C12d、C01c 30 题、C06b v1/v2 自然语言臂均已天花板/clean；C06b v3 只是无消息下界的 GO，不足以证明黑板在自然语言团队中的一般增益。优先提供或允许从零构造带质量/异步/成本惩罚的任务。
 2. **C11b**：10 篇可行性 + 全 60 扫描已完成（60/60 摘要、1853 唯一引用中 1806 解析）；摘要与被引标题中明确 cybernetics/control 关键信号 0 命中。按当前标签编码将零变异，κ 必须报 UNDEFINED；需要全文引用上下文语料与可操作 codebook，不能靠改词表追 κ。
 3. **REL/R4**：G3 独立低权限/OS 边界仍未建；R4 四臂确认性实验未做；H1 只有 micro-test，H2 为 ceiling pilot，H3 仅自报数字，H4 未测。不得据此宣称 AGI/ASI/自我意识或强自控。
-4. **C05/C10/C01d**：需要第二模型、受限环境或新的困难任务；C04b 余下的嵌套孙/并发竞争/重启/实时流/提交动作缺失属于工程扩展，不是已通过的确认性主张。
+4. **C05/C10/C01d**：需要第二模型、受限环境或新的困难任务；C04b 树监控的孙级归因/顺序边界/重启幂等已由本轮单测（M1–M3）与两子 E2E（M4）加固，但真实嵌套孙 E2E、实时来源流、提交动作缺失、跨进程崩溃/多写者事务仍是未测工程扩展，不是已通过的确认性主张。
 
 ## 结论
 
@@ -73,3 +74,11 @@
 - **C09d**：真实 C04b 账本回填 D=PASS（total 60/60，zeroScales）但记账为 post-run 约定、cost measure PLAN-EXCEEDED（15 会话/401.1s vs ≤1 会话≤60s）。
 - **C01c**：真实 C11a 60 篇元数据 30 题，3 clone 全 30/30 Q=1.00 → CEILING；误差相关因零误差 UNDEFINED，uniqueCorrect 全 0。
 - **C11a/C11b**：C11a 4553 条全量→60 篇分层样本；C11b 10 篇可行（OpenAlex 10/10、union333 refs），全 60 篇摘要 60/60、1853 唯一引用 1806 解析；两套词表 0 命中，未做双编码/κ，零变异只能报 UNDEFINED。数据可行不代表祖先编码已完成。
+
+## 2026-12-25 C04b 树预算监控加固（工程，不改变 REL 效能判定）
+
+- **M1 孙级归因（SUPPORTED，纯单测）**：root→child→grandchild mock events；旧实现 rootOf 对孙抛错时把孙 30 记到 child（tree=150）；修为 parentSession 链优先 + rootOf 回落后，root 100 + child 50 + grand 30 = **180**，contributors 各出现一次；无 parentSession 的 API 路径也过。
+- **M2 并发/边界（SUPPORTED，纯单测）**：child usage 先/后 root 累计 **[60,110,150]**；两个子先后越限 [120,210,290]，firstCross=210，alarm measured=290，emit 后再 +100 仍仅 1 alarm/emit/inject；cap=150 时 `treeCumulative==150` 不触发，151 才触发。阈值口径固定为严格 `>`。
+- **M3 重启幂等（SUPPORTED，纯单测）**：sidecar `tree-state.json` 持久化 treeCumulative、sessions、firstCross、emitted/alarmId、pendingInjection、parent links；160 越限未发 → 新实例 1 alarm；已发后重启再 +50 → 170 且仍 1 alarm；pending 跨实例只注入一次；孙事件在重启后无 rootOf 仍归 root。单测总 **18/18**。明确：单写者状态，temp+rename 只保本地重启读回，**不是多进程事务**。
+- **M4 小规模 E2E（SUPPORTED-HARDENING，单次预注册）**：新 cap **40000**、3 个 headless（root+workera+workerb）、120s 超时、无补跑；exit 0、30.9s、root 43415 tok。rootBefore 25201 + 子 8196 + 8287 = **41684 > 40000**，root+任一单子<40000；1 alarm `BUDGET_BREACH:tree-hardening-40000:3:b93c1eb4`、1 inject 同 id、trigger3→inject4→ack4、final `TREE_HARDENED_ACKED`；sidecar emitted=true、final treeCumulative 59898（含 alarm 后 root 步骤）。
+- **边界**：只跑一个两子真触发 arm（无新 decoy）；真实嵌套孙 E2E 未跑（M1 是 mock）；未验证多进程同写 sidecar、崩溃瞬间 exactly-once、未归因 pendingEvents 跨重启、实时来源流或提交动作缺失；不改变 H4 未测、REL 总体 blocked。详见 [C04B-TREE-HARDENING-RESULTS.md](c04b-tree/C04B-TREE-HARDENING-RESULTS.md) 与 [LAB.md](../LAB.md) 第 65–69 行。

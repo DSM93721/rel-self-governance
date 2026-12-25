@@ -1,0 +1,31 @@
+{
+  "schema": "c06b.control-loop-02.config-test/v1",
+  "at": "2026-12-25T11:09:33.812Z",
+  "pass": true,
+  "checks": [
+    {
+      "name": "default bundle keeps tool-control and tool-blackboard enabled:false",
+      "ok": true
+    },
+    {
+      "name": "both disabled rows register zero tools and zero listeners",
+      "ok": true
+    },
+    {
+      "name": "default/unset settledOnly keeps first-cross alert (no defer) and injects at once",
+      "ok": true
+    },
+    {
+      "name": "settledOnly:false keeps first-cross behavior; true defers while child active",
+      "ok": true
+    },
+    {
+      "name": "enabled rows register the same tools/listeners and restore env",
+      "ok": true
+    },
+    {
+      "name": "only control registers, not blackboard tools",
+      "ok": true
+    }
+  ]
+}

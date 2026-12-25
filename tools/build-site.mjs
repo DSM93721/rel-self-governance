@@ -152,6 +152,13 @@ for (const name of [
   'results-control-loop.json',
 ]) putFile('c06b-control-loop/' + name, join(workspace, 'research-blackboard', 'c06b', name));
 putFile('c06b-control-loop/RESULT.md', join(workspace, 'research-blackboard', 'C06B-CONTROL-LOOP-RESULT.md'));
+for (const name of [
+  'C06B-CONTROL-LOOP-02-PREREG.md', 'CONTROL-LOOP-02-VERIFY-PACK.md',
+  'config-test-result-02.json', 'control-loop-02.patch.yml',
+  'control-loop-02-config.test.mjs', 'run-control-loop-02.mjs', 'judge-control-loop-02.mjs',
+  'results-control-loop-02.json', 'unit-test-control-loop-02.log',
+]) putFile('c06b-control-loop-02/' + name, join(workspace, 'research-blackboard', 'c06b', name));
+putFile('c06b-control-loop-02/RESULT.md', join(workspace, 'research-blackboard', 'C06B-CONTROL-LOOP-02-RESULT.md'));
 // Optional small evidence directory.
 const evidenceDir = join(root, 'evidence');
 if (existsSync(evidenceDir)) {

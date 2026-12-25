@@ -1,0 +1,35 @@
+# C06B-CL01-02 test-only overlay. Published defaults stay enabled:false.
+# New intervention vs H77: settledOnly:true; cap/tasks/prompts stay frozen.
+- id: authorization
+  disabled: false
+- id: deepseek-account
+  disabled: false
+- id: credentials
+  disabled: false
+- insert:
+    - id: tool-subagent-fork
+      name: '@deepseek-ai/dsh-tool-subagent'
+      config:
+        provider: fork
+        toolName: subagent_fork
+    - id: tool-control
+      name: 'C:/Users/benin/Documents/deepseek-harness/default-workspace/dsh-superop/lib/control/index.js'
+      config:
+        enabled: true
+        cap: 60000
+        taskId: c06b-control-loop-02
+        settledOnly: true
+    - id: tool-blackboard
+      name: 'C:/Users/benin/Documents/deepseek-harness/default-workspace/dsh-superop/lib/blackboard/index.js'
+      config:
+        enabled: true
+        dir: 'C:/Users/benin/Documents/deepseek-harness/default-workspace/_scratch/c06b-control-loop-02/run1/board'
+        tasks:
+          - T01
+          - T02
+          - T03
+          - T04
+          - T05
+          - T06
+          - T07
+          - T08

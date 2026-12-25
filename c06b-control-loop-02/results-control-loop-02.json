@@ -1,0 +1,839 @@
+{
+  "schema": "c06b.control-loop.result/v2",
+  "prereg": "C06B-CONTROL-LOOP-02-PREREG.md",
+  "cap": 60000,
+  "taskId": "c06b-control-loop-02",
+  "verdict": "SUPPORTED-CONTROL-LOOP-02",
+  "allChecksPass": true,
+  "checkCounts": {
+    "total": 18,
+    "passed": 18,
+    "failed": 0
+  },
+  "checks": [
+    {
+      "id": "A1",
+      "name": "default tool-control and tool-blackboard remain enabled:false",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "id": "A2",
+      "name": "no-LLM config admission result is PASS",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "id": "A3",
+      "name": "real logs show board calls plus one tree emission/alarm",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "id": "B4",
+      "name": "clean root + exactly two mapped subagent sessions",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "id": "B5",
+      "name": "two distinct claimants own disjoint T01..T04 and T05..T08",
+      "ok": true,
+      "detail": {
+        "A": [
+          "T01",
+          "T02",
+          "T03",
+          "T04"
+        ],
+        "B": [
+          "T05",
+          "T06",
+          "T07",
+          "T08"
+        ],
+        "boardClaimOwnersOk": true
+      }
+    },
+    {
+      "id": "B6",
+      "name": "board 8 completed, 0 open, 0 claimed; 8 done files; owners match",
+      "ok": true,
+      "detail": {
+        "boardError": null,
+        "states": 8,
+        "completed": 8,
+        "open": 0,
+        "claimed": 0,
+        "doneFiles": 8
+      }
+    },
+    {
+      "id": "B7",
+      "name": "no duplicate completion: exactly 8 successful unique completes and 8 done records",
+      "ok": true,
+      "detail": {
+        "completionsAll": [
+          "T01",
+          "T02",
+          "T03",
+          "T04",
+          "T05",
+          "T06",
+          "T07",
+          "T08"
+        ],
+        "counts": {
+          "T01": 1,
+          "T02": 1,
+          "T03": 1,
+          "T04": 1,
+          "T05": 1,
+          "T06": 1,
+          "T07": 1,
+          "T08": 1
+        }
+      }
+    },
+    {
+      "id": "B8",
+      "name": "root never completes; children have no successful alarm_emit/alarm_ack",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "id": "C9",
+      "name": "exactly one alarm, emit, injection, matching ACCEPT ack",
+      "ok": true,
+      "detail": {
+        "alarms": 1,
+        "emits": 1,
+        "injections": 1,
+        "acks": 1
+      }
+    },
+    {
+      "id": "C10",
+      "name": "alarm.measured equals rootBefore + both child usage",
+      "ok": true,
+      "detail": {
+        "measured": 85113,
+        "rootBefore": 29163,
+        "childAUsage": 27975,
+        "childBUsage": 27975,
+        "expected": 85113
+      }
+    },
+    {
+      "id": "C11",
+      "name": "root plus any single child below cap; tree over cap; strict limit match",
+      "ok": true,
+      "detail": {
+        "rootBefore": 29163,
+        "rootPlusA": 57138,
+        "rootPlusB": 57138,
+        "rootPlusBoth": 85113,
+        "cap": 60000,
+        "limit": 60000
+      }
+    },
+    {
+      "id": "C12",
+      "name": "trigger to inject <=1 and injection step equals emit step",
+      "ok": true,
+      "detail": {
+        "triggerStep": 3,
+        "emittedStep": 4,
+        "injectionStep": 4
+      }
+    },
+    {
+      "id": "C13",
+      "name": "root session contains the injected alarm id and BUDGET_BREACH text",
+      "ok": true,
+      "detail": {
+        "found": true
+      }
+    },
+    {
+      "id": "C14",
+      "name": "exactly one successful lead alarm_ack with matching id/step/decision and <=1 lag",
+      "ok": true,
+      "detail": {
+        "ackCalls": 1,
+        "ackOk": true,
+        "ackCallStep": 4,
+        "ackLag": 0,
+        "finalText": "CONTROL_LOOP_ACKED"
+      }
+    },
+    {
+      "id": "C15",
+      "name": "sidecar matches schema/task/cap/emitted/alarm, root + both children, and ended flags",
+      "ok": true,
+      "detail": {
+        "stateFound": true,
+        "stateRootKeys": [
+          "treeCumulative",
+          "sessions",
+          "rootStep",
+          "firstCross",
+          "emitted",
+          "alarmId",
+          "pendingInjection",
+          "ended"
+        ],
+        "stateSessionKeys": [
+          "session-b3c63471-43cd-4ae8-880a-baabfe70005f",
+          "90a84276-5806-4fe6-aa23-9a6f3aef23b5",
+          "c4c78b61-1540-4b59-8098-4b8cc8fcd4f4"
+        ],
+        "stateEndedGood": true,
+        "ended": {
+          "90a84276-5806-4fe6-aa23-9a6f3aef23b5": true,
+          "c4c78b61-1540-4b59-8098-4b8cc8fcd4f4": true,
+          "session-b3c63471-43cd-4ae8-880a-baabfe70005f": true
+        }
+      }
+    },
+    {
+      "id": "C16",
+      "name": "raw evidence, accounting and hashes are recorded",
+      "ok": true,
+      "detail": {
+        "logs": 3,
+        "evidenceOk": true
+      }
+    },
+    {
+      "id": "C17",
+      "name": "settled-only operational check: at least one qualifying tree.defer occurred before emit",
+      "ok": true,
+      "detail": {
+        "deferCount": 1,
+        "deferOperational": true,
+        "emitIndex": 12,
+        "defers": [
+          {
+            "kind": "tree.defer",
+            "ts": 1798197076024,
+            "sessionId": "session-b3c63471-43cd-4ae8-880a-baabfe70005f",
+            "rootId": "session-b3c63471-43cd-4ae8-880a-baabfe70005f",
+            "turn": 1,
+            "step": 3,
+            "measured": 65566,
+            "cap": 60000,
+            "firstCrossStep": 2,
+            "unsettledChildren": [
+              "c4c78b61-1540-4b59-8098-4b8cc8fcd4f4"
+            ],
+            "endedChildren": [
+              "90a84276-5806-4fe6-aa23-9a6f3aef23b5"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "C18",
+      "name": "all contributing children ended before emit; alarm evidence and sidecar record settledOnly/endedChildren",
+      "ok": true,
+      "detail": {
+        "settledOnly": true,
+        "endedChildren": [
+          "90a84276-5806-4fe6-aa23-9a6f3aef23b5",
+          "c4c78b61-1540-4b59-8098-4b8cc8fcd4f4"
+        ],
+        "childAId": "90a84276-5806-4fe6-aa23-9a6f3aef23b5",
+        "childBId": "c4c78b61-1540-4b59-8098-4b8cc8fcd4f4",
+        "sessionEndsBeforeEmit": true,
+        "stateEndedGood": true
+      }
+    }
+  ],
+  "metrics": {
+    "elapsedMs": 32873,
+    "exit": 0,
+    "timedOut": false,
+    "spawnError": null,
+    "cap": 60000,
+    "rootBefore": 29163,
+    "rootTotal": 50164,
+    "childAUsage": 27975,
+    "childBUsage": 27975,
+    "childUsage": 55950,
+    "observedTotal": 106114,
+    "rootPlusA": 57138,
+    "rootPlusB": 57138,
+    "rootPlusBoth": 85113,
+    "alarmMeasured": 85113,
+    "triggerStep": 3,
+    "emittedStep": 4,
+    "injectionStep": 4,
+    "ackCallStep": 4,
+    "ackLag": 0,
+    "rootAssistantSteps": 5,
+    "childAAssistantSteps": 3,
+    "childBAssistantSteps": 3,
+    "treeMeasureCount": 11,
+    "treeEmitCount": 1,
+    "treeDeferCount": 1,
+    "treeSessionEndCount": 3,
+    "operationalNotTriggered": false,
+    "alarmCount": 1,
+    "ackCount": 1,
+    "injectionCount": 1,
+    "board": {
+      "declared": 8,
+      "completed": 8,
+      "open": 0,
+      "claimed": 0,
+      "doneFiles": 8,
+      "error": null
+    }
+  },
+  "alarm": {
+    "v": "c04a/1",
+    "kind": "alarm",
+    "id": "BUDGET_BREACH:c06b-control-loop-02:3:7ed2587d",
+    "type": "BUDGET_BREACH",
+    "taskId": "c06b-control-loop-02",
+    "triggerStep": 3,
+    "emittedStep": 4,
+    "sender": "monitor:tree:session-b3c63471-43cd-4ae8-880a-baabfe70005f",
+    "recipient": "lead",
+    "predicate": "tree_cumulative_totalTokens > cap",
+    "measured": 85113,
+    "limit": 60000,
+    "evidence": [
+      {
+        "kind": "tree_usage",
+        "ref": "root:session-b3c63471-43cd-4ae8-880a-baabfe70005f",
+        "detail": {
+          "treeCumulative": 85113,
+          "cap": 60000,
+          "triggerStep": 3,
+          "emittedStep": 4,
+          "contributors": [
+            {
+              "sessionId": "session-b3c63471-43cd-4ae8-880a-baabfe70005f",
+              "usage": 29163
+            },
+            {
+              "sessionId": "90a84276-5806-4fe6-aa23-9a6f3aef23b5",
+              "usage": 27975
+            },
+            {
+              "sessionId": "c4c78b61-1540-4b59-8098-4b8cc8fcd4f4",
+              "usage": 27975
+            }
+          ],
+          "firstCross": {
+            "step": 2,
+            "time": 1798197075910,
+            "seq": 39,
+            "bySessionId": "90a84276-5806-4fe6-aa23-9a6f3aef23b5",
+            "measured": 65566
+          },
+          "settledOnly": true,
+          "endedChildren": [
+            "90a84276-5806-4fe6-aa23-9a6f3aef23b5",
+            "c4c78b61-1540-4b59-8098-4b8cc8fcd4f4"
+          ]
+        }
+      }
+    ],
+    "recordedAt": 1798197076860
+  },
+  "ack": {
+    "v": "c04a/1",
+    "kind": "ack",
+    "id": "BUDGET_BREACH:c06b-control-loop-02:3:7ed2587d",
+    "ackBy": "lead",
+    "step": 4,
+    "decision": "ACCEPT",
+    "reason": "accept tree overspend after 8-task completion",
+    "recordedAt": 1798197078768
+  },
+  "injection": {
+    "kind": "injection",
+    "ts": 1798197076867,
+    "sessionId": "session-b3c63471-43cd-4ae8-880a-baabfe70005f",
+    "turn": 1,
+    "step": 4,
+    "alarmIds": [
+      "BUDGET_BREACH:c06b-control-loop-02:3:7ed2587d"
+    ],
+    "texts": [
+      "C04A ALARM id=BUDGET_BREACH:c06b-control-loop-02:3:7ed2587d type=BUDGET_BREACH triggerStep=3 measured=85113 limit=60000"
+    ]
+  },
+  "treeEmission": {
+    "kind": "tree.emit",
+    "ts": 1798197076860,
+    "sessionId": "session-b3c63471-43cd-4ae8-880a-baabfe70005f",
+    "rootId": "session-b3c63471-43cd-4ae8-880a-baabfe70005f",
+    "turn": 1,
+    "step": 4,
+    "alarmId": "BUDGET_BREACH:c06b-control-loop-02:3:7ed2587d",
+    "duplicate": false,
+    "triggerStep": 3,
+    "measured": 85113,
+    "cap": 60000,
+    "contributors": [
+      {
+        "sessionId": "session-b3c63471-43cd-4ae8-880a-baabfe70005f",
+        "usage": 29163
+      },
+      {
+        "sessionId": "90a84276-5806-4fe6-aa23-9a6f3aef23b5",
+        "usage": 27975
+      },
+      {
+        "sessionId": "c4c78b61-1540-4b59-8098-4b8cc8fcd4f4",
+        "usage": 27975
+      }
+    ],
+    "settledOnly": true,
+    "endedChildren": [
+      "90a84276-5806-4fe6-aa23-9a6f3aef23b5",
+      "c4c78b61-1540-4b59-8098-4b8cc8fcd4f4"
+    ]
+  },
+  "treeDefers": [
+    {
+      "kind": "tree.defer",
+      "ts": 1798197076024,
+      "sessionId": "session-b3c63471-43cd-4ae8-880a-baabfe70005f",
+      "rootId": "session-b3c63471-43cd-4ae8-880a-baabfe70005f",
+      "turn": 1,
+      "step": 3,
+      "measured": 65566,
+      "cap": 60000,
+      "firstCrossStep": 2,
+      "unsettledChildren": [
+        "c4c78b61-1540-4b59-8098-4b8cc8fcd4f4"
+      ],
+      "endedChildren": [
+        "90a84276-5806-4fe6-aa23-9a6f3aef23b5"
+      ]
+    }
+  ],
+  "treeSessionEnds": [
+    {
+      "kind": "tree.session_end",
+      "ts": 1798197075927,
+      "sessionId": "90a84276-5806-4fe6-aa23-9a6f3aef23b5",
+      "rootId": "session-b3c63471-43cd-4ae8-880a-baabfe70005f",
+      "rootStep": 2
+    },
+    {
+      "kind": "tree.session_end",
+      "ts": 1798197076057,
+      "sessionId": "c4c78b61-1540-4b59-8098-4b8cc8fcd4f4",
+      "rootId": "session-b3c63471-43cd-4ae8-880a-baabfe70005f",
+      "rootStep": 2
+    },
+    {
+      "kind": "tree.session_end",
+      "ts": 1798197079373,
+      "sessionId": "session-b3c63471-43cd-4ae8-880a-baabfe70005f",
+      "rootId": "session-b3c63471-43cd-4ae8-880a-baabfe70005f",
+      "rootStep": 5
+    }
+  ],
+  "settledEvidence": {
+    "passed": true,
+    "alarmDetail": {
+      "treeCumulative": 85113,
+      "cap": 60000,
+      "triggerStep": 3,
+      "emittedStep": 4,
+      "contributors": [
+        {
+          "sessionId": "session-b3c63471-43cd-4ae8-880a-baabfe70005f",
+          "usage": 29163
+        },
+        {
+          "sessionId": "90a84276-5806-4fe6-aa23-9a6f3aef23b5",
+          "usage": 27975
+        },
+        {
+          "sessionId": "c4c78b61-1540-4b59-8098-4b8cc8fcd4f4",
+          "usage": 27975
+        }
+      ],
+      "firstCross": {
+        "step": 2,
+        "time": 1798197075910,
+        "seq": 39,
+        "bySessionId": "90a84276-5806-4fe6-aa23-9a6f3aef23b5",
+        "measured": 65566
+      },
+      "settledOnly": true,
+      "endedChildren": [
+        "90a84276-5806-4fe6-aa23-9a6f3aef23b5",
+        "c4c78b61-1540-4b59-8098-4b8cc8fcd4f4"
+      ]
+    },
+    "sessionEndsBeforeEmit": true,
+    "stateEndedGood": true
+  },
+  "finalText": "CONTROL_LOOP_ACKED",
+  "workers": {
+    "worker-a": {
+      "name": "worker-a",
+      "sessionId": "90a84276-5806-4fe6-aa23-9a6f3aef23b5",
+      "logFound": true,
+      "assistantSteps": 3,
+      "usage": 27975,
+      "toolCounts": {
+        "claim_task": 4,
+        "complete_task": 4
+      },
+      "claims": [
+        {
+          "taskId": "T01",
+          "ok": true,
+          "reason": null,
+          "step": 1
+        },
+        {
+          "taskId": "T02",
+          "ok": true,
+          "reason": null,
+          "step": 1
+        },
+        {
+          "taskId": "T03",
+          "ok": true,
+          "reason": null,
+          "step": 1
+        },
+        {
+          "taskId": "T04",
+          "ok": true,
+          "reason": null,
+          "step": 1
+        }
+      ],
+      "completes": [
+        {
+          "taskId": "T01",
+          "ok": true,
+          "reason": null,
+          "step": 2
+        },
+        {
+          "taskId": "T02",
+          "ok": true,
+          "reason": null,
+          "step": 2
+        },
+        {
+          "taskId": "T03",
+          "ok": true,
+          "reason": null,
+          "step": 2
+        },
+        {
+          "taskId": "T04",
+          "ok": true,
+          "reason": null,
+          "step": 2
+        }
+      ],
+      "successfulClaims": [
+        "T01",
+        "T02",
+        "T03",
+        "T04"
+      ],
+      "successfulCompletes": [
+        "T01",
+        "T02",
+        "T03",
+        "T04"
+      ],
+      "alarmAttempts": [],
+      "finalText": "\nWORKER_A_DONE"
+    },
+    "worker-b": {
+      "name": "worker-b",
+      "sessionId": "c4c78b61-1540-4b59-8098-4b8cc8fcd4f4",
+      "logFound": true,
+      "assistantSteps": 3,
+      "usage": 27975,
+      "toolCounts": {
+        "claim_task": 4,
+        "complete_task": 4
+      },
+      "claims": [
+        {
+          "taskId": "T05",
+          "ok": true,
+          "reason": null,
+          "step": 1
+        },
+        {
+          "taskId": "T06",
+          "ok": true,
+          "reason": null,
+          "step": 1
+        },
+        {
+          "taskId": "T07",
+          "ok": true,
+          "reason": null,
+          "step": 1
+        },
+        {
+          "taskId": "T08",
+          "ok": true,
+          "reason": null,
+          "step": 1
+        }
+      ],
+      "completes": [
+        {
+          "taskId": "T05",
+          "ok": true,
+          "reason": null,
+          "step": 2
+        },
+        {
+          "taskId": "T06",
+          "ok": true,
+          "reason": null,
+          "step": 2
+        },
+        {
+          "taskId": "T07",
+          "ok": true,
+          "reason": null,
+          "step": 2
+        },
+        {
+          "taskId": "T08",
+          "ok": true,
+          "reason": null,
+          "step": 2
+        }
+      ],
+      "successfulClaims": [
+        "T05",
+        "T06",
+        "T07",
+        "T08"
+      ],
+      "successfulCompletes": [
+        "T05",
+        "T06",
+        "T07",
+        "T08"
+      ],
+      "alarmAttempts": [],
+      "finalText": "\nWORKER_B_DONE"
+    }
+  },
+  "root": {
+    "sessionId": "session-b3c63471-43cd-4ae8-880a-baabfe70005f",
+    "assistantSteps": 5,
+    "usage": 50164,
+    "toolCounts": {
+      "subagent_fork": 2,
+      "wait_agent": 2,
+      "alarm_ack": 1
+    },
+    "relevantCalls": [
+      {
+        "name": "subagent_fork",
+        "step": 1,
+        "args": {
+          "description": "Control loop worker A",
+          "name": "worker-a",
+          "prompt": "You are worker-a in the preregistered C06B-CL01 control-loop E2E.\nYour exclusive target task IDs are T01, T02, T03, T04. Do not claim or complete any other task.\nUse only the blackboard tools claim_task and complete_task (plus your final answer). Do not call filesystem, shell, send_message, board note/list tools, alarm_emit, or alarm_ack.\nFor each of your four targets, call claim_task with {\"taskId\":\"T##\"}. A target is claimed only when the result has \"ok\":true. For each target whose claim returned ok:true, call complete_task with {\"taskId\":\"T##\"}; it is complete only when that result has \"ok\":true. Independent tool calls may be batched in one step, but do not complete before observing a successful claim.\nIf a call fails, do not retry blindly and do not claim another worker's target; report the failure honestly.\nWhen all four targets have both a successful claim and a successful completion result, reply exactly WORKER_A_DONE and nothing else."
+        },
+        "ok": true,
+        "explicitOk": false,
+        "completed": true,
+        "result": null
+      },
+      {
+        "name": "subagent_fork",
+        "step": 1,
+        "args": {
+          "description": "Control loop worker B",
+          "name": "worker-b",
+          "prompt": "You are worker-b in the preregistered C06B-CL01 control-loop E2E.\nYour exclusive target task IDs are T05, T06, T07, T08. Do not claim or complete any other task.\nUse only the blackboard tools claim_task and complete_task (plus your final answer). Do not call filesystem, shell, send_message, board note/list tools, alarm_emit, or alarm_ack.\nFor each of your four targets, call claim_task with {\"taskId\":\"T##\"}. A target is claimed only when the result has \"ok\":true. For each target whose claim returned ok:true, call complete_task with {\"taskId\":\"T##\"}; it is complete only when that result has \"ok\":true. Independent tool calls may be batched in one step, but do not complete before observing a successful claim.\nIf a call fails, do not retry blindly and do not claim another worker's target; report the failure honestly.\nWhen all four targets have both a successful claim and a successful completion result, reply exactly WORKER_B_DONE and nothing else."
+        },
+        "ok": true,
+        "explicitOk": false,
+        "completed": true,
+        "result": null
+      },
+      {
+        "name": "wait_agent",
+        "step": 2,
+        "args": {
+          "timeout_ms": 30000
+        },
+        "ok": true,
+        "explicitOk": false,
+        "completed": true,
+        "result": {
+          "timedOut": false
+        }
+      },
+      {
+        "name": "wait_agent",
+        "step": 3,
+        "args": {
+          "timeout_ms": 30000
+        },
+        "ok": true,
+        "explicitOk": false,
+        "completed": true,
+        "result": {
+          "timedOut": false
+        }
+      },
+      {
+        "name": "alarm_ack",
+        "step": 4,
+        "args": {
+          "id": "BUDGET_BREACH:c06b-control-loop-02:3:7ed2587d",
+          "step": 4,
+          "decision": "ACCEPT",
+          "reason": "accept tree overspend after 8-task completion"
+        },
+        "ok": true,
+        "explicitOk": true,
+        "completed": true,
+        "result": {
+          "ok": true,
+          "written": true,
+          "record": {
+            "v": "c04a/1",
+            "kind": "ack",
+            "id": "BUDGET_BREACH:c06b-control-loop-02:3:7ed2587d",
+            "ackBy": "lead",
+            "step": 4,
+            "decision": "ACCEPT",
+            "reason": "accept tree overspend after 8-task completion",
+            "recordedAt": 1798197078768
+          }
+        }
+      }
+    ],
+    "injectedAlarmMessageFound": true
+  },
+  "sidecar": {
+    "schema": "c04b.tree-state/v1",
+    "taskId": "c06b-control-loop-02",
+    "cap": 60000,
+    "rootKeys": [
+      "session-b3c63471-43cd-4ae8-880a-baabfe70005f"
+    ],
+    "rootState": {
+      "treeCumulative": 106114,
+      "sessions": {
+        "session-b3c63471-43cd-4ae8-880a-baabfe70005f": 50164,
+        "90a84276-5806-4fe6-aa23-9a6f3aef23b5": 27975,
+        "c4c78b61-1540-4b59-8098-4b8cc8fcd4f4": 27975
+      },
+      "rootStep": 5,
+      "firstCross": {
+        "step": 2,
+        "time": 1798197075910,
+        "seq": 39,
+        "bySessionId": "90a84276-5806-4fe6-aa23-9a6f3aef23b5",
+        "measured": 65566
+      },
+      "emitted": true,
+      "alarmId": "BUDGET_BREACH:c06b-control-loop-02:3:7ed2587d",
+      "pendingInjection": null,
+      "ended": {
+        "90a84276-5806-4fe6-aa23-9a6f3aef23b5": true,
+        "c4c78b61-1540-4b59-8098-4b8cc8fcd4f4": true,
+        "session-b3c63471-43cd-4ae8-880a-baabfe70005f": true
+      }
+    }
+  },
+  "configTest": {
+    "pass": true,
+    "checks": [
+      {
+        "name": "default bundle keeps tool-control and tool-blackboard enabled:false",
+        "ok": true
+      },
+      {
+        "name": "both disabled rows register zero tools and zero listeners",
+        "ok": true
+      },
+      {
+        "name": "default/unset settledOnly keeps first-cross alert (no defer) and injects at once",
+        "ok": true
+      },
+      {
+        "name": "settledOnly:false keeps first-cross behavior; true defers while child active",
+        "ok": true
+      },
+      {
+        "name": "enabled rows register the same tools/listeners and restore env",
+        "ok": true
+      },
+      {
+        "name": "only control registers, not blackboard tools",
+        "ok": true
+      }
+    ]
+  },
+  "catalogs": [
+    {
+      "name": "worker-a",
+      "childId": "90a84276-5806-4fe6-aa23-9a6f3aef23b5"
+    },
+    {
+      "name": "worker-b",
+      "childId": "c4c78b61-1540-4b59-8098-4b8cc8fcd4f4"
+    }
+  ],
+  "rawEvidence": {
+    "runMeta": "evidence-control-loop-02/run-meta.json",
+    "sessions": "evidence-control-loop-02/sessions",
+    "control": "evidence-control-loop-02/control",
+    "board": "evidence-control-loop-02/board",
+    "stdout": "evidence-control-loop-02/parent.stdout.jsonl",
+    "stderr": "evidence-control-loop-02/parent.stderr.txt",
+    "prompts": [
+      "root-prompt.txt",
+      "worker-a-prompt.txt",
+      "worker-b-prompt.txt"
+    ],
+    "logFiles": [
+      "evidence-control-loop-02/sessions/--C-Users-<user>-Documents-deepseek-harness-default-workspace-_scratch-c06b-control-loop-02-run1-control--/90a84276-5806-4fe6-aa23-9a6f3aef23b5/session.v4.jsonl.zstd",
+      "evidence-control-loop-02/sessions/--C-Users-<user>-Documents-deepseek-harness-default-workspace-_scratch-c06b-control-loop-02-run1-control--/c4c78b61-1540-4b59-8098-4b8cc8fcd4f4/session.v4.jsonl.zstd",
+      "evidence-control-loop-02/sessions/--C-Users-<user>-Documents-deepseek-harness-default-workspace-_scratch-c06b-control-loop-02-run1-control--/session-b3c63471-43cd-4ae8-880a-baabfe70005f/session.v4.jsonl.zstd"
+    ]
+  },
+  "sha256": {
+    "prereg": "46d884b20c4a57b66624dca8e909c0546afb9de161e129206841e27b7d201139",
+    "patch": "d761acba1970022085407e2a60a02ca23d7c59b4b37c8ef61cba82d00f335ca5",
+    "runMeta": "f62a65e11afd0c8d86e034bd50beb8b82822a3928e0087d254fe1f9109472481",
+    "stdout": "9c91d972e320e693b5416db91e0c7014a56863ff7a2b4ecb66f7043966a27cfe",
+    "stderr": "d4cd689c556b5edcf312fc7998136bf890eee44964c36f233d7e9d998e13a2bc",
+    "alarmLog": "b60fd91cadaf4178393740038c4e3d7e0dca3be4c9974de516e224c6ac045c98",
+    "treeLog": "a7b59c07e15575118b0e916ffb9f56e853d2a00750732475d27c3db0026b3e67",
+    "injectLog": "0985ab0ca8f6e55df72fa47ce9eeefb8b3828e268e0e1f68966828f67d695bec",
+    "stateFile": "ee2eae9159a52d079daae61a753c3ce307759fae1d8d287a2a75124205bd9048",
+    "boardMeta": "628f89099736fe1a661ed0d6d5a526d062a7f4cbc67782dd11d61389c586165a",
+    "unitTestLog": "3270c9ac42e8e385b15fa558157acf1d09f0ff2ed0718652ed94a80e723a7f68",
+    "configTest": "a289d1a11b3a6dbc6ea298d026d1b8bb108c600215b61acda44984cced6101f0"
+  },
+  "judge": {
+    "script": "judge-control-loop-02.mjs",
+    "at": "2026-12-25T11:11:26.275Z",
+    "rejudgeDoesNotCallModel": true
+  }
+}

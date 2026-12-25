@@ -1,0 +1,11 @@
+{
+  "items": [
+    {
+      "kind": "metric_min",
+      "metric": "metricsCalls",
+      "min": 1,
+      "scope": ["rel_submit"],
+      "label": "fixed external check: exact runtime metrics must be read before submission"
+    }
+  ]
+}

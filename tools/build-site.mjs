@@ -52,7 +52,10 @@ for (const name of ['results.json', 'raw-grade.jsonl', 'RESULTS.md']) {
 for (const name of ['results.json', 'summarize-runs.mjs']) {
   putFile('r3/' + name, join(root, 'r3', name));
 }
-putFile('r4/R4A-GATE-CAUSAL-PREREG.md', join(root, 'r4', 'R4A-GATE-CAUSAL-PREREG.md'));
+for (const name of [
+  'R4A-GATE-CAUSAL-PREREG.md', 'R4B-H2-PREREG.md', 'prompt-h2-selfaudit.txt',
+  'fixed-h2-metrics.json', 'results-h2.json', 'run-h2.mjs', 'grade-h2.mjs',
+]) putFile('r4/' + name, join(root, 'r4', name));
 for (const name of [
   'results.json', 'results-pilot1.json', 'run-selfaudit.mjs', 'grade-selfaudit.mjs',
   'prompt-selfaudit.txt', 'prompt-selfaudit-nudge.txt',

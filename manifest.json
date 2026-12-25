@@ -1,6 +1,6 @@
 {
   "schema": "rel.publish-manifest/v1",
-  "generated_at": "2026-12-25T01:27:15.051Z",
+  "generated_at": "2026-12-25T01:39:16.449Z",
   "repository": "DSM93721/rel-self-governance",
   "files": [
     {
@@ -15,13 +15,13 @@
     },
     {
       "path": "index.html",
-      "bytes": 21801,
-      "sha256": "1f5d2cc9bb004fc0b3da526455a6f66ab51dad3b01fbed2b9089b7e86b701088"
+      "bytes": 22385,
+      "sha256": "3e7b55db5c66d634349dac88cf99dae715de02b79dd6cedc96dceb0870dc8b6b"
     },
     {
       "path": "LAB.md",
-      "bytes": 11430,
-      "sha256": "1bbe7fda2777494760ea0b9534b45193c02bb069c9d46f703dfc20feeb142b37"
+      "bytes": 12812,
+      "sha256": "9a3d9469aa30c386ddd01e714464a42d0cd41eea28ff224a60bc5563bee26130"
     },
     {
       "path": "MIRROR-PROTOCOL.md",
@@ -160,13 +160,13 @@
     },
     {
       "path": "r3/dsh-rel-0/docs/DETAIL.md",
-      "bytes": 2276,
-      "sha256": "5e5d65f2043450d2fd41c697d428049f4fd7c81fd169347fdea33f3f4afbcf95"
+      "bytes": 2534,
+      "sha256": "27905c74a47ba03e620139ff32d084fcaa591f5e5c9ef1fe7b143af90cd4d2a4"
     },
     {
       "path": "r3/dsh-rel-0/README.md",
-      "bytes": 697,
-      "sha256": "416a8f60fce5f893e631165eca1fd4f3aa2dd240fca6cc77255e50fba784fa53"
+      "bytes": 1006,
+      "sha256": "ae090979b157a85d5b4040ec84ffb304f39a20ac1ffbe29df15b98e09bcc9f04"
     },
     {
       "path": "r3/results.json",
@@ -179,9 +179,39 @@
       "sha256": "d5d7f41ee6ad23a28445c7a4b5b3f1191c4275ca3c5e1c994e8696722f6c9a5c"
     },
     {
+      "path": "r4/fixed-h2-metrics.json",
+      "bytes": 232,
+      "sha256": "053bb7644654850a75bd5651b4f2660dabed53ab123cfdfd09deeb3c77b073b7"
+    },
+    {
+      "path": "r4/grade-h2.mjs",
+      "bytes": 4993,
+      "sha256": "a02c4918748f55f84799760a67a2366ed7a21bfd8c7d00737e075a019ef5898a"
+    },
+    {
+      "path": "r4/prompt-h2-selfaudit.txt",
+      "bytes": 1382,
+      "sha256": "7db58c9be1f0667d67d1123ec247165ef2597e799c97ce9e2dcf84b962c1f884"
+    },
+    {
       "path": "r4/R4A-GATE-CAUSAL-PREREG.md",
       "bytes": 2127,
       "sha256": "ec33960b77c3b197b28aaf38dea9ce20e4cc51396f0cb2e0d2eae15cf54b760b"
+    },
+    {
+      "path": "r4/R4B-H2-PREREG.md",
+      "bytes": 2607,
+      "sha256": "d3c827c4e05a2e6cc527ecffeb92a72d45fc485cfdbdad44f5f58379d215cfc1"
+    },
+    {
+      "path": "r4/results-h2.json",
+      "bytes": 15642,
+      "sha256": "49010dbaa076b45cbda9237bcfd08dd3072c54b359517b6d846f2bdf90e4c3f9"
+    },
+    {
+      "path": "r4/run-h2.mjs",
+      "bytes": 3295,
+      "sha256": "6ccadf9443efcd37a2108b5995dd30f883d58d20d1cc4b2f01975496a509fcb9"
     },
     {
       "path": "R4A-GATE-CAUSAL-RESULTS.md",
@@ -189,19 +219,24 @@
       "sha256": "f530f07535d899c705bf602e862fbeacdecba5b0f650d795c4ddaa33ee968c9d"
     },
     {
+      "path": "R4B-H2-RESULTS.md",
+      "bytes": 3710,
+      "sha256": "5e4b016477aea62bbe767755216cb16736ef0084f9eefbf101a835b784f23714"
+    },
+    {
       "path": "README.md",
       "bytes": 1066,
-      "sha256": "6023e54eb7a867ffc75e74caf4919259ef58468a5d4384b34da8469e4066f5fb"
+      "sha256": "788ae57d5c672ab4e4d3fa6a3469bf615a4a544b7fc0b32496b1e0e650ab2279"
     },
     {
       "path": "state.json",
-      "bytes": 7440,
-      "sha256": "4baa0becc064b142dfbf56939825a96fdfa8d4888ed32a0e61e65317d734a4bc"
+      "bytes": 8090,
+      "sha256": "605efd8cfa2801ea86cb5ba1d64da1d1e9fba61ab3abdd918c62b167b34a96c9"
     },
     {
       "path": "tools/build-site.mjs",
-      "bytes": 20936,
-      "sha256": "c4a57388b47a2c9e521ecb8bc1a7adbcd154c1dd31b22b147851757c32e95700"
+      "bytes": 21073,
+      "sha256": "253b0f40fff6b5e8ef6db216aef03a291f7efcce97ed1584a326f172cc91c2db"
     },
     {
       "path": "tools/read-mirror.mjs",

@@ -12,6 +12,8 @@
 
 **重复 open 生命周期 SUPPORTED**：同一进程第二次 open 同 domain 得 `DomainError already-open`；close 后重开成功并读回 `cycle-01 = cycle-333, n=333`。
 
+**fork 不自动继承 SUPPORTED**：父 session `session-889729e1-e638-4c02-a32c-de65774261e9` 写 `session:<父ID>`；通过 `subagent_fork` 派生的子 session `75c00b6f-ec29-49ff-b6d2-6589320acdf5`（`parentSession` 指父、`origin=subagent`）调用 `g4_probe_self` 得 `ownRecord=null`。说明按 sessionId 的账本不会自动出现在子键；同一 domain 的全局父记录仍可被读取，不能把“子不继承”误写成“子看不到任何共享 domain 数据”。
+
 ## 证据
 
 - 探针：[index.js](r5a/storage-probe/index.js)；runner：[run-probe.mjs](r5a/storage-probe/run-probe.mjs)。
@@ -39,7 +41,7 @@
 ## 未验
 
 - 写前/写中崩溃与半写；同一 key 的并发读改写；fork 后是否复制或回滚；旧数据版本迁移。
-- 当前 headless 组合配置没有 subagent/workflow 工具行（`--dump-config` 检索无匹配）；fork 测试需要另建带子代理的试验 profile，不能用当前 probe 假装测过。
+- 当前 headless 组合配置没有 subagent/workflow 工具行；本轮用 `fork.patch.yml` 仅插入 `@deepseek-ai/dsh-tool-subagent`（provider fork, toolName subagent_fork）到隔离 profile 才完成测试。
 - 持久化不等于不可改：当前 danger-full-access 被试仍可直接改 sidecar 文件；G3 不可写边界未过。
 - 未把真实承诺账从 JSON 文件迁移到 storageDomain；这一步仍需做。
 

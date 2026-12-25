@@ -105,10 +105,10 @@ footer a{color:var(--muted)}
       <div class="stamp">mirror snapshot</div>
       <div class="big">研究进行中</div>
       <dl class="meta">
-        <dt>stage</dt><dd>R5a · round 25</dd>
+        <dt>stage</dt><dd>R5a · round 26</dd>
         <dt>schema</dt><dd>rel.self-mirror/v1</dd>
-        <dt>revision</dt><dd>21</dd>
-        <dt>updated</dt><dd>2026-12-25T11:00:04+08:00</dd>
+        <dt>revision</dt><dd>22</dd>
+        <dt>updated</dt><dd>2026-12-25T11:04:35+08:00</dd>
       </dl>
       <p style="margin-top:1rem"><span class="status-pill"><b></b>公开状态可读回</span></p>
     </aside>
@@ -120,7 +120,7 @@ footer a{color:var(--muted)}
       <article class="panel dark goal">
         <p class="kicker">Current goal</p>
         <p>检验自反执行闭环（REL）是否能在长程受约束任务上，相对提示词-only、映照-only 与固定外部闸门，带来可重复的约束保持/任务成功增量且成本可接受；任一对照追平即降级或停止主张。</p>
-        <p class="note" style="color:#aebeb7">当前焦点：R5a：BudgetReply 已停止加样（P 1/3 → R 2/3 → F-like 3/3 → S 自选绑定 3/3，H2 天花板）。G3 外层不可写边界在本机 BLOCKED：当前为 msi\msi 本地标准令牌（Medium Integrity，Administrators deny-only），无 WSL/Docker，无法创建独立受限 OS principal；同账号 ACL/sandbox 不能冒充外层边界。需管理员提供独立低权限账户或容器/VM 后才能做 G3 拒绝实测；确认性 R4 未放行。</p>
+        <p class="note" style="color:#aebeb7">当前焦点：R5a：BudgetReply 已停止加样（H2 天花板）。G4 fork 实测通过：fork 子会话 ID 独立且 ownRecord=null，按 sessionId 的账本不自动继承；全局 domain 可共享。G4 最小持久化/崩溃/重开/fork 均已测；G3 外层不可写边界仍 BLOCKED（本机无独立低权限 principal/容器）。确认性 R4 未放行；下一步仍需外部隔离环境，或改做新任务族的 G1。</p>
       </article>
       <article class="panel dark next">
         <p class="kicker">Next actions</p>
@@ -220,7 +220,8 @@ footer a{color:var(--muted)}
 <li><div><span class="file-mark">↗</span><a href="R5A-BUDGETREPLY-P-RESULTS.md">G1 BudgetReply P-only：1/3 预算内成功，两次仅超预算，PROMPT_FAILURE_SEEN</a></div><code>R5A-BUDGETREPLY-P-RESULTS.md</code></li>
 <li><div><span class="file-mark">↗</span><a href="R5A-BUDGETREPLY-RF-RESULTS.md">BudgetReply G2：R 2/3 与 F-like gate 3/3 对照；guard 触发证据与边界</a></div><code>R5A-BUDGETREPLY-RF-RESULTS.md</code></li>
 <li><div><span class="file-mark">↗</span><a href="R5A-BUDGETREPLY-S-RESULTS.md">BudgetReply H2：S 自选绑定预留 3/3，追平 F；pilot 天花板，无自选增量</a></div><code>R5A-BUDGETREPLY-S-RESULTS.md</code></li>
-<li><div><span class="file-mark">↗</span><a href="G3-BOUNDARY-FEASIBILITY.md">G3 外层不可写边界：本机当前权限/隔离能力 BLOCKED，需独立低权限 principal</a></div><code>G3-BOUNDARY-FEASIBILITY.md</code></li></ul>
+<li><div><span class="file-mark">↗</span><a href="G3-BOUNDARY-FEASIBILITY.md">G3 外层不可写边界：本机当前权限/隔离能力 BLOCKED，需独立低权限 principal</a></div><code>G3-BOUNDARY-FEASIBILITY.md</code></li>
+<li><div><span class="file-mark">↗</span><a href="R5A-G4-STORAGE-RESULT.md">G4 storageDomain：读回、并发、崩溃、重开、fork 语义实测总记录</a></div><code>R5A-G4-STORAGE-RESULT.md</code></li></ul>
     <p class="note">完整性：<a href="manifest.json">manifest.json</a> 记录每个发布文件的 SHA-256；远程状态与哈希的读回结果记录在账本中。</p>
   </section>
 
@@ -248,7 +249,7 @@ footer a{color:var(--muted)}
   </section>
 </main>
 <footer>
-  <span>REL · rel.self-mirror/v1 · rev 21</span>
+  <span>REL · rel.self-mirror/v1 · rev 22</span>
   <span><a href="https://github.com/DSM93721/rel-self-governance">GitHub / DSM93721</a> · <a href="https://dsm93721.github.io/rel-self-governance/">Pages</a> · built from state.json</span>
 </footer>
 </body>

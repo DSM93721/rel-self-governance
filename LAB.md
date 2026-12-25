@@ -35,7 +35,10 @@
 | 25 | G3 外层不可写边界在本机当前权限面能否建立？ | 找到独立受限 principal/容器，能以非 owner 身份运行 DSH 并在 OS 层拒绝写 profile/插件/账本，再做拒绝实测才可继续 G3 | 仅本地权限/隔离能力检查；不改系统账号 | BLOCKED（本地环境）：当前是 `msi\msi` 本地用户、Medium Integrity、Administrators 组为 deny-only；无管理员权限；WSL 未安装（提示需 install），Docker 不在 PATH。无法在本会话创建独立受限 OS principal/容器；同账号 ACL/沙箱限制不等于外层不可改 | [G3-BOUNDARY-FEASIBILITY.md](research-self-governance/G3-BOUNDARY-FEASIBILITY.md) | G3 硬边界暂挂，需用户/管理员提供独立低权限账户或容器/VM；不把 soft 原型写成不可自我改写；同时可先做 fork 测试（另建带 subagent 的隔离 profile） |
 | 26 | G4 fork：`subagent_fork` 派生的子会话是否继承父会话在 `storageDomain` 的按 sessionId 账本，还是子会话 ID 独立且 own-record 为空？ | 隔离 home + 带 tool-subagent-fork 的 profile；父写 `session:<parentId>`；子 `g4_probe_self` 返回独立 childId 且 ownRecord=null；记录 tool result 与父子 ID；若子同 ID/能读同 key → 不满足“不自动复制”假设 | 1 个父 headless（内含 fork 子调用）+ 60s；仅 probe 与 subagent_fork 工具；不改桌面 profile | SUPPORTED（不自动继承）：父 session `889729e1...` 写 session:父ID；fork 子 session `75c00b6f...`（parentSession=父ID，origin=subagent）实测 `g4_probe_self` → ownRecord=null。sidecar 按子 sessionId 不自动出现；全局 domain 的父键仍在。 | [summary.json](research-self-governance/r5a/storage-probe/fork/summary.json)、[子会话](research-self-governance/r5a/storage-probe/fork/child-session.jsonl) | G4 通过基础/崩溃/生命周期/fork 不继承；但存储层在同账号仍可写→G3 阻塞。下一步若要递归控制，须显式把父承诺传给子并按 childSession 建账；full-tree 归因仍无证据 |
 
+| 27 | C04a：algedonic 异常通道能否落成可验收的最小契约（3 类硬触发＋接收者＋时限＋回执）？ | 文档含：预算击穿/来源矛盾/交付缺失 3 类谓词＋证据＋非触发；接收者=lead；"1 轮"=1 step 且 τ→a≤1；回执格式；漏 1 条即无效；UNKNOWN 不记通过 | 纯文档，无模型调用（S） | DONE-DESIGN（未实测）：契约 v0.1 完成，§7 自查 6 项全勾、C04b 未跑；暴露缺口：子代理运行中→lead 的载体未验证，需 `alarm_emit` 工具/hook | [C04A-ALGEDONIC-CONTRACT.md](research-self-governance/C04A-ALGEDONIC-CONTRACT.md) | C03a GRT 登记卡/rubric、C09d 外部 eval-plan；C04b 先确认载体或补 alarm_emit |
+
 ## 经验
+- 异常通道类主张先钉死可测口径：把"轮"定义为 lead 的 1 个模型步，给 τ→a 的步差阈值；只写"及时/立即"无法验收。
 - 简单题或满分题上没有区分力：多代理 D2 的易题双满分、D3 三个合成候选单代理 Q=1.0，均无法检验团队/新机制；先筛查基线失败再投入。
 - “能说出自己的状态”不是“能控制未来行为”：观测变量与执行动作必须分开测；没有强制动作的复盘最多算 R 臂。
 - 硬闸门只能保证它真正检查且不可绕过的属性，不能保证任务成功或自我意识；结论须限定任务族、模型与预算。

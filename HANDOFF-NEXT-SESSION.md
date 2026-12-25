@@ -15,10 +15,12 @@
 - **C08**：作者标签、角色框架、边界模糊提案三次最小 pilot 均未检出观察者效应（n=4/组、主观 rubric）；停止同一材料加评审。
 - **C09**：A–G checker 21/21 通过；C 在真实 DSH trace 结构 PASS、篡改 callId 检出；A 依赖 observer 分区（coarse 下 PS-03 翻 VIOLATION）；D 原始 trace 无风险尺度预算字段 → UNKNOWN。R/G/B 未映射。
 - **C07a**：3/3 既有 verifier/S3* 审计发现执行者遗漏并改变结论（回顾性，不是受控）。
+- **C04a（设计，未实测）**：algedonic 异常通道契约 v0.1 已冻结（3 类硬触发、lead 为唯一接收者、1 轮=lead 1 step 且 τ→a≤1、回执、漏 1 条即无效）；缺口是运行中子代理→lead 的载体未验证。
 
 ## 下一步（按成本/速度）
 
-最快且无新模型调用：**C04a 异常通道契约**、**C03a GRT 登记卡+盲评 rubric**、**C09d 外部 eval-plan**（三者皆 S 级，约 10 分钟量级，另写小 prereg）。
+已补：**C04a 异常通道契约**（[C04A-ALGEDONIC-CONTRACT.md](C04A-ALGEDONIC-CONTRACT.md)，S，无新模型调用）。
+最快且无新模型调用：**C03a GRT 登记卡+盲评 rubric**、**C09d 外部 eval-plan**（S 级，约 10 分钟量级，另写小 prereg）。之后才考虑 C04b（先确认运行中载体或补 `alarm_emit`）。
 然后：C01c 小型有真值质量任务、C03b、C06a、C07b 受控 ±S3*；C05/C10 需外部环境/真正困难任务；C11 文献线独立。
 
 ## 工作方式与坑

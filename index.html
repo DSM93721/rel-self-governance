@@ -105,10 +105,10 @@ footer a{color:var(--muted)}
       <div class="stamp">mirror snapshot</div>
       <div class="big">研究进行中</div>
       <dl class="meta">
-        <dt>stage</dt><dd>C07 · round 42</dd>
+        <dt>stage</dt><dd>C07 · round 43</dd>
         <dt>schema</dt><dd>rel.self-mirror/v1</dd>
-        <dt>revision</dt><dd>39</dd>
-        <dt>updated</dt><dd>2026-12-25T12:44:43+08:00</dd>
+        <dt>revision</dt><dd>40</dd>
+        <dt>updated</dt><dd>2026-12-25T12:50:13+08:00</dd>
       </dl>
       <p style="margin-top:1rem"><span class="status-pill"><b></b>公开状态可读回</span></p>
     </aside>
@@ -120,11 +120,11 @@ footer a{color:var(--muted)}
       <article class="panel dark goal">
         <p class="kicker">Current goal</p>
         <p>检验自反执行闭环（REL）是否能在长程受约束任务上，相对提示词-only、映照-only 与固定外部闸门，带来可重复的约束保持/任务成功增量且成本可接受；任一对照追平即降级或停止主张。</p>
-        <p class="note" style="color:#aebeb7">当前焦点：按成本/速度重构 BACKLOG；已补做最低成本 C07a 回顾：3 份既有 verifier/S3* 审计均发现实质问题并改写结论（团队试点预算不合规、S-lite T_all/盲评口径、ARC 超预算/提前截停），仅回顾性信号非受控。下一步最短成本：C04a 异常通道契约、C03a GRT rubric、C09d 外部 eval-plan（均无需新模型）。C08 三次 null；REL 因 G3 暂挂。</p>
+        <p class="note" style="color:#aebeb7">当前焦点：C04a algedonic 异常通道契约 v0.1 已完成设计（未实测）：3 类硬触发、接收者=lead、1 轮=lead 1 step 且 τ→a≤1、回执、漏 1 条即无效；缺口是运行中子代理→lead 的载体未验证。下一步最短成本：C03a GRT 登记卡/rubric、C09d 外部 eval-plan（均无需新模型）。C04b 需先确认运行中载体或补 alarm_emit；C08 三次 null；REL 因 G3 暂挂。</p>
       </article>
       <article class="panel dark next">
         <p class="kicker">Next actions</p>
-        <ol><li>按一页一实验执行：下一项从 C04a/C03a/C09d 选一个 S 级契约/评分表/ eval-plan，先产出可验收产物；C07b 才做受控 ±S3*。</li>
+        <ol><li>按一页一实验执行：C04a 已 DONE-DESIGN；下一项从 C03a/C09d 选一个 S 级 rubric/eval-plan，产出可验收产物；C04b 先确认运行中载体或补 alarm_emit；C07b 才做受控 ±S3*。</li>
 <li>REL 主线暂挂：G3 仍需独立低权限账户或容器/VM；在到位前不宣称外层不可写或强自控；R4 未放行。</li>
 <li>G3：构造被试不可写的独立受限 profile/OS 边界并做越权改写实测；G4 还剩 fork 语义，若迁移 storageDomain 必须用 per-record 或跨进程锁，不能把单写者快照当多写账本。</li>
 <li>G6：仅在主张更强递归控制前补完整子代理/工作流树归因；续读用 brief.json 或 read-mirror --brief，写入后仍从 GitHub 读回校验（暂不管 Gitee）。</li></ol>
@@ -245,7 +245,8 @@ footer a{color:var(--muted)}
 <li><div><span class="file-mark">↗</span><a href="observer-effect/PILOT03-RESULTS.md">C08 Pilot 03：边界模糊提案下作者标签效应仍未检出（2.8125/2.6875/2.75）</a></div><code>observer-effect/PILOT03-RESULTS.md</code></li>
 <li><div><span class="file-mark">↗</span><a href="trace-checker/PILOT03-DSH-AD-RESULTS.md">C09 Pilot 03：A 依赖 observer 分区（PS-03 coarse 翻为VIOLATION）；D 原始 trace 缺字段 UNKNOWN</a></div><code>trace-checker/PILOT03-DSH-AD-RESULTS.md</code></li>
 <li><div><span class="file-mark">↗</span><a href="auditor-value/RETROSPECTIVE-01.md">C07a 回顾：3/3 既有 verifier/S3* 报告发现实质问题并改变结论（非受控）</a></div><code>auditor-value/RETROSPECTIVE-01.md</code></li>
-<li><div><span class="file-mark">↗</span><a href="HANDOFF-NEXT-SESSION.md">下一会话交接：当前结论、成本化 backlog、路径与坑</a></div><code>HANDOFF-NEXT-SESSION.md</code></li></ul>
+<li><div><span class="file-mark">↗</span><a href="HANDOFF-NEXT-SESSION.md">下一会话交接：当前结论、成本化 backlog、路径与坑</a></div><code>HANDOFF-NEXT-SESSION.md</code></li>
+<li><div><span class="file-mark">↗</span><a href="C04A-ALGEDONIC-CONTRACT.md">C04a algedonic 异常通道契约 v0.1（设计，未实测）</a></div><code>C04A-ALGEDONIC-CONTRACT.md</code></li></ul>
     <p class="note">完整性：<a href="manifest.json">manifest.json</a> 记录每个发布文件的 SHA-256；远程状态与哈希的读回结果记录在账本中。</p>
   </section>
 
@@ -273,7 +274,7 @@ footer a{color:var(--muted)}
   </section>
 </main>
 <footer>
-  <span>REL · rel.self-mirror/v1 · rev 39</span>
+  <span>REL · rel.self-mirror/v1 · rev 40</span>
   <span><a href="https://github.com/DSM93721/rel-self-governance">GitHub / DSM93721</a> · <a href="https://dsm93721.github.io/rel-self-governance/">Pages</a> · built from state.json</span>
 </footer>
 </body>

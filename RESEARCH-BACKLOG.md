@@ -27,7 +27,7 @@
 | ID | 小实验 | 状态 | 成本/速度 | 判据/下一步 | 依赖 |
 |---|---|---|---|---|---|
 | C07a | 回顾现有 S3*/verifier 报告：提取“执行者遗漏且可复核、改变接受/结论”的案例 | **DONE-INFO**：3/3 案例发现实质问题并改写结论（vsm 预算不合规、S-lite 成本/盲评 caveat、ARC 超预算/提前截停）；只是回顾性信号 | **S**，无新 LLM | 受控 C07b 才测独有贡献；不要从 3 例外推发生率 | [RETROSPECTIVE-01.md](../research-auditor-value/RETROSPECTIVE-01.md) |
-| C04a | algedonic 触发/通道契约：硬触发列表+接收者+时限+回执 | READY | S，设计文档 | 定义预算击穿/来源矛盾/交付缺失 3 类触发；缺 1 轮到达判据 | 无 |
+| C04a | algedonic 触发/通道契约：硬触发列表+接收者+时限+回执 | **DONE-DESIGN**（未实测） | S，设计文档 | 3 类硬触发（预算击穿/来源矛盾/交付缺失）、接收者、到达判据（1 轮 = lead 1 step；τ→a ≤1）、回执与 UNKNOWN 规则已冻结 | [C04A-ALGEDONIC-CONTRACT.md](C04A-ALGEDONIC-CONTRACT.md) |
 | C03a | GRT 登记卡 S/D/G/R/M/O + 盲评 rubric | READY | S，文档+评分表 | 能逐项判分的 rubric；无效项记 UNKNOWN | 无 |
 | C09d | 给 D 建外部 eval-plan（风险尺度、权重、总预算、各尺度支出） | READY | S/M，确定性脚本 | 只用外部记录，不从 trace 猜字段；若零支出尺度→VIOLATION；缺失→UNKNOWN | 有真实评测计划 |
 | C09e | B 的“概率≥比特”量纲/尺度问题 | TODO | S/M，理论+小数值检查 | 先明确 H(E) 与 P(fail) 如何同量纲；否则保留 UNKNOWN，不写硬判 | 定义 |
@@ -36,7 +36,7 @@
 | C02a | 定义 V_D（扰动）与 V_R（检查/动作）的可测类别格 | TODO | M | 明确类别粒度、成本与误杀；先不要直接跑 agent | 任务/checker 库 |
 | C02b | V_R<V_D 合成因子实验 | TODO | M/L | 预测残差下降失败；对照 V_R≥V_D | 任务/checker 库 |
 | C03b | GRT 登记卡 vs 等长控制提示设计 A/B | TODO | M | 盲评具体性、可执行检查、鲁棒性；控制字数 | C03a |
-| C04b | 注入硬触发/噪声，测到达延迟/漏报/误报 | TODO | M/L | 硬触发 100% 1 轮到 lead；漏 1 条即通道无效 | C04a + 事件注入 |
+| C04b | 注入硬触发/噪声，测到达延迟/漏报/误报 | READY（先确认运行中载体） | M/L | 按 C04a §5：真触发 L≤1 且回执；诱饵 0 误报；漏 1 条即通道无效 | C04a + 事件注入 + `alarm_emit` 载体 |
 | C06a | 最小黑板/认领介质原型（并发写保护） | TODO | M | 任务认领原子性、更新冲突检测、成本记录 | 原型 |
 | C06b | 提示词协调 vs 外置介质同任务对比 | TODO | M/L | 重复工作、漏项、冲突、墙钟、全树 token | C06a + 任务 |
 | C07b | 同执行臂 ±S3* 受控对照 | TODO | M/L | 独有可复现缺陷、接受决定变化、误报、成本 | 团队任务 |
@@ -50,8 +50,8 @@
 
 ## 现在的最短路径
 
-1. **C04a / C03a / C09d**（S，无需新模型调用）——产出可验收的异常通道契约、GRT rubric 或外部 eval-plan。
-2. **C04a / C03a / C09d**（S）——可在 10 分钟内各自产出可验收的契约、rubric 或外部 eval-plan。
+1. **C04a**（S，无新模型调用）——DONE-DESIGN：algedonic 契约已冻结，见 [C04A-ALGEDONIC-CONTRACT.md](C04A-ALGEDONIC-CONTRACT.md)；C04b 待确认运行中载体。
+2. **C03a / C09d**（S，无需新模型调用）——下一步：GRT 登记卡+盲评 rubric、D 的外部 eval-plan。
 3. **C09e / C02a**（S/M）——先把“不可测量/量纲问题”定义清楚，再跑真实数据。
 4. **C01c / C03b / C06a / C07b**（M）——需要小型真值任务或原型；C05、C10、跨模型仍阻塞。
 

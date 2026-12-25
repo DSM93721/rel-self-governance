@@ -1,6 +1,6 @@
 {
   "schema": "rel.publish-manifest/v1",
-  "generated_at": "2026-12-25T05:47:15.124Z",
+  "generated_at": "2026-12-25T05:49:10.770Z",
   "repository": "DSM93721/rel-self-governance",
   "files": [
     {
@@ -260,8 +260,8 @@
     },
     {
       "path": "HANDOFF-NEXT-SESSION.md",
-      "bytes": 6703,
-      "sha256": "edb8485cdf7df65bd3d45094b5ceac5632c565e012f68019652ece12dd451e8f"
+      "bytes": 7038,
+      "sha256": "79bf27c8092517b03c65c4f580a46f819c1f0d9e8a552d6216e4bc7701e18edb"
     },
     {
       "path": "index.html",
@@ -810,8 +810,8 @@
     },
     {
       "path": "tools/sync-github.mjs",
-      "bytes": 12794,
-      "sha256": "0f82e3322fa24d665d47ce74594a237f5e75b568c2c1bf048d3d587974338ec1"
+      "bytes": 13606,
+      "sha256": "0b23336dd7f8e7a4d7430fa2190a2773b471430fb4ae07891e78c7fe4476d992"
     },
     {
       "path": "trace-checker/adapt-dsh-ad.mjs",

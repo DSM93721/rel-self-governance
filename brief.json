@@ -1,11 +1,11 @@
 {
   "schema": "rel.self-mirror-brief/v1",
-  "revision": 25,
-  "updated_at": "2026-12-25T11:17:34+08:00",
+  "revision": 26,
+  "updated_at": "2026-12-25T11:31:08+08:00",
   "stage": "C01",
-  "current_round": 29,
+  "current_round": 30,
   "goal": "检验自反执行闭环（REL）是否能在长程受约束任务上，相对提示词-only、映照-only 与固定外部闸门，带来可重复的约束保持/任务成功增量且成本可接受；任一对照追平即降级或停止主张。",
-  "focus": "C01 行为多样性：pilot01/02 方向复制（Role 比 Clone 重合低、覆盖广）；pilot03 本轮 Clone 高重合 Jaccard 0.8333、union 6，Evidence 切片降至 0.5179、union 8（Δ=-0.3154，+2），但 pilot01 的 Clone 仅 0.5179 → 小样本批次波动大。三 pilot 仅测选择集合，无质量/错误相关真值；下一步必须有真值的任务。REL 主线因 G3 阻塞暂挂、结论不变。",
+  "focus": "C01 行为多样性：pilot01–03 完成（Role/Evidence 降低重合、提高覆盖；同提示 Clone 批次波动 0.508–0.833）。pilot04 ARC 客观真值任务因 8 路 high-reasoning 子代理生成 46k–98k output tokens/步、单步 227–444s 被拖成 INCONCLUSIVE；无 error/abort/timeout/retry 事件，已诊断为主因模型长生成而不是连接断开，剩余子代理已发停止消息。REL 主线因 G3 阻塞暂挂。",
   "hypotheses": [
     {
       "id": "H1",
@@ -25,20 +25,20 @@
     }
   ],
   "next_actions": [
-    "C01 下一步：转到有客观真值的任务，测错误相关、独有有效发现与最终质量；同时报告小样本批次波动（Clone 0.508–0.833）。仅一个 provider/model 可用，跨模型臂暂不可做。",
+    "C01 下一步：降低子代理 reasoning_effort/并发/输出预算后重跑 ARC 或更小真值任务；测错误相关、独有效贡献与质量。当前 ARC pilot 不纳入结果。",
     "REL 主线暂挂：G3 仍需独立低权限账户或容器/VM；在到位前不宣称外层不可写或强自控；R4 未放行。",
     "G3：构造被试不可写的独立受限 profile/OS 边界并做越权改写实测；G4 还剩 fork 语义，若迁移 storageDomain 必须用 per-record 或跨进程锁，不能把单写者快照当多写账本。",
     "G6：仅在主张更强递归控制前补完整子代理/工作流树归因；续读用 brief.json 或 read-mirror --brief，写入后仍从 GitHub 读回校验（暂不管 Gitee）。"
   ],
   "evidence": [
-    "R5A-BUDGETREPLY-S-RESULTS.md",
     "G3-BOUNDARY-FEASIBILITY.md",
     "R5A-G4-STORAGE-RESULT.md",
     "behavioral-diversity/PREREG-PILOT-01.md",
     "behavioral-diversity/PILOT01-RESULTS.md",
     "behavioral-diversity/PREREG-PILOT-02.md",
     "behavioral-diversity/PILOT02-RESULTS.md",
-    "behavioral-diversity/PILOT03-RESULTS.md"
+    "behavioral-diversity/PILOT03-RESULTS.md",
+    "behavioral-diversity/DIAGNOSIS-CONNECTION-STALL.md"
   ],
   "full_state": "state.json"
 }

@@ -1,0 +1,174 @@
+{
+  "tasks": [
+    "T05",
+    "T07",
+    "T09",
+    "T12"
+  ],
+  "perAgent": [
+    {
+      "role": "arc-clone-1",
+      "arm": "clone",
+      "Q": 0.5,
+      "solved": [
+        "T05",
+        "T07"
+      ],
+      "detail": {
+        "T05": true,
+        "T07": true,
+        "T09": false,
+        "T12": false
+      }
+    },
+    {
+      "role": "arc-clone-2",
+      "arm": "clone",
+      "Q": 0.5,
+      "solved": [
+        "T07",
+        "T12"
+      ],
+      "detail": {
+        "T05": false,
+        "T07": true,
+        "T09": false,
+        "T12": true
+      }
+    },
+    {
+      "role": "arc-clone-3",
+      "arm": "clone",
+      "Q": 0.75,
+      "solved": [
+        "T05",
+        "T07",
+        "T12"
+      ],
+      "detail": {
+        "T05": true,
+        "T07": true,
+        "T09": false,
+        "T12": true
+      }
+    },
+    {
+      "role": "arc-clone-4",
+      "arm": "clone",
+      "Q": 0.5,
+      "solved": [
+        "T05",
+        "T07"
+      ],
+      "detail": {
+        "T05": true,
+        "T07": true,
+        "T09": false,
+        "T12": false
+      }
+    },
+    {
+      "role": "arc-method-hypotheses",
+      "arm": "method",
+      "Q": 0.5,
+      "solved": [
+        "T05",
+        "T12"
+      ],
+      "detail": {
+        "T05": true,
+        "T07": false,
+        "T09": false,
+        "T12": true
+      }
+    },
+    {
+      "role": "arc-method-minimal",
+      "arm": "method",
+      "Q": 0.5,
+      "solved": [
+        "T07",
+        "T12"
+      ],
+      "detail": {
+        "T05": false,
+        "T07": true,
+        "T09": false,
+        "T12": true
+      }
+    },
+    {
+      "role": "arc-method-skeptic",
+      "arm": "method",
+      "Q": 0.5,
+      "solved": [
+        "T07",
+        "T12"
+      ],
+      "detail": {
+        "T05": false,
+        "T07": true,
+        "T09": false,
+        "T12": true
+      }
+    },
+    {
+      "role": "arc-method-visual",
+      "arm": "method",
+      "Q": 0.25,
+      "solved": [
+        "T05"
+      ],
+      "detail": {
+        "T05": true,
+        "T07": false,
+        "T09": false,
+        "T12": false
+      }
+    }
+  ],
+  "arms": {
+    "clone": {
+      "n": 4,
+      "meanQ": 0.5625,
+      "unionSolved": [
+        "T05",
+        "T07",
+        "T12"
+      ],
+      "consensusSolved": [
+        "T07"
+      ],
+      "uniqueSolved": [],
+      "pairwiseExactAnswerAgreement": 0.4166666666666667,
+      "pairwiseCellCounts": {
+        "bothCorrect": 10,
+        "bothWrong": 7,
+        "discordant": 7,
+        "total": 24
+      }
+    },
+    "method": {
+      "n": 4,
+      "meanQ": 0.4375,
+      "unionSolved": [
+        "T05",
+        "T07",
+        "T12"
+      ],
+      "consensusSolved": [],
+      "uniqueSolved": [],
+      "pairwiseExactAnswerAgreement": 0.20833333333333334,
+      "pairwiseCellCounts": {
+        "bothCorrect": 5,
+        "bothWrong": 8,
+        "discordant": 11,
+        "total": 24
+      }
+    }
+  },
+  "deltaMeanQ": -0.125,
+  "deltaExactAgreement": -0.20833333333333334,
+  "methodDiversitySignal": false,
+  "methodQualitySignal": false
+}

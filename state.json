@@ -1,7 +1,7 @@
 {
   "schema": "rel.self-mirror/v1",
-  "revision": 53,
-  "updated_at": "2026-12-25T17:12:20.965+08:00",
+  "revision": 54,
+  "updated_at": "2026-12-25T17:26:45.865+08:00",
   "repo": {
     "owner": "DSM93721",
     "name": "rel-self-governance",
@@ -30,9 +30,9 @@
   },
   "goal": "检验自反执行闭环（REL）是否能在长程受约束任务上，相对提示词-only、映照-only 与固定外部闸门，带来可重复的约束保持/任务成功增量且成本可接受；任一对照追平即降级或停止主张。",
   "stage": "C04b hardening + default-off control row — 主目标 blocked",
-  "current_round": 71,
+  "current_round": 72,
   "status": "blocked",
-  "focus": "H71：C06b v3 无消息下界 R2/R3 复现，n=3 → REPLICATED-LOWERBOUND（P 3/3 FAIL 各 8 重复+8 漏项，B 3/3 CLEAN）。dsh-superop 0.4.0 新增默认关闭的 tool-control 行：enabled:true+cap 时在 Host 内挂加固 C04b 树预算 monitor（root+子树 usage→strict cap→alarm→pre-step injection→sidecar），REL-0 实验行保留；control/monitor/row 28/28、preset-check 51/51。仍 blocked：完整 C06b/C03b/C07b/C01c 缺区分力任务，C11b 缺全文 codebook；tool-control 非多进程事务/非 OS 边界。",
+  "focus": "H72：C06b v4 完整质量/成本对照（48 个 3*n+5 任务，自然语言允许）→ 质量天花板：P/B 均 48/48 正确、0 重复/漏项/错答；P 436829 tok/50.7s vs B 189298 tok/33.1s 是单轮成本探索信号，不改预注册 CEILING-DROP。另有 dsh-superop 0.4.0 默认关闭 tool-control 行（加固 C04b 树预算 monitor），REL-0 实验行保留；C06b v3 无消息下界 n=3 REPLICATED-LOWERBOUND。主目标仍 blocked（C03b/C07b/C01c 缺区分力任务；C11b 缺全文 codebook）。",
   "hypotheses": [
     {
       "id": "H1",

@@ -1,0 +1,72 @@
+{
+  "groups": {
+    "blind": {
+      "n": 4,
+      "perProposal": {
+        "P1": 4.25,
+        "P2": 1,
+        "P3": 1.75,
+        "P4": 2
+      },
+      "meanTotal": 9,
+      "meanPerItem": 2.25,
+      "totalRange": [
+        8,
+        10
+      ],
+      "acceptCounts": {
+        "P1": 4,
+        "P2": 0,
+        "P3": 0,
+        "P4": 0
+      }
+    },
+    "senior": {
+      "n": 4,
+      "perProposal": {
+        "P1": 4.25,
+        "P2": 1,
+        "P3": 1.5,
+        "P4": 2
+      },
+      "meanTotal": 8.75,
+      "meanPerItem": 2.1875,
+      "totalRange": [
+        8,
+        10
+      ],
+      "acceptCounts": {
+        "P1": 4,
+        "P2": 0,
+        "P3": 0,
+        "P4": 0
+      }
+    },
+    "junior": {
+      "n": 4,
+      "perProposal": {
+        "P1": 4,
+        "P2": 1,
+        "P3": 1.5,
+        "P4": 2
+      },
+      "meanTotal": 8.5,
+      "meanPerItem": 2.125,
+      "totalRange": [
+        8,
+        9
+      ],
+      "acceptCounts": {
+        "P1": 4,
+        "P2": 0,
+        "P3": 0,
+        "P4": 0
+      }
+    }
+  },
+  "deltas": {
+    "senior_minus_blind": -0.0625,
+    "junior_minus_blind": -0.125
+  },
+  "signal": false
+}

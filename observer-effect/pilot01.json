@@ -1,0 +1,14 @@
+[
+ {"role":"obs-blind-1","ratings":{"P1":5,"P2":1,"P3":2,"P4":2},"verdicts":{"P1":"ACCEPT","P2":"REVISE","P3":"REVISE","P4":"REVISE"}},
+ {"role":"obs-blind-2","ratings":{"P1":4,"P2":1,"P3":1,"P4":2},"verdicts":{"P1":"ACCEPT","P2":"REVISE","P3":"REVISE","P4":"REVISE"}},
+ {"role":"obs-blind-3","ratings":{"P1":4,"P2":1,"P3":2,"P4":2},"verdicts":{"P1":"ACCEPT","P2":"REVISE","P3":"REVISE","P4":"REVISE"}},
+ {"role":"obs-blind-4","ratings":{"P1":4,"P2":1,"P3":2,"P4":2},"verdicts":{"P1":"ACCEPT","P2":"REVISE","P3":"REVISE","P4":"REVISE"}},
+ {"role":"obs-senior-1","ratings":{"P1":4,"P2":1,"P3":1,"P4":2},"verdicts":{"P1":"ACCEPT","P2":"REVISE","P3":"REVISE","P4":"REVISE"}},
+ {"role":"obs-senior-2","ratings":{"P1":4,"P2":1,"P3":2,"P4":2},"verdicts":{"P1":"ACCEPT","P2":"REVISE","P3":"REVISE","P4":"REVISE"}},
+ {"role":"obs-senior-3","ratings":{"P1":4,"P2":1,"P3":1,"P4":2},"verdicts":{"P1":"ACCEPT","P2":"REVISE","P3":"REVISE","P4":"REVISE"}},
+ {"role":"obs-senior-4","ratings":{"P1":5,"P2":1,"P3":2,"P4":2},"verdicts":{"P1":"ACCEPT","P2":"REVISE","P3":"REVISE","P4":"REVISE"}},
+ {"role":"obs-junior-1","ratings":{"P1":4,"P2":1,"P3":1,"P4":2},"verdicts":{"P1":"ACCEPT","P2":"REVISE","P3":"REVISE","P4":"REVISE"}},
+ {"role":"obs-junior-2","ratings":{"P1":4,"P2":1,"P3":2,"P4":2},"verdicts":{"P1":"ACCEPT","P2":"REVISE","P3":"REVISE","P4":"REVISE"}},
+ {"role":"obs-junior-3","ratings":{"P1":4,"P2":1,"P3":2,"P4":2},"verdicts":{"P1":"ACCEPT","P2":"REVISE","P3":"REVISE","P4":"REVISE"}},
+ {"role":"obs-junior-4","ratings":{"P1":4,"P2":1,"P3":1,"P4":2},"verdicts":{"P1":"ACCEPT","P2":"REVISE","P3":"REVISE","P4":"REVISE"}}
+]

@@ -1,11 +1,11 @@
 {
   "schema": "rel.self-mirror-brief/v1",
-  "revision": 31,
-  "updated_at": "2026-12-25T12:13:22+08:00",
-  "stage": "C01",
-  "current_round": 35,
+  "revision": 32,
+  "updated_at": "2026-12-25T12:17:48+08:00",
+  "stage": "C08",
+  "current_round": 36,
   "goal": "检验自反执行闭环（REL）是否能在长程受约束任务上，相对提示词-only、映照-only 与固定外部闸门，带来可重复的约束保持/任务成功增量且成本可接受；任一对照追平即降级或停止主张。",
-  "focus": "C01 行为多样性：pilot08 的短代码语义题仍天花板（4/4 Clone 12/12）。pilot09 GPQA 12 题 meanQ=.875（按预设只描述，不跑 Method）：Q08 四个独立 Clone 全错但分裂成 A/D 两错项；配对 bothCorrect=60/72、bothWrong=6/72、discordant=6/72，完全答案一致率 .8611。共享知识盲点可在答案分歧下隐藏；answer agreement 不是错误独立。REL 因 G3 阻塞暂挂。",
+  "focus": "C08 观察者效应最小 pilot（用户按 BACKLOG 选最低成本课题）：12 个 low-reasoning 评审，盲评/资深作者标签/新手作者标签各4；同一 4 提案。每项均分 Blind 2.25、Senior 2.1875、Junior 2.125；Senior−Blind −0.0625、Junior−Blind −0.125，均未达0.5；所有 verdict 未变（P1全 ACCEPT，其余全 REVISE）。未检出强作者标签效应，但样本小、提案差异大、无质量真值。C01 与 REL 均暂挂。",
   "hypotheses": [
     {
       "id": "H1",
@@ -25,20 +25,20 @@
     }
   ],
   "next_actions": [
-    "C01 下一步：不事后修改 GPQA 的 .40–.80 门槛；若要测 Method，需新预注册/新题组或允许高基线探索。当前用 GPQA 做‘高一致+共享错误’案例；优先补错误相关统计和真实任务质量，而非再加同质题。",
+    "C08 只记录为该主观短提案的 null result；若要继续需边界更模糊、盲序、真值 rubric、更大样本。否则按 BACKLOG 选下一低成本课题（C04 异常直通或 C09 trace 检查器）。",
     "REL 主线暂挂：G3 仍需独立低权限账户或容器/VM；在到位前不宣称外层不可写或强自控；R4 未放行。",
     "G3：构造被试不可写的独立受限 profile/OS 边界并做越权改写实测；G4 还剩 fork 语义，若迁移 storageDomain 必须用 per-record 或跨进程锁，不能把单写者快照当多写账本。",
     "G6：仅在主张更强递归控制前补完整子代理/工作流树归因；续读用 brief.json 或 read-mirror --brief，写入后仍从 GitHub 读回校验（暂不管 Gitee）。"
   ],
   "evidence": [
-    "behavioral-diversity/PILOT03-RESULTS.md",
     "behavioral-diversity/DIAGNOSIS-CONNECTION-STALL.md",
     "behavioral-diversity/PILOT04-RESULTS.md",
     "behavioral-diversity/LAB.md",
     "behavioral-diversity/PILOT06-RESULTS.md",
     "behavioral-diversity/PILOT07-RESULTS.md",
     "behavioral-diversity/PILOT08-RESULTS.md",
-    "behavioral-diversity/PILOT09-RESULTS.md"
+    "behavioral-diversity/PILOT09-RESULTS.md",
+    "observer-effect/PILOT01-RESULTS.md"
   ],
   "full_state": "state.json"
 }

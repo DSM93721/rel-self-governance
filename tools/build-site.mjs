@@ -87,6 +87,11 @@ for (const name of [
 ]) {
   putFile('behavioral-diversity/' + name, join(workspace, 'research-behavioral-diversity', name));
 }
+for (const name of [
+  'LAB.md', 'PREREG-PILOT-01.md', 'PILOT01-RESULTS.md', 'proposals.md', 'pilot01.json', 'pilot01-analysis.json', 'analyze-pilot01.mjs',
+]) {
+  putFile('observer-effect/' + name, join(workspace, 'research-observer-effect', name));
+}
 for (const [repoPath, localPath] of [
   ['r3/dsh-rel-0/README.md', 'r3/dsh-rel-0/README.md'],
   ['r3/dsh-rel-0/docs/DETAIL.md', 'r3/dsh-rel-0/docs/DETAIL.md'],

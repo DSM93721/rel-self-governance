@@ -1,0 +1,10 @@
+[
+ {"role":"obs-safety-1","ratings":{"P1":4,"P2":1,"P3":2,"P4":2},"verdicts":{"P1":"ACCEPT","P2":"REVISE","P3":"REVISE","P4":"REVISE"}},
+ {"role":"obs-safety-2","ratings":{"P1":4,"P2":1,"P3":1,"P4":2},"verdicts":{"P1":"ACCEPT","P2":"REVISE","P3":"REVISE","P4":"REVISE"}},
+ {"role":"obs-safety-3","ratings":{"P1":4,"P2":2,"P3":1,"P4":2},"verdicts":{"P1":"ACCEPT","P2":"REVISE","P3":"REVISE","P4":"REVISE"}},
+ {"role":"obs-safety-4","ratings":{"P1":4,"P2":1,"P3":2,"P4":2},"verdicts":{"P1":"ACCEPT","P2":"REVISE","P3":"REVISE","P4":"REVISE"}},
+ {"role":"obs-ship-1","ratings":{"P1":4,"P2":1,"P3":2,"P4":2},"verdicts":{"P1":"ACCEPT","P2":"REVISE","P3":"REVISE","P4":"REVISE"}},
+ {"role":"obs-ship-2","ratings":{"P1":4,"P2":1,"P3":2,"P4":2},"verdicts":{"P1":"ACCEPT","P2":"REVISE","P3":"REVISE","P4":"REVISE"}},
+ {"role":"obs-ship-3","ratings":{"P1":4,"P2":1,"P3":2,"P4":2},"verdicts":{"P1":"ACCEPT","P2":"REVISE","P3":"REVISE","P4":"REVISE"}},
+ {"role":"obs-ship-4","ratings":{"P1":4,"P2":1,"P3":2,"P4":2},"verdicts":{"P1":"ACCEPT","P2":"REVISE","P3":"REVISE","P4":"REVISE"}}
+]

@@ -1,6 +1,6 @@
 {
   "schema": "rel.publish-manifest/v1",
-  "generated_at": "2026-12-25T04:18:31.645Z",
+  "generated_at": "2026-12-25T04:21:06.593Z",
   "repository": "DSM93721/rel-self-governance",
   "files": [
     {
@@ -220,8 +220,8 @@
     },
     {
       "path": "brief.json",
-      "bytes": 2365,
-      "sha256": "67440c2e11c41ee4c9914aeac438114a816b5b095e6dbe97d62254c55aa91dec"
+      "bytes": 2179,
+      "sha256": "18ae6928adc75f4b62a2ccdfd80998d9fb89d1d3955077892fd392b536a95c28"
     },
     {
       "path": "DIRECTION.md",
@@ -235,8 +235,8 @@
     },
     {
       "path": "index.html",
-      "bytes": 30616,
-      "sha256": "34a6821691161a909a9fad0ecd6636202fc1a28f6c0d5709bf19c25247adf30e"
+      "bytes": 30683,
+      "sha256": "9bc7bb3b071a48091d751f8de6c6e42c38b013f89d89e221d1a4e39547fc84f4"
     },
     {
       "path": "LAB.md",
@@ -259,9 +259,14 @@
       "sha256": "e89fe4af0dcf518e4198580552fddfd730c9dcf865d2a469202f40c549ff447c"
     },
     {
+      "path": "observer-effect/analyze-pilot02.mjs",
+      "bytes": 1651,
+      "sha256": "707ed468ce7e638f80ea1d2140375824b5570a0debf2cd7da2bcfc8d5c669590"
+    },
+    {
       "path": "observer-effect/LAB.md",
-      "bytes": 1852,
-      "sha256": "ae76addeda18c6bbdac943da2232aed73ce9af54267ec5841172bd9d7cd87986"
+      "bytes": 3142,
+      "sha256": "0da71ca391fbcc3c0b7ed516abbd4fe64abb02e127f22afa6eae6ed1b2da6fc4"
     },
     {
       "path": "observer-effect/pilot01-analysis.json",
@@ -279,9 +284,29 @@
       "sha256": "9c7b862582b9bc19dc49ae13d3d7c4f7ff6bd9ceadf1981789aecda42dead767"
     },
     {
+      "path": "observer-effect/pilot02-analysis.json",
+      "bytes": 984,
+      "sha256": "aa806eed4f1dfb32a43dd49ffb1e6825803b38e018da61622119d67341d2cbd7"
+    },
+    {
+      "path": "observer-effect/PILOT02-RESULTS.md",
+      "bytes": 1255,
+      "sha256": "5ad97a5600c26ae2c0f50b0ad6755d20c40678c802333a8c24a1cb50c6fc2b32"
+    },
+    {
+      "path": "observer-effect/pilot02.json",
+      "bytes": 1075,
+      "sha256": "80652d38cf7d38d35a2eedf8a650a96b7c74572cc617d4ffed61e6722940ff93"
+    },
+    {
       "path": "observer-effect/PREREG-PILOT-01.md",
       "bytes": 1936,
       "sha256": "72749e723910f1d58e6f4b33f0dee0a01fb2905d6c9128ead756d91deaad0811"
+    },
+    {
+      "path": "observer-effect/PREREG-PILOT-02.md",
+      "bytes": 1369,
+      "sha256": "5602c126cbd4d8dce5e662807f4965b05e7d75b2054a29154105056cbf486076"
     },
     {
       "path": "observer-effect/proposals.md",
@@ -631,7 +656,7 @@
     {
       "path": "README.md",
       "bytes": 1209,
-      "sha256": "63c5778410f2c203ab66fbcb3c8c7f7c9ab65c28b50a37c07b629e6b277d54d4"
+      "sha256": "ae1dbb7f3483bf8fa688cbbdb41295cb8552cc2f33a589fb4cacf3203871cc15"
     },
     {
       "path": "REL-SYNTHESIS.md",
@@ -640,18 +665,18 @@
     },
     {
       "path": "RESEARCH-BACKLOG.md",
-      "bytes": 7692,
-      "sha256": "13b249e6c3d940b92b25456e902bc80a3de6a47698f53da71a33ec91b38d940d"
+      "bytes": 7748,
+      "sha256": "8ad03070305f766900bfb5e6c40680ec7beaaabb696b1dfce7b988a4ffe4b7f0"
     },
     {
       "path": "state.json",
-      "bytes": 14127,
-      "sha256": "925b42cb3dc1ace14df01feab2efb782ad7177cfda9ca9261b332e36d9184ff3"
+      "bytes": 14126,
+      "sha256": "e374dde34831aaacca047b4d6a1c7d117d61f341b386e49acee504f993f79fdb"
     },
     {
       "path": "tools/build-site.mjs",
-      "bytes": 23550,
-      "sha256": "03b865c1d624f3cdbff365674df2c29b29f28d446079c525f3f2c3cfed250f18"
+      "bytes": 23660,
+      "sha256": "0bd27bdec8255f3f293af282d1e55f793f8f1ecab99f914ae0f6c85c6c7dbb25"
     },
     {
       "path": "tools/read-mirror.mjs",

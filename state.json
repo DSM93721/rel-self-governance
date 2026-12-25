@@ -1,7 +1,7 @@
 {
   "schema": "rel.self-mirror/v1",
-  "revision": 32,
-  "updated_at": "2026-12-25T12:17:48+08:00",
+  "revision": 33,
+  "updated_at": "2026-12-25T12:20:48+08:00",
   "repo": {
     "owner": "DSM93721",
     "name": "rel-self-governance",
@@ -30,9 +30,9 @@
   },
   "goal": "检验自反执行闭环（REL）是否能在长程受约束任务上，相对提示词-only、映照-only 与固定外部闸门，带来可重复的约束保持/任务成功增量且成本可接受；任一对照追平即降级或停止主张。",
   "stage": "C08",
-  "current_round": 36,
+  "current_round": 37,
   "status": "active",
-  "focus": "C08 观察者效应最小 pilot（用户按 BACKLOG 选最低成本课题）：12 个 low-reasoning 评审，盲评/资深作者标签/新手作者标签各4；同一 4 提案。每项均分 Blind 2.25、Senior 2.1875、Junior 2.125；Senior−Blind −0.0625、Junior−Blind −0.125，均未达0.5；所有 verdict 未变（P1全 ACCEPT，其余全 REVISE）。未检出强作者标签效应，但样本小、提案差异大、无质量真值。C01 与 REL 均暂挂。",
+  "focus": "C08 两次最小 pilot 均 null：作者标签组每项均分 Blind 2.25/Senior 2.1875/Junior 2.125；角色框架组 Safety 2.1875/Ship 2.25；均远低于0.5阈值且 verdict全同（P1 ACCEPT，P2–P4 REVISE）。提案文本质量差异太大，框架无介入空间；不再加评审人数，若要续做需模糊边界与真值rubric。C01/REL 暂挂。",
   "hypotheses": [
     {
       "id": "H1",
@@ -67,7 +67,7 @@
     }
   ],
   "next_actions": [
-    "C08 只记录为该主观短提案的 null result；若要继续需边界更模糊、盲序、真值 rubric、更大样本。否则按 BACKLOG 选下一低成本课题（C04 异常直通或 C09 trace 检查器）。",
+    "C08 该组提案已止步；按 BACKLOG 转下一低成本课题（C04 异常直通或 C09 trace 检查器）。不要再推荐同一明显提案加评审。",
     "REL 主线暂挂：G3 仍需独立低权限账户或容器/VM；在到位前不宣称外层不可写或强自控；R4 未放行。",
     "G3：构造被试不可写的独立受限 profile/OS 边界并做越权改写实测；G4 还剩 fork 语义，若迁移 storageDomain 必须用 per-record 或跨进程锁，不能把单写者快照当多写账本。",
     "G6：仅在主张更强递归控制前补完整子代理/工作流树归因；续读用 brief.json 或 read-mirror --brief，写入后仍从 GitHub 读回校验（暂不管 Gitee）。"
@@ -296,6 +296,10 @@
     {
       "label": "C08 pilot 01 结果：盲评/资深/新手作者标签均分 2.25/2.1875/2.125，无强效应",
       "path": "observer-effect/PILOT01-RESULTS.md"
+    },
+    {
+      "label": "C08 pilot 02 结果：安全/上线角色框架也未改变评分/verdict（n=4/组）",
+      "path": "observer-effect/PILOT02-RESULTS.md"
     }
   ],
   "route": [

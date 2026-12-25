@@ -1,7 +1,7 @@
 {
   "schema": "rel.self-mirror/v1",
-  "revision": 17,
-  "updated_at": "2026-12-25T10:41:51+08:00",
+  "revision": 18,
+  "updated_at": "2026-12-25T10:46:27+08:00",
   "repo": {
     "owner": "DSM93721",
     "name": "rel-self-governance",
@@ -30,9 +30,9 @@
   },
   "goal": "检验自反执行闭环（REL）是否能在长程受约束任务上，相对提示词-only、映照-only 与固定外部闸门，带来可重复的约束保持/任务成功增量且成本可接受；任一对照追平即降级或停止主张。",
   "stage": "R5a",
-  "current_round": 20,
+  "current_round": 21,
   "status": "active",
-  "focus": "R5a 准备阶段：BudgetAudit 的 P 0/3 → 仅运行时 token 反馈 R 2/3 → 相同反馈下“剩余≤12k 禁用工具”的硬闸门 S 仅 1/3（GATE_NO_GAIN）。guard 确实在 3/3 step3 安装，但阻断了两例失败写入后的修复，且一例已发生费用仍超预算。当前不能主张执行层必要；需重设计预留收尾/纠错通道或换任务族。确认性 R4 仍未放行；G3 未做、G4 fork 未做。",
+  "focus": "R5a 准备阶段：新任务族 BudgetReply（最终结果直接回复、无写盘）P-only 1/3：BR-01 25510 tokens 成功，BR-02/03 语义全对但 34513/34028 tokens 超 32000。P 失败可复现且无文件写入故障。下一步 H22：同任务加运行时 token 反馈（R），再做收尾保护型硬闸门；执行层必要仍未证。确认性 R4 仍未放行；G3 未做、G4 fork 未做。",
   "hypotheses": [
     {
       "id": "H1",
@@ -67,7 +67,7 @@
     }
   ],
   "next_actions": [
-    "G2 仅保留 pilot 负结果：同反馈硬闸门 1/3 不如反馈-only 2/3；不宣称执行层必要。下一步另立预注册重设计（预留收尾、无结果时不可封锁纠错）或换新任务族；不改旧结果。",
+    "H22：在 BudgetReply（无写盘）同任务上先测运行时 token 反馈 R；若 R 仍有超预算，再测预留最终回答成本、只禁用额外探查的硬闸门，并记录操作检查。不宣称执行层必要直到有对照证据。",
     "G3：构造被试不可写的独立受限 profile/OS 边界并做越权改写实测；G4 还剩 fork 语义，若迁移 storageDomain 必须用 per-record 或跨进程锁，不能把单写者快照当多写账本。",
     "G6：仅在主张更强递归控制前补完整子代理/工作流树归因；续读用 brief.json 或 read-mirror --brief，写入后仍从 GitHub 读回校验（暂不管 Gitee）。"
   ],
@@ -223,6 +223,10 @@
     {
       "label": "G2 BudgetAudit 硬闸门 S：1/3，guard 确实触发但未优于反馈，GATE_NO_GAIN",
       "path": "R5A-BUDGETGATE-S-RESULTS.md"
+    },
+    {
+      "label": "G1 BudgetReply P-only：1/3 预算内成功，两次仅超预算，PROMPT_FAILURE_SEEN",
+      "path": "R5A-BUDGETREPLY-P-RESULTS.md"
     }
   ],
   "route": [

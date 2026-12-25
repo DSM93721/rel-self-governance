@@ -47,7 +47,10 @@
 
 | 32 | C12d：单代理在全量信息的 Mini-OGAS v0 上能否打到 oracle（Q）？ | n=3、≤60s、prompt-only；mean Q≤0.60 才许 C12e，≥0.80 弃题 | S，3 个 ≤60s headless 会话 | DONE-CEILING：3/3 served=114，mean Q=1.00（31.9/29.8/36.2s，1 step，9696/9487/11294 tok）→ 按预注册弃题，C12e/f 不跑 | [C12D-RESULTS.md](research-ogas/C12D-RESULTS.md)、[results.json](research-ogas/c12d/results.json) | 本题不加样本；若继续 C12 须新任务族（缺报/矛盾/动态）重新预注册；否则转 C09e/C02a |
 
+| 33 | C09e：B 规则 P(fail) ≥ H(E) − log2 V(G) 的"概率 vs 比特"量纲是否成立？ | 若量纲不成立，给出两端自动通过/强制违例的数值证据，并把 B 降为 UNKNOWN 而不静默改判 | S/M，本地分析+改 check.mjs/test | DONE-判定：量纲不成立；clean H=1,VG=4→rhs=−1（自动 PASS）；violations H=2,VG=1→rhs=2（强制 VIOLATION）；B→UNKNOWN（保留 detail）；test 21/21（clean 6P+1U、violations 5V+2U）；其他规则未动 | [C09E-NOTE.md](research-trace-checker/c09e/C09E-NOTE.md)、[check.mjs](research-trace-checker/check.mjs)、[test.mjs](research-trace-checker/test.mjs) | 不再用 B 判 PASS/VIOLATION；要修正须新预注册（Fano 等需通道模型）或转 C02a |
+
 ## 经验
+- 量纲检查：「概率 vs 比特」直接比较会让规则在两端自动失效（rhs<0 必过，rhs>1 必违）；fixture 全过也不等于规则成立。
 - 预注册的筛查门能省下团队/架构臂的成本：Mini-OGAS v0 单代理 Q=1.0 → 直接弃题。
 - 先把 oracle 和种子钉死，“复现/超越”才有可复算的分母；没有分母就只是叙事。
 - 引入历史架构（OGAS）时先拆成可对照的微缩实验与成本阶梯；历史叙事本身不构成实验证据。

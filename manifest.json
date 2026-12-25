@@ -1,6 +1,6 @@
 {
   "schema": "rel.publish-manifest/v1",
-  "generated_at": "2026-12-25T05:41:29.346Z",
+  "generated_at": "2026-12-25T05:45:12.688Z",
   "repository": "DSM93721/rel-self-governance",
   "files": [
     {
@@ -230,8 +230,8 @@
     },
     {
       "path": "brief.json",
-      "bytes": 2388,
-      "sha256": "e937b927d4bef86dd949106f041e077e9801a33e9c19fd6c9028ffc8be3eac0a"
+      "bytes": 2482,
+      "sha256": "e6cd6a322dc5da807ba06b28b39ccf031de810055eac7d57299269b7b6af1716"
     },
     {
       "path": "C03A-GRT-CARD-RUBRIC.md",
@@ -260,18 +260,18 @@
     },
     {
       "path": "HANDOFF-NEXT-SESSION.md",
-      "bytes": 6360,
-      "sha256": "234c780a71f04190ec86018a6aa2f1944db35758b2656e7b3175b59066f65893"
+      "bytes": 6703,
+      "sha256": "edb8485cdf7df65bd3d45094b5ceac5632c565e012f68019652ece12dd451e8f"
     },
     {
       "path": "index.html",
-      "bytes": 34679,
-      "sha256": "71c7611172760cced2349ea2c0a6eb46d94eebc93125ce73be297282ca59fa21"
+      "bytes": 34989,
+      "sha256": "d98a523133f3e0b7aeee31f50a42e73c45f79c6f102f6ac50c1ef4b0b8a4cac1"
     },
     {
       "path": "LAB.md",
-      "bytes": 36394,
-      "sha256": "7944bc370599f8f2ae577ab9f37a9868955b698f924aa702618be9a591f93bca"
+      "bytes": 37302,
+      "sha256": "f7251c99bf6c0ffc674b6d6e10f8a8e8eb26b70a72731bd302ee531c2df9804a"
     },
     {
       "path": "MIRROR-PROTOCOL.md",
@@ -771,7 +771,7 @@
     {
       "path": "README.md",
       "bytes": 1209,
-      "sha256": "373496b6fabf4faaa09e6598a3191f94689575d7f17465ec05aebfc6ca265850"
+      "sha256": "07af6ef4dea1b3e7fe782bda2b06a5702efb77e3fb9dcb01203737a67f0c418a"
     },
     {
       "path": "REL-SYNTHESIS.md",
@@ -780,18 +780,18 @@
     },
     {
       "path": "RESEARCH-BACKLOG.md",
-      "bytes": 10264,
-      "sha256": "583f2a10602c7133b11b7c090fdf52f46e10fc65a17035ff9d0e344afc529644"
+      "bytes": 10431,
+      "sha256": "57148d49c3a94d4073a3582a5a1a1da615b6501c24fa73f5d2359bfe93be9ad3"
     },
     {
       "path": "state.json",
-      "bytes": 17028,
-      "sha256": "e18dfdfcadb1863316ca24d7b2ddd8f8924dc6b404b50ab9a87980a325b41a40"
+      "bytes": 17273,
+      "sha256": "377bc8f52059e8d103ddfe4ab39290845d9219b3b577b2d7ff0edc8bc36d73ed"
     },
     {
       "path": "tools/build-site.mjs",
-      "bytes": 26155,
-      "sha256": "d7fc5ec3fbd0c371e345346d00c7e9fdb1722825dfc4476338afc11a0e7a666a"
+      "bytes": 26294,
+      "sha256": "6803409d85319db94e8999173b5aa86f97ac2f84b97ffd1a9ffb9d9f4d4774b8"
     },
     {
       "path": "tools/gh-net.mjs",
@@ -869,9 +869,14 @@
       "sha256": "372922a9ba232a460df87efc8c01db7682cc95dd22064bbb50abacf67565835e"
     },
     {
+      "path": "trace-checker/c09e/C09E-NOTE.md",
+      "bytes": 2831,
+      "sha256": "281b8c03de1223fd0f8c216098106d48bbaa787725384275128e95d323f6f719"
+    },
+    {
       "path": "trace-checker/check.mjs",
-      "bytes": 6106,
-      "sha256": "762c96e6453213a08411e8ff561f6ec33587025a608fb56b349d65163b9b30b6"
+      "bytes": 6322,
+      "sha256": "6512d87b4f46d15637d8edb82d3f45bd1e15c6b44c27c0102c080947a6e2427d"
     },
     {
       "path": "trace-checker/evidence-ad-BR01.json",
@@ -935,13 +940,13 @@
     },
     {
       "path": "trace-checker/LAB.md",
-      "bytes": 5160,
-      "sha256": "9c0f175797e067dfa9ca3d09a3be4aa549178d86aa56108123b132c1c68e3f11"
+      "bytes": 5939,
+      "sha256": "dc66cfc52b5039233d4d40f8c354659bf7c9f1cc3eb550a95ae64dd68afefe94"
     },
     {
       "path": "trace-checker/PILOT01-RESULTS.md",
-      "bytes": 1924,
-      "sha256": "e6c6694e53ba2838008983c4a1146c1b73109be2bd125d1a27978d800f8bd2a1"
+      "bytes": 2286,
+      "sha256": "1f358526df84f31c0e82c5d025774f3aa234c3ede9a852ce72b2588f7f71f9ed"
     },
     {
       "path": "trace-checker/PILOT02-DSH-C-RESULTS.md",
@@ -970,8 +975,8 @@
     },
     {
       "path": "trace-checker/test.mjs",
-      "bytes": 1206,
-      "sha256": "6a9c70a9e64a5753ac9ea29ca5810a466c9eb8f935e3914f0861151e08f06022"
+      "bytes": 1207,
+      "sha256": "6fe5646b8990c8b20924240617eed595a305ea8e46a4fd7e459b8284270690b4"
     }
   ]
 }

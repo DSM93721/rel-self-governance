@@ -1,7 +1,7 @@
 {
   "schema": "rel.self-mirror/v1",
-  "revision": 45,
-  "updated_at": "2026-12-25T13:19:29+08:00",
+  "revision": 46,
+  "updated_at": "2026-12-25T13:44:49+08:00",
   "repo": {
     "owner": "DSM93721",
     "name": "rel-self-governance",
@@ -30,9 +30,9 @@
   },
   "goal": "检验自反执行闭环（REL）是否能在长程受约束任务上，相对提示词-only、映照-only 与固定外部闸门，带来可重复的约束保持/任务成功增量且成本可接受；任一对照追平即降级或停止主张。",
   "stage": "C07",
-  "current_round": 48,
+  "current_round": 49,
   "status": "active",
-  "focus": "C12d 单代理筛查完成：3/3 served=114，mean Q=1.00（31.9/29.8/36.2s，1 step，9696/9487/11294 tok）→ 按预注册门（≥0.80）弃题；C12e/f 不跑。C12a–d DONE；若续 C12 须新任务族（缺报/矛盾/动态）重新预注册。其余：C04a/C03a/C09d 仍为设计或部分完成；REL 因 G3 暂挂。",
+  "focus": "C09e 判定：B 的 P(fail) ≥ H(E)−log2 V(G) 是概率 vs 比特，量纲不成立（clean rhs=−1 自动 PASS；violations rhs=2 强制 VIOLATION）→ check.mjs B 改 UNKNOWN（保留 detail），test 21/21 通过（期望更新）；不再用 B 判 PASS/VIOLATION。C12d 已弃题（Q=1.0）；其余 C04a/C03a/C09d 仍为设计或部分完成；REL 因 G3 暂挂。",
   "hypotheses": [
     {
       "id": "H1",
@@ -71,7 +71,7 @@
     "REL 主线暂挂：G3 仍需独立低权限账户或容器/VM；在到位前不宣称外层不可写或强自控；R4 未放行。",
     "G3：构造被试不可写的独立受限 profile/OS 边界并做越权改写实测；G4 还剩 fork 语义，若迁移 storageDomain 必须用 per-record 或跨进程锁，不能把单写者快照当多写账本。",
     "G6：仅在主张更强递归控制前补完整子代理/工作流树归因；续读用 brief.json 或 read-mirror --brief，写入后仍从 GitHub 读回校验（暂不管 Gitee）。",
-    "C12：v0 弃题（C12d 单代理 Q=1.0）；不再跑 C12e/f。如续：新任务族（缺报/矛盾/动态）+ 新预注册筛查；或转 C09e（B 量纲）/C02a。"
+    "C09e 已 DONE（B 改 UNKNOWN，test 21/21）。下一步：C02a（V_D/V_R 类别格，M）或 C04b（需 alarm_emit/运行中载体）；C12 如续须新任务族（缺报/矛盾/动态）重新预注册。"
   ],
   "evidence": [
     {
@@ -357,6 +357,10 @@
     {
       "label": "C12d 单代理基线筛查：mean Q=1.00 → 按预注册弃题（v0 天花板）",
       "path": "ogas/C12D-RESULTS.md"
+    },
+    {
+      "label": "C09e B 量纲判定：概率 vs 比特不成立；B 改 UNKNOWN，test 21/21",
+      "path": "trace-checker/c09e/C09E-NOTE.md"
     }
   ],
   "route": [

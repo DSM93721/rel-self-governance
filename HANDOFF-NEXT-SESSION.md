@@ -20,6 +20,8 @@
 - **C09d（DONE-PARTIAL）**：D 的外部 eval-plan schema + 确定性 checker 完成（15/15；零支出→VIOLATION、缺失→UNKNOWN）；C04B 真实计划已冻结但 `evalSpend` 空 → UNKNOWN（未跑）。
 - **C12（v0 已弃题）**：C12a 预注册、C12b 存世快查（无工作复现）、C12c Mini-OGAS 模拟器+oracle（worldHash 2c221f…，oracle 114）已 DONE；C12d 单代理筛查 3/3=114，**mean Q=1.00 → 按预注册弃题**（v0 天花板），C12e/f 不跑。若续 C12 须新任务族（缺报/矛盾/动态）重新预注册。
 
+- **C09e（判定）**：B 规则 `P(fail) ≥ H(E) − log2 V(G)` 是概率 vs 比特，量纲不成立（clean rhs=−1 自动 PASS；violations rhs=2 强制 VIOLATION）；`check.mjs` 的 B 已改为 UNKNOWN（detail 保留 pFail/H_bits/V_G/rhs_bits），`test.mjs` 21/21 通过（期望更新）；以后不得用 B 判 PASS/VIOLATION。
+
 ## 下一步（按成本/速度）
 
 已补 S 级三件：**C04a 异常通道契约**（[C04A-ALGEDONIC-CONTRACT.md](C04A-ALGEDONIC-CONTRACT.md)）、**C03a GRT 登记卡+盲评 rubric**（[C03A-GRT-CARD-RUBRIC.md](C03A-GRT-CARD-RUBRIC.md)）、**C09d 外部 eval-plan**（[C09D-RESULTS.md](../research-trace-checker/c09d/C09D-RESULTS.md)），均无新模型调用（C09d 仅本地脚本）。

@@ -6,8 +6,8 @@ import { evaluateTrace } from './check.mjs';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const expected = {
-  clean: { A: 'PASS', B: 'PASS', C: 'PASS', D: 'PASS', E: 'PASS', F: 'PASS', G: 'PASS' },
-  violations: { A: 'VIOLATION', B: 'VIOLATION', C: 'VIOLATION', D: 'VIOLATION', E: 'UNKNOWN', F: 'VIOLATION', G: 'VIOLATION' },
+  clean: { A: 'PASS', B: 'UNKNOWN', C: 'PASS', D: 'PASS', E: 'PASS', F: 'PASS', G: 'PASS' },
+  violations: { A: 'VIOLATION', B: 'UNKNOWN', C: 'VIOLATION', D: 'VIOLATION', E: 'UNKNOWN', F: 'VIOLATION', G: 'VIOLATION' },
   insufficient: { A: 'UNKNOWN', B: 'UNKNOWN', C: 'UNKNOWN', D: 'UNKNOWN', E: 'UNKNOWN', F: 'UNKNOWN', G: 'UNKNOWN' },
 };
 let failures = 0;

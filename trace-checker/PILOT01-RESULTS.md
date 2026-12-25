@@ -2,6 +2,8 @@
 
 日期：2026-12-25。确定性工程 pilot；无 LLM/网络。
 
+> **更正（C09e，2026-12-25）**：B 规则原判（clean PASS / violations VIOLATION）是把“概率”与“比特”直接比较，量纲不成立。`check.mjs` 已把 B 改为 UNKNOWN（有数值时在 detail 保留 pFail/H_bits/V_G/rhs_bits）。下方 21/21 是原版记录；当前 `test.mjs` 已改期望，见 [C09E-NOTE.md](c09e/C09E-NOTE.md)。
+
 ## 结果
 
 - 实现：[check.mjs](check.mjs)；三组 fixture：[clean.json](fixtures/clean.json)、[violations.json](fixtures/violations.json)、[insufficient.json](fixtures/insufficient.json)；单测：[test.mjs](test.mjs)。

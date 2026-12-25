@@ -36,7 +36,8 @@ export function evaluateTrace(trace) {
       : result(o >= a ? 'PASS' : 'VIOLATION', { V_O: o, V_A: a });
   }
 
-  // B: empirical failure probability >= H(disturbances) - log2 V(guard actions)
+  // B (C09e): the stated inequality compares a probability with entropy bits; dimensionally invalid.
+  // Keep collected values as detail, but do not emit PASS/VIOLATION until a same-dimension reformulation is frozen.
   {
     const trials = t.B?.trials;
     const failures = t.B?.failures;
@@ -47,7 +48,10 @@ export function evaluateTrace(trace) {
     } else {
       const pFail = failures / trials;
       const rhs = H - Math.log2(vg);
-      out.B = result(pFail + 1e-12 >= rhs ? 'PASS' : 'VIOLATION', { pFail, H_bits: H, V_G: vg, rhs });
+      out.B = result('UNKNOWN', {
+        reason: 'C09e: dimension mismatch (probability vs bits); needs reformulation',
+        pFail, H_bits: H, V_G: vg, rhs_bits: rhs,
+      });
     }
   }
 

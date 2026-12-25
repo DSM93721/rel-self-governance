@@ -107,6 +107,9 @@ for (const name of ['evalplan-d.mjs', 'test.mjs', 'C09D-RESULTS.md']) {
 for (const name of ['pass.json', 'zero-spend.json', 'missing.json', 'over.json', 'nonnumeric.json', 'C04B-eval-plan.json']) {
   putFile('trace-checker/c09d/plans/' + name, join(workspace, 'research-trace-checker', 'c09d', 'plans', name));
 }
+for (const name of ['C09E-NOTE.md']) {
+  putFile('trace-checker/c09e/' + name, join(workspace, 'research-trace-checker', 'c09e', name));
+}
 for (const name of ['LAB.md', 'RETROSPECTIVE-01.md']) {
   putFile('auditor-value/' + name, join(workspace, 'research-auditor-value', name));
 }

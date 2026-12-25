@@ -18,7 +18,7 @@
 | C08a | 作者资深/新手标签（明显提案） | DONE-NULL：Blind/Senior/Junior 每项均分 2.25/2.1875/2.125；verdict 全同；差<.5 | S | `research-observer-effect/PILOT01-RESULTS.md` |
 | C08b | 安全审计/产品上线角色框架 | DONE-NULL：Safety/Ship 2.1875/2.25；verdict 全同；差<.5 | S | `research-observer-effect/PILOT02-RESULTS.md` |
 | C08c | 边界模糊提案的作者标签 | DONE-NULL：2.8125/2.6875/2.75；差<.13；verdict 基本全 REVISE | S | `research-observer-effect/PILOT03-RESULTS.md` |
-| C09a | A–G checker + 三组 fixture | DONE-PASS：21/21 断言；clean 7 PASS；violations 6 VIOLATION+E UNKNOWN；insufficient 7 UNKNOWN；重复输出同哈希 | S | `research-trace-checker/PILOT01-RESULTS.md` |
+| C09a | A–G checker + 三组 fixture | DONE-PASS（B 已由 C09e 改判）：21/21 断言；原 clean 7 PASS；violations 6 VIOLATION+E UNKNOWN；insufficient 7 UNKNOWN；重复输出同哈希 | S | `research-trace-checker/PILOT01-RESULTS.md` |
 | C09b | C 规则接真实 DSH trace | DONE-PASS（结构）：3 个 BudgetReply trace C=PASS；篡改 callId → C=VIOLATION；不代表语义审计/防篡改 | S | `research-trace-checker/PILOT02-DSH-C-RESULTS.md` |
 | C09c | A/D 真实 trace 映射 | DONE-INFO：A 在全事件类型 observer 下 5/5 PASS，coarse observer 下 PS-03 翻 VIOLATION（4动作类>3观察类）→ A 依赖 observer 分区；D 在 5 个原始 trace 全 UNKNOWN（无 totalBudget/riskWeights/evalSpend） | S | `research-trace-checker/PILOT03-DSH-AD-RESULTS.md` |
 
@@ -32,7 +32,7 @@
 | C04a | algedonic 触发/通道契约：硬触发列表+接收者+时限+回执 | **DONE-DESIGN**（未实测） | S，设计文档 | 3 类硬触发（预算击穿/来源矛盾/交付缺失）、接收者、到达判据（1 轮 = lead 1 step；τ→a ≤1）、回执与 UNKNOWN 规则已冻结 | [C04A-ALGEDONIC-CONTRACT.md](C04A-ALGEDONIC-CONTRACT.md) |
 | C03a | GRT 登记卡 S/D/G/R/M/O + 盲评 rubric | **DONE-DESIGN**（信度未验） | S，文档+评分表 | 7 槽逐项 1/0/UNKNOWN 门槛＋无效项 UNKNOWN 不折算 0；1 份非盲试评 7/7；κ 未验 | [C03A-GRT-CARD-RUBRIC.md](C03A-GRT-CARD-RUBRIC.md) |
 | C09d | 给 D 建外部 eval-plan（风险尺度、权重、总预算、各尺度支出） | **DONE-PARTIAL**：schema+checker+fixtures（15/15）；C04B 计划已冻结、spend 空→UNKNOWN | S/M，确定性脚本 | 只用外部记录，不从 trace 猜字段；零支出→VIOLATION；缺失→UNKNOWN；真实支出上的 PASS 未验 | [C09D-RESULTS.md](../research-trace-checker/c09d/C09D-RESULTS.md) |
-| C09e | B 的“概率≥比特”量纲/尺度问题 | TODO | S/M，理论+小数值检查 | 先明确 H(E) 与 P(fail) 如何同量纲；否则保留 UNKNOWN，不写硬判 | 定义 |
+| C09e | B 的“概率≥比特”量纲/尺度问题 | **DONE**：量纲不成立 → B 改 UNKNOWN | S/M，理论+数值 | P∈[0,1] vs bits：clean rhs=−1 自动 PASS、violations rhs=2 强制 VIOLATION；B 已改 UNKNOWN（保留 detail）；test 21/21 | [C09E-NOTE.md](../research-trace-checker/c09e/C09E-NOTE.md) |
 | C01c | 真实质量/错误相关的小型有真值任务 | TODO | M/L | 不用 ARC/自造天花板题；至少 20–30 题或真实交付物；测 Q、错误相关、唯有效贡献、成本 | 任务设计 |
 | C01d | 跨模型/不同 evidence/tool 的异质臂 | BLOCKED（本机只有 deepseek-official/deepseek-flash） | M/L | 能接第二 provider 后做同题同预算对照 | 第二模型 |
 | C02a | 定义 V_D（扰动）与 V_R（检查/动作）的可测类别格 | TODO | M | 明确类别粒度、成本与误杀；先不要直接跑 agent | 任务/checker 库 |

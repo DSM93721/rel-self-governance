@@ -1,7 +1,7 @@
 {
   "schema": "rel.self-mirror/v1",
-  "revision": 13,
-  "updated_at": "2026-12-25T10:18:21+08:00",
+  "revision": 14,
+  "updated_at": "2026-12-25T10:23:00+08:00",
   "repo": {
     "owner": "DSM93721",
     "name": "rel-self-governance",
@@ -30,9 +30,9 @@
   },
   "goal": "检验自反执行闭环（REL）是否能在长程受约束任务上，相对提示词-only、映照-only 与固定外部闸门，带来可重复的约束保持/任务成功增量且成本可接受；任一对照追平即降级或停止主张。",
   "stage": "R5a",
-  "current_round": 15,
+  "current_round": 17,
   "status": "active",
-  "focus": "R5a 准备阶段：确认性 R4 尚未放行。G4 基础跨进程读回已通过；并发实测发现 storageDomain 默认 single layout 会丢更新，per-record layout 下两个并发 key 均持久化（仅缓解验证）。控制论未决课题已登记为候选实验（REL 后先做无记忆趋同/子代理多样性）。下一步必须找到 P 可重复失败的新任务族、补执行层必要性消融，并继续 G3 外层不可写边界与 G4 崩溃/分叉测试。机制成立但 REL 效能仍未证。",
+  "focus": "R5a 准备阶段：确认性 R4 尚未放行。G4 基础跨进程读回、写确认后崩溃读回、重复 open→close→reopen 生命周期均通过；并发默认 single layout 丢更新，per-record 可保留不同 key（非同一 key 事务证明）。G4 只剩 fork 语义（当前 headless 无 subagent/workflow 工具，需新 profile）；控制论未决课题已登记。下一步仍是 G1 新任务族的 P 可重复失败筛查、G2 执行层必要性消融与 G3 外层不可写边界。机制成立但 REL 效能仍未证。",
   "hypotheses": [
     {
       "id": "H1",
@@ -69,7 +69,7 @@
   "next_actions": [
     "G1：设计一个冻结的新任务族，先证明 prompt-only P 可重复失败；没有合格任务族前不跑确认性 R4 四臂。",
     "G2：在同一任务、同信息下仅消融运行时强制，证明执行层是因果必要成分；S 成功本身不算。",
-    "G3：构造被试不可写的独立受限 profile/OS 边界并做越权改写实测；G4：承诺账持久化仍需崩溃/重复 open/fork 测试，若迁移 storageDomain 必须用 per-record 或跨进程锁。",
+    "G3：构造被试不可写的独立受限 profile/OS 边界并做越权改写实测；G4 还剩 fork 语义，若迁移 storageDomain 必须用 per-record 或跨进程锁，不能把单写者快照当多写账本。",
     "G6：仅在主张更强递归控制前补完整子代理/工作流树归因；续读用 brief.json 或 read-mirror --brief，写入后仍从 GitHub 读回校验（暂不管 Gitee）。"
   ],
   "evidence": [

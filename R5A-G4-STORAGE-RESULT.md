@@ -8,6 +8,10 @@
 
 **并发补充为 REFUTED（默认 layout）**：两个独立进程同时打开同一 domain、各写一个 key，两边都看到自己的 write 回读成功，但最终只剩后写者的 key；默认 `single` layout 会丢更新。后续对照把 spec 改为 `layout:'per-record'`，两个 key 均落盘并可读回（不是新的预注册，属于由丢失结果触发的缓解验证）。
 
+**崩溃持久化 SUPPORTED**：在收到写工具成功结果后、模型输出 final 之前向进程发 SIGTERM；新进程读回 `crash-01 = crash-777, n=77`，per-record 文件存在。写确认之后的崩溃不丢已确认写；写前/写中崩溃未测。
+
+**重复 open 生命周期 SUPPORTED**：同一进程第二次 open 同 domain 得 `DomainError already-open`；close 后重开成功并读回 `cycle-01 = cycle-333, n=333`。
+
 ## 证据
 
 - 探针：[index.js](r5a/storage-probe/index.js)；runner：[run-probe.mjs](r5a/storage-probe/run-probe.mjs)。
@@ -22,16 +26,23 @@
 - `layout:'per-record'`：A(pid 3852)、B(pid 4436) 并发各写一键；C 读到 `conc-A` 与 `conc-B` 两条，值精确；存储目录为 `storages/rel_probe_g4/records/{conc-A,conc-B}.json`。[per-record summary](r5a/storage-probe/concurrent-per-record/summary.json)
 - 解释边界：这证明默认 single layout 的跨进程写不安全、per-record 能避免这两个 key 的整表覆盖；未证明并发读改写同一 key 的事务原子性，也未测崩溃一致性。
 
+## 崩溃与生命周期
+
+- 崩溃写入 A 的退出是 SIGTERM，未出现 final 事件；B 新进程读回 `found=true`、`value=crash-777`、`n=77`，sidecar 文件 `rel_probe_g4/records/crash-01.json` 存在。[crash summary](r5a/storage-probe/crash/summary.json)
+- `g4_probe_cycle`：第一次 open 写入 `cycle-01`；第二次 open 返回 `already-open`；close 后 reopen 读回 `cycle-333/n=333`，无 reopenError。[cycle summary](r5a/storage-probe/cycle/summary.json)
+- 生产解释：单进程内生命周期符合契约；写工具返回后的崩溃不会丢该已确认写；但写前/写中、半写、损坏记录恢复仍未测。
+
 ## 首次设置失败（保留）
 
 首跑探针用裸包名导入，工作区解析失败（`ERR_MODULE_NOT_FOUND`）；A/B 都没调到探针工具，因此首跑是 INCONCLUSIVE（设置失败），不是假设失败。改为从 `DSH_INSTALL_DIR` 包锚点解析后重跑成功。
 
 ## 未验
 
-- 崩溃/半写；并发重复 open；同一 key 的并发读改写；fork 后是否复制或回滚；旧数据版本迁移。
+- 写前/写中崩溃与半写；同一 key 的并发读改写；fork 后是否复制或回滚；旧数据版本迁移。
+- 当前 headless 组合配置没有 subagent/workflow 工具行（`--dump-config` 检索无匹配）；fork 测试需要另建带子代理的试验 profile，不能用当前 probe 假装测过。
 - 持久化不等于不可改：当前 danger-full-access 被试仍可直接改 sidecar 文件；G3 不可写边界未过。
 - 未把真实承诺账从 JSON 文件迁移到 storageDomain；这一步仍需做。
 
 ## 下一步
 
-补崩溃/重复 open/分叉语义测试；承诺账如迁移必须按 sessionId 分 domain/table key 并采用 per-record 或跨进程锁，不能沿用单一 snapshot 写。G4 完整通过之前不把“持久化”写成已验收。
+补 fork 语义测试（需新 profile）；承诺账如迁移必须按 sessionId 分 domain/table key 并采用 per-record 或跨进程锁，不能沿用单一 snapshot 写。G4 完整通过之前不把“持久化”写成已验收。

@@ -75,6 +75,7 @@ for (const name of [
 }
 for (const name of [
   'LAB.md', 'PREREG-PILOT-01.md', 'PILOT01-RESULTS.md', 'raw.json', 'analysis.json', 'analyze-pilot01.mjs',
+  'PREREG-PILOT-02.md', 'PILOT02-RESULTS.md', 'pilot02.json', 'pilot02-analysis.json', 'analyze-pilot02.mjs',
 ]) {
   putFile('behavioral-diversity/' + name, join(workspace, 'research-behavioral-diversity', name));
 }

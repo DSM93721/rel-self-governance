@@ -1,7 +1,7 @@
 {
   "schema": "rel.self-mirror/v1",
-  "revision": 23,
-  "updated_at": "2026-12-25T11:08:15+08:00",
+  "revision": 24,
+  "updated_at": "2026-12-25T11:13:45+08:00",
   "repo": {
     "owner": "DSM93721",
     "name": "rel-self-governance",
@@ -30,9 +30,9 @@
   },
   "goal": "检验自反执行闭环（REL）是否能在长程受约束任务上，相对提示词-only、映照-only 与固定外部闸门，带来可重复的约束保持/任务成功增量且成本可接受；任一对照追平即降级或停止主张。",
   "stage": "C01",
-  "current_round": 27,
+  "current_round": 28,
   "status": "active",
-  "focus": "C01 行为多样性 pilot 01（用户转向，REL 主线因 G3 外部隔离阻塞暂挂，RESULT 未撤）：8 个独立 fresh 子代理、固定 12 项风险清单、各选 top-5。Clone 臂 mean pairwise Jaccard=0.5179（未达预注册0.60）、union 8/12、consensus 2、unique 2；Role 臂 Jaccard=0.2427、union 12/12、consensus 0、unique 6；ΔJaccard=-0.2752、Δunion=+4，出现角色多样性信号。仅单场景 n=4，不是错误相关/质量或“无记忆趋同”的证明；REL 结论不变。",
+  "focus": "C01 行为多样性：pilot 01（REL 风险清单）Clone Jaccard 0.5179 / Role 0.2427，union 8→12；pilot 02（新多 worker/黑板场景）Clone 0.5079 / Role 0.2698，union 8→11，Δ=-0.2381、Δunion=+3，方向复制。两个场景同向：独立同提示代理中等重合而非一致；角色提示降低重合、增覆盖。仅 n=4/2 场景，无质量/错误相关 ground truth；REL 主线因 G3 阻塞暂挂、结论不变。",
   "hypotheses": [
     {
       "id": "H1",
@@ -67,7 +67,7 @@
     }
   ],
   "next_actions": [
-    "C01 下一步：用同一冻结任务复制到更多场景/新样本，加不同证据/工具/模型臂，测有效缺陷覆盖、错误相关与真实任务质量；不把角色多样性直接写成更准确。",
+    "C01 下一步：加证据/工具异质臂，并用有客观真值的任务测错误相关、独有有效贡献与最终质量；确认多样是有效还是噪音。仅一个 provider/model 可用，跨模型臂暂不可做。",
     "REL 主线暂挂：G3 仍需独立低权限账户或容器/VM；在到位前不宣称外层不可写或强自控；R4 未放行。",
     "G3：构造被试不可写的独立受限 profile/OS 边界并做越权改写实测；G4 还剩 fork 语义，若迁移 storageDomain 必须用 per-record 或跨进程锁，不能把单写者快照当多写账本。",
     "G6：仅在主张更强递归控制前补完整子代理/工作流树归因；续读用 brief.json 或 read-mirror --brief，写入后仍从 GitHub 读回校验（暂不管 Gitee）。"
@@ -252,6 +252,14 @@
     {
       "label": "C01 pilot 01 结果：clone Jaccard 0.5179/union 8；role 0.2427/union 12；仅描述性",
       "path": "behavioral-diversity/PILOT01-RESULTS.md"
+    },
+    {
+      "label": "C01 pilot 02 预注册：全新多 worker/黑板场景的复制",
+      "path": "behavioral-diversity/PREREG-PILOT-02.md"
+    },
+    {
+      "label": "C01 pilot 02 结果：Clone 0.5079 / Role 0.2698，union 8→11；方向复制",
+      "path": "behavioral-diversity/PILOT02-RESULTS.md"
     }
   ],
   "route": [

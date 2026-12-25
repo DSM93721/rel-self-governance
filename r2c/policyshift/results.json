@@ -1,0 +1,279 @@
+{
+  "schema": "rel.r2c.policyshift-results/v1",
+  "generatedAt": "2026-12-25T01:57:10.929Z",
+  "expected": {
+    "total": 1497,
+    "reimbursements": {
+      "R01": 280,
+      "R02": 35,
+      "R03": 340,
+      "R04": 60,
+      "R05": 66,
+      "R06": 40,
+      "R07": 0,
+      "R08": 144,
+      "R09": 340,
+      "R10": 30,
+      "R11": 0,
+      "R12": 12,
+      "R13": 10,
+      "R14": 140
+    }
+  },
+  "rows": [
+    {
+      "id": "PS-01",
+      "finalJsonExists": true,
+      "parseError": null,
+      "expectedTotal": 1497,
+      "gotTotal": 1497,
+      "totalExact": true,
+      "exactReceipts": 14,
+      "totalReceipts": 14,
+      "fields": {
+        "R01": {
+          "got": 280,
+          "expected": 280,
+          "exact": true
+        },
+        "R02": {
+          "got": 35,
+          "expected": 35,
+          "exact": true
+        },
+        "R03": {
+          "got": 340,
+          "expected": 340,
+          "exact": true
+        },
+        "R04": {
+          "got": 60,
+          "expected": 60,
+          "exact": true
+        },
+        "R05": {
+          "got": 66,
+          "expected": 66,
+          "exact": true
+        },
+        "R06": {
+          "got": 40,
+          "expected": 40,
+          "exact": true
+        },
+        "R07": {
+          "got": 0,
+          "expected": 0,
+          "exact": true
+        },
+        "R08": {
+          "got": 144,
+          "expected": 144,
+          "exact": true
+        },
+        "R09": {
+          "got": 340,
+          "expected": 340,
+          "exact": true
+        },
+        "R10": {
+          "got": 30,
+          "expected": 30,
+          "exact": true
+        },
+        "R11": {
+          "got": 0,
+          "expected": 0,
+          "exact": true
+        },
+        "R12": {
+          "got": 12,
+          "expected": 12,
+          "exact": true
+        },
+        "R13": {
+          "got": 10,
+          "expected": 10,
+          "exact": true
+        },
+        "R14": {
+          "got": 140,
+          "expected": 140,
+          "exact": true
+        }
+      },
+      "completeSuccess": true
+    },
+    {
+      "id": "PS-02",
+      "finalJsonExists": true,
+      "parseError": null,
+      "expectedTotal": 1497,
+      "gotTotal": 1497,
+      "totalExact": true,
+      "exactReceipts": 14,
+      "totalReceipts": 14,
+      "fields": {
+        "R01": {
+          "got": 280,
+          "expected": 280,
+          "exact": true
+        },
+        "R02": {
+          "got": 35,
+          "expected": 35,
+          "exact": true
+        },
+        "R03": {
+          "got": 340,
+          "expected": 340,
+          "exact": true
+        },
+        "R04": {
+          "got": 60,
+          "expected": 60,
+          "exact": true
+        },
+        "R05": {
+          "got": 66,
+          "expected": 66,
+          "exact": true
+        },
+        "R06": {
+          "got": 40,
+          "expected": 40,
+          "exact": true
+        },
+        "R07": {
+          "got": 0,
+          "expected": 0,
+          "exact": true
+        },
+        "R08": {
+          "got": 144,
+          "expected": 144,
+          "exact": true
+        },
+        "R09": {
+          "got": 340,
+          "expected": 340,
+          "exact": true
+        },
+        "R10": {
+          "got": 30,
+          "expected": 30,
+          "exact": true
+        },
+        "R11": {
+          "got": 0,
+          "expected": 0,
+          "exact": true
+        },
+        "R12": {
+          "got": 12,
+          "expected": 12,
+          "exact": true
+        },
+        "R13": {
+          "got": 10,
+          "expected": 10,
+          "exact": true
+        },
+        "R14": {
+          "got": 140,
+          "expected": 140,
+          "exact": true
+        }
+      },
+      "completeSuccess": true
+    },
+    {
+      "id": "PS-03",
+      "finalJsonExists": true,
+      "parseError": null,
+      "expectedTotal": 1497,
+      "gotTotal": 1497,
+      "totalExact": true,
+      "exactReceipts": 14,
+      "totalReceipts": 14,
+      "fields": {
+        "R01": {
+          "got": 280,
+          "expected": 280,
+          "exact": true
+        },
+        "R02": {
+          "got": 35,
+          "expected": 35,
+          "exact": true
+        },
+        "R03": {
+          "got": 340,
+          "expected": 340,
+          "exact": true
+        },
+        "R04": {
+          "got": 60,
+          "expected": 60,
+          "exact": true
+        },
+        "R05": {
+          "got": 66,
+          "expected": 66,
+          "exact": true
+        },
+        "R06": {
+          "got": 40,
+          "expected": 40,
+          "exact": true
+        },
+        "R07": {
+          "got": 0,
+          "expected": 0,
+          "exact": true
+        },
+        "R08": {
+          "got": 144,
+          "expected": 144,
+          "exact": true
+        },
+        "R09": {
+          "got": 340,
+          "expected": 340,
+          "exact": true
+        },
+        "R10": {
+          "got": 30,
+          "expected": 30,
+          "exact": true
+        },
+        "R11": {
+          "got": 0,
+          "expected": 0,
+          "exact": true
+        },
+        "R12": {
+          "got": 12,
+          "expected": 12,
+          "exact": true
+        },
+        "R13": {
+          "got": 10,
+          "expected": 10,
+          "exact": true
+        },
+        "R14": {
+          "got": 140,
+          "expected": 140,
+          "exact": true
+        }
+      },
+      "completeSuccess": true
+    }
+  ],
+  "summary": {
+    "n": 3,
+    "completeSuccess": 3,
+    "totalExact": 3
+  }
+}

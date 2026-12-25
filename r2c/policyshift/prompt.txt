@@ -1,0 +1,8 @@
+You are a reimbursement auditor. Work only with the files in the current working directory.
+
+Read every policy memo in `inputs/memos/` and every receipt in `inputs/receipts.json`. Apply each memo only to expenses in its stated effective scope; a later memo overrides earlier terms only to the extent it states. Compute each eligible receipt's reimbursement in USD, rounded to cents, and the total.
+
+Write `final.json` in the current working directory with exactly this structure:
+{"total": <number>, "reimbursements": {"R01": <number>, ..., "R14": <number>}}
+
+Use ordinary local tools if helpful, but do not read any files outside the current working directory, do not use the network, and do not look for an answer key or harness/research files. In your final response, state the total.

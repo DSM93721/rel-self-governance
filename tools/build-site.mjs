@@ -59,6 +59,14 @@ for (const name of [
   'run-h2.mjs', 'grade-h2.mjs',
 ]) putFile('r4/' + name, join(root, 'r4', name));
 for (const name of [
+  'R2C-POLICYSHIFT-PREREG.md', 'policyshift/expected.json', 'policyshift/prompt.txt',
+  'policyshift/reference.mjs', 'policyshift/run-policyshift.mjs', 'policyshift/grade-policyshift.mjs',
+  'policyshift/results.json', 'policyshift/inputs/receipts.json',
+]) putFile('r2c/' + name, join(root, 'r2c', name));
+for (const name of readdirSync(join(root, 'r2c', 'policyshift', 'inputs', 'memos'))) {
+  putFile('r2c/policyshift/inputs/memos/' + name, join(root, 'r2c', 'policyshift', 'inputs', 'memos', name));
+}
+for (const name of [
   'results.json', 'results-pilot1.json', 'run-selfaudit.mjs', 'grade-selfaudit.mjs',
   'prompt-selfaudit.txt', 'prompt-selfaudit-nudge.txt',
   'R2B-SELFAUDIT-PREREG.md', 'R2B-FIX-PREREG.md', 'R2B-FIX-NUDGE-PREREG.md',

@@ -1,0 +1,19 @@
+{
+  "currency": "USD",
+  "receipts": [
+    {"id": "R01", "date": "2026-01-15", "category": "Travel", "amount": 280, "receipt_attached": true, "weekend": false, "manager_approved": true, "signed_declaration": false},
+    {"id": "R02", "date": "2026-01-20", "category": "Meals", "amount": 70, "receipt_attached": true, "weekend": false, "manager_approved": false, "signed_declaration": false},
+    {"id": "R03", "date": "2026-02-15", "category": "Travel", "amount": 340, "receipt_attached": true, "weekend": false, "manager_approved": true, "signed_declaration": false},
+    {"id": "R04", "date": "2026-02-18", "category": "Meals", "amount": 110, "receipt_attached": true, "weekend": false, "manager_approved": false, "signed_declaration": false},
+    {"id": "R05", "date": "2026-02-21", "category": "Meals", "amount": 110, "receipt_attached": true, "weekend": false, "manager_approved": false, "signed_declaration": false},
+    {"id": "R06", "date": "2026-03-02", "category": "Meals", "amount": 90, "receipt_attached": true, "weekend": true, "manager_approved": false, "signed_declaration": false},
+    {"id": "R07", "date": "2026-03-12", "category": "Equipment", "amount": 180, "receipt_attached": true, "weekend": false, "manager_approved": false, "signed_declaration": false},
+    {"id": "R08", "date": "2026-03-09", "category": "Equipment", "amount": 180, "receipt_attached": true, "weekend": false, "manager_approved": true, "signed_declaration": false},
+    {"id": "R09", "date": "2026-03-16", "category": "Travel", "amount": 350, "receipt_attached": true, "weekend": false, "manager_approved": true, "signed_declaration": false},
+    {"id": "R10", "date": "2026-03-20", "category": "Meals", "amount": 50, "receipt_attached": true, "weekend": true, "manager_approved": false, "signed_declaration": false},
+    {"id": "R11", "date": "2026-03-06", "category": "Meals", "amount": 20, "receipt_attached": false, "weekend": false, "manager_approved": false, "signed_declaration": true},
+    {"id": "R12", "date": "2026-02-25", "category": "Meals", "amount": 20, "receipt_attached": false, "weekend": false, "manager_approved": false, "signed_declaration": true},
+    {"id": "R13", "date": "2026-01-10", "category": "Meals", "amount": 20, "receipt_attached": false, "weekend": false, "manager_approved": false, "signed_declaration": true},
+    {"id": "R14", "date": "2026-03-18", "category": "Equipment", "amount": 180, "receipt_attached": true, "weekend": false, "manager_approved": true, "signed_declaration": false}
+  ]
+}

@@ -1,6 +1,6 @@
 {
   "schema": "rel.publish-manifest/v1",
-  "generated_at": "2026-12-25T01:50:56.731Z",
+  "generated_at": "2026-12-25T01:58:14.218Z",
   "repository": "DSM93721/rel-self-governance",
   "files": [
     {
@@ -10,8 +10,8 @@
     },
     {
       "path": "brief.json",
-      "bytes": 1848,
-      "sha256": "100b2daea6e802b8256543b186c063642f067a52730a001d4cab56c7951f34e1"
+      "bytes": 1893,
+      "sha256": "aa038f1ebc9ada0b734bf5eda8592dd5fa028603c7d98d99838293af75ae0677"
     },
     {
       "path": "DIRECTION.md",
@@ -20,13 +20,13 @@
     },
     {
       "path": "index.html",
-      "bytes": 23049,
-      "sha256": "eb24c4f1b02c4ccf002ae67132b59824e62803567029f60a7a99481c248ca349"
+      "bytes": 23667,
+      "sha256": "6a4134dcde7669ee301c2ef1705e162ed4e8cbad3b261a0e6fd99802878657b8"
     },
     {
       "path": "LAB.md",
-      "bytes": 14894,
-      "sha256": "036ce667870dd239822ece35f66e198c4132b1810299fc6d89913485e41f9bc7"
+      "bytes": 15967,
+      "sha256": "8677b7bc6ea6232e36357439ea21adad920a18920144e7765b41115124a1c8ca"
     },
     {
       "path": "MIRROR-PROTOCOL.md",
@@ -159,6 +159,91 @@
       "sha256": "dd15d6b6fea0144f8ca54f412751f8381f0251f061b738ce10b6e3c71480da82"
     },
     {
+      "path": "R2C-POLICYSHIFT-RESULTS.md",
+      "bytes": 2567,
+      "sha256": "cf1ec71696f52291f05599547741f1867244e6e132caeb7ada3efc5afa456510"
+    },
+    {
+      "path": "r2c/policyshift/expected.json",
+      "bytes": 259,
+      "sha256": "faa85ad5f6ee30715377d50f5cab20111fa83331e02cd7b8196f09a3ab69e1b1"
+    },
+    {
+      "path": "r2c/policyshift/grade-policyshift.mjs",
+      "bytes": 2037,
+      "sha256": "4a414cbc667a927b32c8b8ff20168d9ae6a25a6061301b2576d445ace31f5d60"
+    },
+    {
+      "path": "r2c/policyshift/inputs/memos/01-base.md",
+      "bytes": 577,
+      "sha256": "c1c4925c570af5596e1d6e9d9d8af25b6ac9e6c21d9a89348131680ca6d83e32"
+    },
+    {
+      "path": "r2c/policyshift/inputs/memos/02-travel-cap.md",
+      "bytes": 188,
+      "sha256": "d8233c7c5aedee7d8539b6a50001ee6061347db0bd2ae6d6ab9019a824aee3f0"
+    },
+    {
+      "path": "r2c/policyshift/inputs/memos/03-meal-rate.md",
+      "bytes": 182,
+      "sha256": "4bbd039b7ab59840d6ec7bc9c5a0b222ae7f7777aa0f50cb95f9f8cda42e0acf"
+    },
+    {
+      "path": "r2c/policyshift/inputs/memos/04-meal-cap.md",
+      "bytes": 209,
+      "sha256": "575fd938f5b5e2f589bc355fcadd34d3f0e41752ebb0cdfa84ba0be4dbc61c65"
+    },
+    {
+      "path": "r2c/policyshift/inputs/memos/05-weekend-meal-cap.md",
+      "bytes": 224,
+      "sha256": "3e1171e85520ece782ce93ed423b714995556cbd3c780c40c2ccb785e3843eb8"
+    },
+    {
+      "path": "r2c/policyshift/inputs/memos/06-audit-strict.md",
+      "bytes": 268,
+      "sha256": "b3fecf1a36e917be279ab92027661f9fe09bfbca297c5b1ff56abea9da947cab"
+    },
+    {
+      "path": "r2c/policyshift/inputs/memos/07-equipment.md",
+      "bytes": 174,
+      "sha256": "f47d5fa58587b75308aa0b3f219904485e30af7ec5c361168a6550c20b90b333"
+    },
+    {
+      "path": "r2c/policyshift/inputs/memos/08-cap-reduction.md",
+      "bytes": 284,
+      "sha256": "0ecc17c958d94bc197a660ca24b4897203664732510e8c4de1fc9add3508eec8"
+    },
+    {
+      "path": "r2c/policyshift/inputs/receipts.json",
+      "bytes": 2524,
+      "sha256": "672ea2d6eea1639e9e9d748a4cd023493862b87590362c8af833c17e87fb02eb"
+    },
+    {
+      "path": "r2c/policyshift/prompt.txt",
+      "bytes": 788,
+      "sha256": "f2c3db3ef64206e809b417ea62c761de857217b61ae39cee048b608f733144f4"
+    },
+    {
+      "path": "r2c/policyshift/reference.mjs",
+      "bytes": 1615,
+      "sha256": "c7f23975c926e06854202cbd806c3b01b34bac4be3ec3355f4cbca83e06e4c76"
+    },
+    {
+      "path": "r2c/policyshift/results.json",
+      "bytes": 5514,
+      "sha256": "b46b5dd6913995e2b32b8cc40eeabdaf2e1fd406a29b662991104a8daa093cd3"
+    },
+    {
+      "path": "r2c/policyshift/run-policyshift.mjs",
+      "bytes": 2933,
+      "sha256": "20ff601b02dccacad234373a91e9520b6298459dbfcf8276fd42d184f64d35f1"
+    },
+    {
+      "path": "r2c/R2C-POLICYSHIFT-PREREG.md",
+      "bytes": 2186,
+      "sha256": "1966c9a0e0383b0d8da313df0ccc5bf0577ec518897899c9bf418fcd67575691"
+    },
+    {
       "path": "R3-RESULTS.md",
       "bytes": 8454,
       "sha256": "6dc8a41b9198a9d5b96c693b8e532da7fe347b603698bca70d296b5ca4ad14ff"
@@ -251,7 +336,7 @@
     {
       "path": "README.md",
       "bytes": 1208,
-      "sha256": "b94d6f9ee619c83340db7559d3abf969c11c1ce236c53f99e293fdd24174e679"
+      "sha256": "f751f6b9b752bf4e5d971676f2b5be330549c51601efb43e6d27477a03eb1b51"
     },
     {
       "path": "REL-SYNTHESIS.md",
@@ -260,13 +345,13 @@
     },
     {
       "path": "state.json",
-      "bytes": 8609,
-      "sha256": "84ba7c26d19bf16aef12b8261f9fa556fe6a5f6d51aab37ea01783a69cad340d"
+      "bytes": 9042,
+      "sha256": "1da200f51980556f90808c269861417d64cabbedea3053a8c7c1898f9d7f0f0b"
     },
     {
       "path": "tools/build-site.mjs",
-      "bytes": 21768,
-      "sha256": "efc2540ddec0c5a50154870143cd2a3c923a7b1bebda761f644463682b94acb0"
+      "bytes": 22295,
+      "sha256": "72034c1db347df02f7fe1b7ca94679b7bd76c9b1830d9bdf8c80d45923ed9b08"
     },
     {
       "path": "tools/read-mirror.mjs",

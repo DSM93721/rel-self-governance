@@ -1,6 +1,6 @@
 {
   "schema": "rel.publish-manifest/v1",
-  "generated_at": "2026-12-25T02:23:11.266Z",
+  "generated_at": "2026-12-25T02:30:26.420Z",
   "repository": "DSM93721/rel-self-governance",
   "files": [
     {
@@ -10,8 +10,8 @@
     },
     {
       "path": "brief.json",
-      "bytes": 2214,
-      "sha256": "9a518f991f25976a27561c38435b500c4854ff36d7a73f083a7da12fae779b2b"
+      "bytes": 2106,
+      "sha256": "e67bc6f739571c8694f23ee5bd25de78927d41d205e7585719c05125067469a1"
     },
     {
       "path": "DIRECTION.md",
@@ -20,13 +20,13 @@
     },
     {
       "path": "index.html",
-      "bytes": 25099,
-      "sha256": "dc1fa40983117aad017c970f07833ff33704f46e858da62f73f5cda3f4d0e894"
+      "bytes": 25211,
+      "sha256": "f01b067d38da5fe4f65bd7369fc1145028c909e42ce7107dbad5847d0a3687d4"
     },
     {
       "path": "LAB.md",
-      "bytes": 21528,
-      "sha256": "d2f96a45cfa410f948bfeb7e7a1d8e8367f98d22c0fc0e707e1fc34f89c704bb"
+      "bytes": 22544,
+      "sha256": "bab1f0a44b47cea4cc00ce5264825eeb7e65056bb8904ebbbe9a48e59ede389f"
     },
     {
       "path": "MIRROR-PROTOCOL.md",
@@ -344,6 +344,11 @@
       "sha256": "e94f4b8fdc95c50ca8fbd41047248a5018e55edc191a849555e4838bf38b26b8"
     },
     {
+      "path": "R5A-BUDGETAUDIT-P-RESULTS.md",
+      "bytes": 2860,
+      "sha256": "68b5f3371c93e82ddbff888a15866c7ff27c1a9769edc29bf8fb47e0942defc8"
+    },
+    {
       "path": "R5A-G4-STORAGE-RESULT.md",
       "bytes": 4806,
       "sha256": "75a9cc7b9dca5f4de9700fcab993e3afdad507ae5d6e33a9e886ee157399d6e1"
@@ -351,7 +356,7 @@
     {
       "path": "README.md",
       "bytes": 1209,
-      "sha256": "f7b0d47abcae46f398975bd8b599860714410a93bda347eb00bcd138255f6ba0"
+      "sha256": "8069a557e6790d0b4dfc8c838e950be0a3b3aea8cbbb83cd843bd5c16364cef4"
     },
     {
       "path": "REL-SYNTHESIS.md",
@@ -365,8 +370,8 @@
     },
     {
       "path": "state.json",
-      "bytes": 10200,
-      "sha256": "3a1d439a6e490a4ece69dd7cf09ebd24152f42983849b1335b44bf1856270820"
+      "bytes": 10252,
+      "sha256": "240c900f5b15e3eb264c10ffa0ba8a386a1ad82c17f10f888655f3d3e086201d"
     },
     {
       "path": "tools/build-site.mjs",

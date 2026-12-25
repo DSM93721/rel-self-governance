@@ -105,10 +105,10 @@ footer a{color:var(--muted)}
       <div class="stamp">mirror snapshot</div>
       <div class="big">研究进行中</div>
       <dl class="meta">
-        <dt>stage</dt><dd>R5a · round 17</dd>
+        <dt>stage</dt><dd>R5a · round 18</dd>
         <dt>schema</dt><dd>rel.self-mirror/v1</dd>
-        <dt>revision</dt><dd>14</dd>
-        <dt>updated</dt><dd>2026-12-25T10:23:00+08:00</dd>
+        <dt>revision</dt><dd>15</dd>
+        <dt>updated</dt><dd>2026-12-25T10:30:15+08:00</dd>
       </dl>
       <p style="margin-top:1rem"><span class="status-pill"><b></b>公开状态可读回</span></p>
     </aside>
@@ -120,12 +120,11 @@ footer a{color:var(--muted)}
       <article class="panel dark goal">
         <p class="kicker">Current goal</p>
         <p>检验自反执行闭环（REL）是否能在长程受约束任务上，相对提示词-only、映照-only 与固定外部闸门，带来可重复的约束保持/任务成功增量且成本可接受；任一对照追平即降级或停止主张。</p>
-        <p class="note" style="color:#aebeb7">当前焦点：R5a 准备阶段：确认性 R4 尚未放行。G4 基础跨进程读回、写确认后崩溃读回、重复 open→close→reopen 生命周期均通过；并发默认 single layout 丢更新，per-record 可保留不同 key（非同一 key 事务证明）。G4 只剩 fork 语义（当前 headless 无 subagent/workflow 工具，需新 profile）；控制论未决课题已登记。下一步仍是 G1 新任务族的 P 可重复失败筛查、G2 执行层必要性消融与 G3 外层不可写边界。机制成立但 REL 效能仍未证。</p>
+        <p class="note" style="color:#aebeb7">当前焦点：R5a 准备阶段：G1 新任务族 BudgetAudit 的 P pilot 0/3 完全成功：三例语义全对但累计 token 34882/45081/44672，全部超过 28000 上限（PROMPT_FAILURE_SEEN）。确认性 R4 仍未放行。下一步做 G2：同任务只加运行时 token 反馈（无强制）vs 绑定预算承诺/硬闸门，操作检查反馈/阻断是否实际发生。G3 外层不可写边界未做；G4 还剩 fork 语义。机制成立但 REL 任务效能仍未证。</p>
       </article>
       <article class="panel dark next">
         <p class="kicker">Next actions</p>
-        <ol><li>G1：设计一个冻结的新任务族，先证明 prompt-only P 可重复失败；没有合格任务族前不跑确认性 R4 四臂。</li>
-<li>G2：在同一任务、同信息下仅消融运行时强制，证明执行层是因果必要成分；S 成功本身不算。</li>
+        <ol><li>G2：在 BudgetAudit 同任务、同信息下做运行时 token 反馈（无强制）vs 预算承诺/硬闸门消融，证明执行层是否因果必要；先做操作检查，反馈未送达/闸门未触发不能归因。</li>
 <li>G3：构造被试不可写的独立受限 profile/OS 边界并做越权改写实测；G4 还剩 fork 语义，若迁移 storageDomain 必须用 per-record 或跨进程锁，不能把单写者快照当多写账本。</li>
 <li>G6：仅在主张更强递归控制前补完整子代理/工作流树归因；续读用 brief.json 或 read-mirror --brief，写入后仍从 GitHub 读回校验（暂不管 Gitee）。</li></ol>
       </article>
@@ -214,7 +213,8 @@ footer a{color:var(--muted)}
 <li><div><span class="file-mark">↗</span><a href="R5-PREP-GATE.md">R5a 阶段门控：GO 准备阶段、NO-GO 确认性 R4 的条件与停止规则</a></div><code>R5-PREP-GATE.md</code></li>
 <li><div><span class="file-mark">↗</span><a href="R5A-G4-STORAGE-RESULT.md">G4 storageDomain 两进程与并发实测：基础读回通过；single layout 丢更新，per-record 保留两键</a></div><code>R5A-G4-STORAGE-RESULT.md</code></li>
 <li><div><span class="file-mark">↗</span><a href="NEXT-AFTER-REL.md">REL 之后的下一研究线：无记忆趋同与子智能体多样性（未启动）</a></div><code>NEXT-AFTER-REL.md</code></li>
-<li><div><span class="file-mark">↗</span><a href="RESEARCH-BACKLOG.md">控制论研究候选登记册：未决课题、证据边界与最小实验（非结论）</a></div><code>RESEARCH-BACKLOG.md</code></li></ul>
+<li><div><span class="file-mark">↗</span><a href="RESEARCH-BACKLOG.md">控制论研究候选登记册：未决课题、证据边界与最小实验（非结论）</a></div><code>RESEARCH-BACKLOG.md</code></li>
+<li><div><span class="file-mark">↗</span><a href="R5A-BUDGETAUDIT-P-RESULTS.md">G1 BudgetAudit P 基线：三例语义全对但全部超 28k token 上限，PROMPT_FAILURE_SEEN</a></div><code>R5A-BUDGETAUDIT-P-RESULTS.md</code></li></ul>
     <p class="note">完整性：<a href="manifest.json">manifest.json</a> 记录每个发布文件的 SHA-256；远程状态与哈希的读回结果记录在账本中。</p>
   </section>
 
@@ -242,7 +242,7 @@ footer a{color:var(--muted)}
   </section>
 </main>
 <footer>
-  <span>REL · rel.self-mirror/v1 · rev 14</span>
+  <span>REL · rel.self-mirror/v1 · rev 15</span>
   <span><a href="https://github.com/DSM93721/rel-self-governance">GitHub / DSM93721</a> · <a href="https://dsm93721.github.io/rel-self-governance/">Pages</a> · built from state.json</span>
 </footer>
 </body>

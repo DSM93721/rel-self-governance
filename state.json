@@ -1,7 +1,7 @@
 {
   "schema": "rel.self-mirror/v1",
-  "revision": 14,
-  "updated_at": "2026-12-25T10:23:00+08:00",
+  "revision": 15,
+  "updated_at": "2026-12-25T10:30:15+08:00",
   "repo": {
     "owner": "DSM93721",
     "name": "rel-self-governance",
@@ -30,9 +30,9 @@
   },
   "goal": "检验自反执行闭环（REL）是否能在长程受约束任务上，相对提示词-only、映照-only 与固定外部闸门，带来可重复的约束保持/任务成功增量且成本可接受；任一对照追平即降级或停止主张。",
   "stage": "R5a",
-  "current_round": 17,
+  "current_round": 18,
   "status": "active",
-  "focus": "R5a 准备阶段：确认性 R4 尚未放行。G4 基础跨进程读回、写确认后崩溃读回、重复 open→close→reopen 生命周期均通过；并发默认 single layout 丢更新，per-record 可保留不同 key（非同一 key 事务证明）。G4 只剩 fork 语义（当前 headless 无 subagent/workflow 工具，需新 profile）；控制论未决课题已登记。下一步仍是 G1 新任务族的 P 可重复失败筛查、G2 执行层必要性消融与 G3 外层不可写边界。机制成立但 REL 效能仍未证。",
+  "focus": "R5a 准备阶段：G1 新任务族 BudgetAudit 的 P pilot 0/3 完全成功：三例语义全对但累计 token 34882/45081/44672，全部超过 28000 上限（PROMPT_FAILURE_SEEN）。确认性 R4 仍未放行。下一步做 G2：同任务只加运行时 token 反馈（无强制）vs 绑定预算承诺/硬闸门，操作检查反馈/阻断是否实际发生。G3 外层不可写边界未做；G4 还剩 fork 语义。机制成立但 REL 任务效能仍未证。",
   "hypotheses": [
     {
       "id": "H1",
@@ -67,8 +67,7 @@
     }
   ],
   "next_actions": [
-    "G1：设计一个冻结的新任务族，先证明 prompt-only P 可重复失败；没有合格任务族前不跑确认性 R4 四臂。",
-    "G2：在同一任务、同信息下仅消融运行时强制，证明执行层是因果必要成分；S 成功本身不算。",
+    "G2：在 BudgetAudit 同任务、同信息下做运行时 token 反馈（无强制）vs 预算承诺/硬闸门消融，证明执行层是否因果必要；先做操作检查，反馈未送达/闸门未触发不能归因。",
     "G3：构造被试不可写的独立受限 profile/OS 边界并做越权改写实测；G4 还剩 fork 语义，若迁移 storageDomain 必须用 per-record 或跨进程锁，不能把单写者快照当多写账本。",
     "G6：仅在主张更强递归控制前补完整子代理/工作流树归因；续读用 brief.json 或 read-mirror --brief，写入后仍从 GitHub 读回校验（暂不管 Gitee）。"
   ],
@@ -212,6 +211,10 @@
     {
       "label": "控制论研究候选登记册：未决课题、证据边界与最小实验（非结论）",
       "path": "RESEARCH-BACKLOG.md"
+    },
+    {
+      "label": "G1 BudgetAudit P 基线：三例语义全对但全部超 28k token 上限，PROMPT_FAILURE_SEEN",
+      "path": "R5A-BUDGETAUDIT-P-RESULTS.md"
     }
   ],
   "route": [

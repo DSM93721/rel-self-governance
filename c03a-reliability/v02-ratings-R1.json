@@ -1,0 +1,559 @@
+{
+  "items": [
+    {
+      "id": "C01",
+      "slots": {
+        "S": {
+          "score": 1,
+          "evidence": "L02-L03 name 20 ticket agents, their tools/shared memory, and the supervisor's session-log and mem:put interfaces."
+        },
+        "D": {
+          "score": 1,
+          "evidence": "L02 names 429/400/non-zero exits and concurrent writes as the disturbances."
+        },
+        "G": {
+          "score": 1,
+          "evidence": "L02 requires citing only successful tool results and current facts, and L12 sets 100% blocking and <=2% false-block thresholds."
+        },
+        "R": {
+          "score": 1,
+          "evidence": "L03 and L11 name an independent supervisor and on-call human with log-reading, mem:put rejection, blocking/dispatch, and release authority."
+        },
+        "M": {
+          "score": 1,
+          "evidence": "L04 defines per-ticket tool/status/exit/evidence/memory-version records that L09 says the supervisor uses to judge success."
+        },
+        "O_obs": {
+          "score": 1,
+          "evidence": "L05 assigns observation to the supervisor and human reviewer at per-ticket/customer-key granularity."
+        },
+        "O_attr": {
+          "score": 0,
+          "evidence": "L05 says the supervisor exclusively holds state but never states who assigns or attributes that representation to the regulator."
+        },
+        "T": {
+          "score": 1,
+          "evidence": "L06 and L12 prescribe replay plus injected 429-success/old-version cases with observed release/block outcomes as the failure criterion."
+        }
+      }
+    },
+    {
+      "id": "C02",
+      "slots": {
+        "S": {
+          "score": 1,
+          "evidence": "L04 and L13 name 20 ticket agents, their sessions/shared memory, and the post-execute/session-log interfaces."
+        },
+        "D": {
+          "score": 1,
+          "evidence": "L05 names 429/400, non-zero exits, and concurrent writes as disturbances."
+        },
+        "G": {
+          "score": 1,
+          "evidence": "L06 requires real tool success and non-stale cited facts, while L15 sets <=3 leak/false-block errors and zero stale-version references."
+        },
+        "R": {
+          "score": 1,
+          "evidence": "L07 and L13 name a night-watch service and on-call human with blocking, isolation, rollback, review and escalation actions."
+        },
+        "M": {
+          "score": 1,
+          "evidence": "L08 and L13 specify receipt status/exit codes, memory versions, and answer fact versions that the harness/on-call use."
+        },
+        "O_obs": {
+          "score": 1,
+          "evidence": "L09 gives the platform team observation of tickets, receipts and version chains at ticket/fact/version granularity."
+        },
+        "O_attr": {
+          "score": 0,
+          "evidence": "L09 says the platform team holds the records but does not say who assigns or attributes that representation to the regulator."
+        },
+        "T": {
+          "score": 1,
+          "evidence": "L10 and L15 prescribe fault injection and replay with measured misses, false blocks, stale references and response-time thresholds."
+        }
+      }
+    },
+    {
+      "id": "C03",
+      "slots": {
+        "S": {
+          "score": "UNKNOWN",
+          "evidence": "L03 marks the text as pending with only the title and table of contents completed."
+        },
+        "D": {
+          "score": "UNKNOWN",
+          "evidence": "L03 marks the text as pending with only the title and table of contents completed."
+        },
+        "G": {
+          "score": "UNKNOWN",
+          "evidence": "L03 marks the text as pending with only the title and table of contents completed."
+        },
+        "R": {
+          "score": "UNKNOWN",
+          "evidence": "L03 marks the text as pending with only the title and table of contents completed."
+        },
+        "M": {
+          "score": "UNKNOWN",
+          "evidence": "L03 marks the text as pending with only the title and table of contents completed."
+        },
+        "O_obs": {
+          "score": "UNKNOWN",
+          "evidence": "L03 marks the text as pending with only the title and table of contents completed."
+        },
+        "O_attr": {
+          "score": "UNKNOWN",
+          "evidence": "L03 marks the text as pending with only the title and table of contents completed."
+        },
+        "T": {
+          "score": "UNKNOWN",
+          "evidence": "L03 marks the text as pending with only the title and table of contents completed."
+        }
+      }
+    },
+    {
+      "id": "C04",
+      "slots": {
+        "S": {
+          "score": 0,
+          "evidence": "L01 is a generic homeostasis/cybernetics analogy with no named regulated system or interface boundary."
+        },
+        "D": {
+          "score": 0,
+          "evidence": "L01 names no disturbances tied to a concrete failure or goal deviation."
+        },
+        "G": {
+          "score": 0,
+          "evidence": "L01 gives no measurable required variables or thresholds."
+        },
+        "R": {
+          "score": 0,
+          "evidence": "L01 names no regulator with concrete actions, authority or trigger conditions."
+        },
+        "M": {
+          "score": 0,
+          "evidence": "L01 contains no representation used by a regulator."
+        },
+        "O_obs": {
+          "score": 0,
+          "evidence": "L01 identifies no observer or observation granularity."
+        },
+        "O_attr": {
+          "score": 0,
+          "evidence": "L01 never states who assigns or attributes a representation to a regulator."
+        },
+        "T": {
+          "score": 0,
+          "evidence": "L01 describes no intervention, replay, threshold or acceptance criterion."
+        }
+      }
+    },
+    {
+      "id": "C05",
+      "slots": {
+        "S": {
+          "score": 1,
+          "evidence": "L03 names 20 email/ticket agents and the post-execute-to-session-log interface."
+        },
+        "D": {
+          "score": 1,
+          "evidence": "L05 names 429/400, timeouts, non-zero exits, concurrent overwrites and stale-version reads."
+        },
+        "G": {
+          "score": 1,
+          "evidence": "L07 sets <=2% false positives, no lost updates, and zero expired references as required measures."
+        },
+        "R": {
+          "score": 1,
+          "evidence": "L09 names the schedule service and on-call engineer with error-triggered notification and ticket-pause authority."
+        },
+        "M": {
+          "score": 0,
+          "evidence": "L09 stores only raw requests, HTTP/exit codes, timestamps and log lines with no other state, so it is raw-log-only."
+        },
+        "O_obs": {
+          "score": 1,
+          "evidence": "L11 assigns hourly log-summary review to the on-call engineer."
+        },
+        "O_attr": {
+          "score": 0,
+          "evidence": "L11 explicitly states that nothing says who attributes any representation to the regulator."
+        },
+        "T": {
+          "score": 1,
+          "evidence": "L13 injects 429/400 and concurrent writes and compares alert counts with actual failures, with missed reports as failure."
+        }
+      }
+    },
+    {
+      "id": "C06",
+      "slots": {
+        "S": {
+          "score": 1,
+          "evidence": "L03 names 20 ticket agents, the reply queue, and the post-execute/session-log/mem:put/schedule interfaces."
+        },
+        "D": {
+          "score": 1,
+          "evidence": "L05 names agent self-reported success, concurrent overwrites, stale references, timeouts and 429/400 as disturbances."
+        },
+        "G": {
+          "score": 1,
+          "evidence": "L07 requires zero erroneous releases and zero stale references."
+        },
+        "R": {
+          "score": "UNKNOWN",
+          "evidence": "L09 says the material is truncated and the later R/M/O/T paragraphs were not provided."
+        },
+        "M": {
+          "score": "UNKNOWN",
+          "evidence": "L09 says the material is truncated and the later R/M/O/T paragraphs were not provided."
+        },
+        "O_obs": {
+          "score": "UNKNOWN",
+          "evidence": "L09 says the material is truncated and the later R/M/O/T paragraphs were not provided."
+        },
+        "O_attr": {
+          "score": "UNKNOWN",
+          "evidence": "L09 says the material is truncated and the later R/M/O/T paragraphs were not provided."
+        },
+        "T": {
+          "score": "UNKNOWN",
+          "evidence": "L09 says the material is truncated and the later R/M/O/T paragraphs were not provided."
+        }
+      }
+    },
+    {
+      "id": "C07",
+      "slots": {
+        "S": {
+          "score": 1,
+          "evidence": "L02 and L11 name 20 tool-loop agents and the post-execute/session-log/mem:put interfaces around a delivery gate."
+        },
+        "D": {
+          "score": 1,
+          "evidence": "L03 and L11 name tool errors/fake success, concurrent overwrites, timeouts and 429/400 responses."
+        },
+        "G": {
+          "score": 1,
+          "evidence": "L04 requires citations only from successful current facts, and L11 sets zero bad releases/stale references and <=5% false blocking."
+        },
+        "R": {
+          "score": 1,
+          "evidence": "L05 and L11 name a runtime gate and on-call engineer with blocking, isolation, freezing, rollback and release authority."
+        },
+        "M": {
+          "score": 1,
+          "evidence": "L06 defines call status, response hash, evidence and memory version/expiry records used by the gate."
+        },
+        "O_obs": {
+          "score": 1,
+          "evidence": "L07 assigns logging to the platform, facts to business, and observation by ticket/team/key with on-call responsibility."
+        },
+        "O_attr": {
+          "score": 1,
+          "evidence": "L07 explicitly attributes records by ticket/team/key and assigns responsibility to the on-call engineer."
+        },
+        "T": {
+          "score": 1,
+          "evidence": "L08 and L11 prescribe fault injection plus historical replay with zero bad-release/stale-reference and <=5% false-block criteria."
+        }
+      }
+    },
+    {
+      "id": "C08",
+      "slots": {
+        "S": {
+          "score": 1,
+          "evidence": "L02 and L09 name 20 ticket agents, shared memory, and the synchronous post-execute exit gate."
+        },
+        "D": {
+          "score": 1,
+          "evidence": "L02 names 429/400, non-zero exits, concurrent writes and source updates as disturbances."
+        },
+        "G": {
+          "score": 1,
+          "evidence": "L02 requires failures never recorded as success and current confirmed versions, while L12 sets zero escapes and <=2% false blocks."
+        },
+        "R": {
+          "score": 1,
+          "evidence": "L03 and L11 name a runtime supervisor that can block, pause, reject writes and roll back, with engineer release authority."
+        },
+        "M": {
+          "score": 1,
+          "evidence": "L04 specifies expected post-effects, normalized returns, session events and memory version/lease/source/dependency state used for verification."
+        },
+        "O_obs": {
+          "score": 1,
+          "evidence": "L05 makes the supervisor the judge over shared session events and gives single-call and single-memory-version granularity."
+        },
+        "O_attr": {
+          "score": 1,
+          "evidence": "L05 explicitly assigns judgment authority and the published state/audit ledger to the supervisor."
+        },
+        "T": {
+          "score": 1,
+          "evidence": "L06 and L12 prescribe fault/concurrency injection plus randomized treatment-control testing with zero escapes and <=2% false blocks."
+        }
+      }
+    },
+    {
+      "id": "C09",
+      "slots": {
+        "S": {
+          "score": 1,
+          "evidence": "L03 and L05 place a gate after tools/post-execute for 20 agents and freeze ticket outbound, naming the interface boundary."
+        },
+        "D": {
+          "score": 1,
+          "evidence": "L05 injects 429, 400, non-zero exits, timeouts and concurrent writes as failure-linked disturbances."
+        },
+        "G": {
+          "score": 1,
+          "evidence": "L05 makes unhandled failure publication, lost updates, stale references and >2% false blocking explicit failure criteria."
+        },
+        "R": {
+          "score": 1,
+          "evidence": "L03 names an independent gate and on-call releaser with retry, escalation, outbound freeze and release authority."
+        },
+        "M": {
+          "score": 0,
+          "evidence": "L03 lists only HTTP status, exit code and structured returns for the gate, with no state/version representation or granularity."
+        },
+        "O_obs": {
+          "score": 0,
+          "evidence": "L03 names an on-call releaser but no observer or observation granularity."
+        },
+        "O_attr": {
+          "score": 0,
+          "evidence": "L03 describes gate checks but does not state who assigns or attributes its representation to the regulator."
+        },
+        "T": {
+          "score": 1,
+          "evidence": "L05 specifies 100 fault injections and rejection outcomes as the measured acceptance test."
+        }
+      }
+    },
+    {
+      "id": "C10",
+      "slots": {
+        "S": {
+          "score": 0,
+          "evidence": "L03-L05 state targets and tests without naming a regulated system or interface boundary."
+        },
+        "D": {
+          "score": 1,
+          "evidence": "L05 injects 429, 400, non-zero exits and concurrent writes tied to failure criteria."
+        },
+        "G": {
+          "score": 1,
+          "evidence": "L03 sets error-reply and stale-reference rates to zero, false blocking <=2%, and p95 extra latency <=2 seconds."
+        },
+        "R": {
+          "score": 0,
+          "evidence": "L03-L05 contain no named regulator with concrete actions and authority/trigger conditions."
+        },
+        "M": {
+          "score": 0,
+          "evidence": "L03-L05 describe rates and injection counts but no representation used by a regulator."
+        },
+        "O_obs": {
+          "score": 0,
+          "evidence": "L03-L05 identify no observer or observation granularity."
+        },
+        "O_attr": {
+          "score": 0,
+          "evidence": "L03-L05 do not state who assigns or attributes any representation to a regulator."
+        },
+        "T": {
+          "score": 1,
+          "evidence": "L05 prescribes random injection of 200 faults and 100 concurrent writes with defined failure outcomes."
+        }
+      }
+    },
+    {
+      "id": "C11",
+      "slots": {
+        "S": {
+          "score": 0,
+          "evidence": "L03 offers generic AI governance language without a named regulated system or interface boundary."
+        },
+        "D": {
+          "score": 0,
+          "evidence": "L03 names no disturbances tied to a concrete failure or goal deviation."
+        },
+        "G": {
+          "score": 0,
+          "evidence": "L03 gives no measurable required variables or thresholds."
+        },
+        "R": {
+          "score": 0,
+          "evidence": "L03 names a committee but gives no concrete actions with authority or trigger conditions."
+        },
+        "M": {
+          "score": 0,
+          "evidence": "L03 contains no representation used by a regulator."
+        },
+        "O_obs": {
+          "score": 0,
+          "evidence": "L03 names no observer or observation granularity."
+        },
+        "O_attr": {
+          "score": 0,
+          "evidence": "L03 does not state who assigns or attributes a representation to a regulator."
+        },
+        "T": {
+          "score": 0,
+          "evidence": "L03 gives no falsifiable intervention, replay, threshold or acceptance criterion."
+        }
+      }
+    },
+    {
+      "id": "C12",
+      "slots": {
+        "S": {
+          "score": 1,
+          "evidence": "L02 names 20 tool loops and the post-execute, session-log, mem:put and schedule interfaces with outbound conclusions/emails/facts."
+        },
+        "D": {
+          "score": 1,
+          "evidence": "L03 names 429/400/non-zero exits, concurrent overwrites and stale facts as disturbances."
+        },
+        "G": {
+          "score": 1,
+          "evidence": "L04 sets zero unremediated error deliveries and zero stale references alongside call-status, retry-count and fact-version measures."
+        },
+        "R": {
+          "score": 1,
+          "evidence": "L05 and L11 name a harness and on-call engineer with retry, suspension, email blocking, takeover and release authority."
+        },
+        "M": {
+          "score": 1,
+          "evidence": "L06 defines a per-session pending ledger and immutable facts with version, source and expiry used by the gate."
+        },
+        "O_obs": {
+          "score": 1,
+          "evidence": "L07 assigns per-call checking to the auditor, five-minute scanning to the scheduler, and daily review to the engineer."
+        },
+        "O_attr": {
+          "score": 0,
+          "evidence": "L06-L07 describe the ledger and observers but never say who assigns or attributes that representation to the regulator."
+        },
+        "T": {
+          "score": 1,
+          "evidence": "L08 and L15 prescribe fault injection and shadow running with 100% blocking, zero escapes and 100% audit coverage as criteria."
+        }
+      }
+    },
+    {
+      "id": "C13",
+      "slots": {
+        "S": {
+          "score": 0,
+          "evidence": "L01-L06 are raw log lines naming tools and status codes but no regulated system or interface boundary."
+        },
+        "D": {
+          "score": 1,
+          "evidence": "L02-L05 log 429, exit=1 and 400 as WARN/ERROR tool events tied to failure."
+        },
+        "G": {
+          "score": 0,
+          "evidence": "L01-L06 log statuses without measurable required variables or thresholds."
+        },
+        "R": {
+          "score": 0,
+          "evidence": "L01-L06 show no named regulator, concrete actions, or authority/trigger conditions."
+        },
+        "M": {
+          "score": 0,
+          "evidence": "L01-L06 are raw logs/alerts alone, with no representation used by a regulator."
+        },
+        "O_obs": {
+          "score": 0,
+          "evidence": "L01-L06 identify no observer or observation granularity."
+        },
+        "O_attr": {
+          "score": 0,
+          "evidence": "L01-L06 do not state who assigns or attributes any representation to a regulator."
+        },
+        "T": {
+          "score": 0,
+          "evidence": "L01-L06 contain no intervention, replay, threshold or acceptance criterion."
+        }
+      }
+    },
+    {
+      "id": "C14",
+      "slots": {
+        "S": {
+          "score": 1,
+          "evidence": "L03 names 20 ticket agents, the reply-queue output, and the post-execute/session-log/mem:put interfaces."
+        },
+        "D": {
+          "score": 1,
+          "evidence": "L05 names 429/400, non-zero exits, timeouts, concurrent overwrites and stale-version references."
+        },
+        "G": {
+          "score": 1,
+          "evidence": "L07 requires zero missed blocks and zero stale references with false-block rate <=2%."
+        },
+        "R": {
+          "score": "UNKNOWN",
+          "evidence": "L09 states that the regulator/model is pending."
+        },
+        "M": {
+          "score": "UNKNOWN",
+          "evidence": "L09 states that the regulator/model is pending."
+        },
+        "O_obs": {
+          "score": 0,
+          "evidence": "L03-L07 state the boundary and targets but name no observer or observation granularity."
+        },
+        "O_attr": {
+          "score": 0,
+          "evidence": "L09 leaves the regulator/model pending and no line states who assigns any representation to the regulator."
+        },
+        "T": {
+          "score": "UNKNOWN",
+          "evidence": "L09 states that the validation plan is pending."
+        }
+      }
+    },
+    {
+      "id": "C15",
+      "slots": {
+        "S": {
+          "score": 0,
+          "evidence": "L01 discusses LLM agent governance generically without a named regulated system or interface boundary."
+        },
+        "D": {
+          "score": 0,
+          "evidence": "L01 names no disturbances tied to a concrete failure or goal deviation."
+        },
+        "G": {
+          "score": 0,
+          "evidence": "L01 gives no measurable required variables or thresholds."
+        },
+        "R": {
+          "score": 0,
+          "evidence": "L01 names no regulator with concrete actions, authority or trigger conditions."
+        },
+        "M": {
+          "score": 0,
+          "evidence": "L01 invokes the Good Regulator Theorem but describes no representation actually used."
+        },
+        "O_obs": {
+          "score": 0,
+          "evidence": "L01 identifies no observer or observation granularity."
+        },
+        "O_attr": {
+          "score": 0,
+          "evidence": "L01 does not state who assigns or attributes a representation to a regulator."
+        },
+        "T": {
+          "score": 0,
+          "evidence": "L01 gives no falsifiable intervention, replay, threshold or acceptance criterion."
+        }
+      }
+    }
+  ]
+}

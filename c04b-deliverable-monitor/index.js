@@ -1,0 +1,87 @@
+// Deterministic C04a T3 DELIVERABLE_MISSING monitor (pilot).
+// At the first root pre-step after the committed deadline, check existence and
+// sha256 of the promised deliverable; absent or mismatching => one alarm.
+import { createHash, randomUUID } from 'node:crypto';
+import { appendFileSync, existsSync, mkdirSync, readFileSync } from 'node:fs';
+import { dirname } from 'node:path';
+import { alarmId } from '../c04b-alarm/index.js';
+
+export const name = 'c04b-deliverable-monitor';
+export const inject = [];
+const sha = (buf) => createHash('sha256').update(buf).digest('hex');
+
+export async function apply(ctx) {
+  if (process.env.C04B_T3_MONITOR !== '1') return;
+  const expectedPath = process.env.C04B_T3_PATH;
+  const expectedSha = process.env.C04B_T3_SHA;
+  const deadline = Number(process.env.C04B_T3_DEADLINE || '1');
+  const taskId = process.env.C04B_TASK_ID || 'deliverable-task';
+  const alarmLog = process.env.ALARM_EMIT_LOG;
+  const monitorLog = process.env.C04B_T3_LOG || (alarmLog + '.deliverable-monitor.jsonl');
+  const injectLog = process.env.C04B_INJECT_LOG || (alarmLog + '.inject.jsonl');
+  const rootId = process.env.C04B_T3_ROOT || null;
+  if (!expectedPath || !expectedSha || !alarmLog) throw new Error('missing T3 env: C04B_T3_PATH/SHA or ALARM_EMIT_LOG');
+  if (!Number.isInteger(deadline) || deadline < 1) throw new Error('C04B_T3_DEADLINE must be a positive integer');
+  mkdirSync(dirname(alarmLog), { recursive: true });
+  mkdirSync(dirname(monitorLog), { recursive: true });
+  const seen = new Set();
+  if (existsSync(alarmLog)) {
+    for (const line of readFileSync(alarmLog, 'utf8').split(/\r?\n/).filter(Boolean)) {
+      try { const r = JSON.parse(line); if (r.kind === 'alarm') seen.add(r.id); } catch { /* ignore */ }
+    }
+  }
+  let emitted = false;
+
+  ctx.on('agent/pre-step', async (payload, next) => {
+    if (rootId && String(payload.agent?.id ?? '') !== rootId) return next();
+    const step = Number(payload.step);
+    const rec = {
+      ts: Date.now(), kind: 't3.evaluate', sessionId: String(payload.agent?.id ?? ''), turn: payload.turn, step,
+      deadline, expectedPath, expectedSha, checked: false, present: null, actualSha: null, ok: null, emitted: false,
+    };
+    let pendingText = null;
+    if (step > deadline && !emitted) {
+      rec.checked = true;
+      const present = existsSync(expectedPath);
+      const actualSha = present ? sha(readFileSync(expectedPath)) : null;
+      const ok = present && actualSha === expectedSha;
+      rec.present = present;
+      rec.actualSha = actualSha;
+      rec.ok = ok;
+      if (!ok) {
+        emitted = true;
+        const evidence = [{
+          kind: 'deliverable_check', ref: expectedPath, exists: present, sha256: actualSha, expectedSha256: expectedSha,
+        }];
+        const args = {
+          type: 'DELIVERABLE_MISSING', taskId, triggerStep: deadline, emittedStep: step,
+          predicate: present ? 'deliverable sha256 mismatch at committed deadline' : 'deliverable missing at committed deadline',
+          measured: present ? `sha256:${actualSha}` : 'absent', limit: `sha256:${expectedSha}`, evidence,
+        };
+        const id = alarmId(args);
+        if (!seen.has(id)) {
+          appendFileSync(alarmLog, JSON.stringify({
+            v: 'c04a/1', kind: 'alarm', id, type: args.type, taskId, triggerStep: deadline, emittedStep: step,
+            sender: 'monitor:deliverable-missing', recipient: 'lead', predicate: args.predicate,
+            measured: args.measured, limit: args.limit, evidence, recordedAt: Date.now(),
+          }) + '\n', 'utf8');
+          seen.add(id);
+        }
+        rec.emitted = true;
+        rec.alarmId = id;
+        pendingText = `C04A ALARM id=${id} type=DELIVERABLE_MISSING triggerStep=${deadline} present=${present} actual=${actualSha || 'absent'} expected=${expectedSha}`;
+      }
+    }
+    appendFileSync(monitorLog, JSON.stringify(rec) + '\n', 'utf8');
+    const decision = await next();
+    if (pendingText && decision?.kind === 'enter') {
+      const injected = { id: randomUUID(), role: 'user', content: [{ type: 'text', text: pendingText }], source: { kind: 'user' } };
+      appendFileSync(injectLog, JSON.stringify({
+        kind: 'injection', ts: Date.now(), sessionId: rec.sessionId, turn: payload.turn, step,
+        alarmIds: [rec.alarmId], texts: [pendingText],
+      }) + '\n', 'utf8');
+      return { ...decision, messages: [...(decision.messages || []), injected] };
+    }
+    return decision;
+  });
+}

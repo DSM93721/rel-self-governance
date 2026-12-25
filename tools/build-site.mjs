@@ -36,6 +36,17 @@ for (const name of readdirSync(root)) {
   if (['README.md', 'README-publish.md'].includes(name)) continue;
   putFile(name, join(root, name));
 }
+// New REL/C04b/C03a research records: publish only top-level docs/code/results,
+// never the raw session/evidence trees.
+for (const dir of ['c04b-alarm', 'c04b-carrier', 'c04b-deliverable-monitor', 'c04b-full', 'c04b-monitor', 'c04b-source-monitor', 'c04b-tree', 'c03a-reliability']) {
+  const srcDir = join(root, dir);
+  if (!existsSync(srcDir)) continue;
+  for (const name of readdirSync(srcDir)) {
+    if (!/\.(md|mjs|js|json|yml|yaml|txt)$/i.test(name)) continue;
+    const p = join(srcDir, name);
+    if (statSync(p).isFile()) putFile(dir + '/' + name, p);
+  }
+}
 // The root ledger is part of the mirror too.
 putFile('LAB.md', join(workspace, 'LAB.md'));
 putFile('state.json', statePath);
@@ -374,7 +385,7 @@ for (const [repoPath, data] of [...published.entries()]) {
   if (!/\.(md|txt|json|jsonl|mjs|js|html|csv)$/i.test(repoPath)) continue;
   let s = data.toString('utf8');
   const before = s;
-  s = s.replace(new RegExp(`(Users)([-\\\\/])(?:${localUsers})\\b`, 'gi'), '$1$2<user>');
+  s = s.replace(new RegExp(`(Users)([\\\\/]+)(?:${localUsers})\\b`, 'gi'), '$1$2<user>');
   if (s !== before) published.set(repoPath, Buffer.from(s, 'utf8'));
 }
 

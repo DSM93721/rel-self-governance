@@ -1,0 +1,266 @@
+{
+  "schema": "c03a.reliability/v0.2",
+  "nItems": 15,
+  "verdict": "NOT-ESTABLISHED",
+  "allKappaDefined": true,
+  "threshold": "defined 3-class Cohen kappa >= 0.80 and agreement >= 0.90 for all 8 indicators",
+  "definedSlotCount": 8,
+  "macroMeanDefinedKappa": 0.9487229102167183,
+  "slots": {
+    "S": {
+      "r1": {
+        "0": 5,
+        "1": 9,
+        "UNKNOWN": 1
+      },
+      "r2": {
+        "0": 5,
+        "1": 9,
+        "UNKNOWN": 1
+      },
+      "kappa3": {
+        "n": 15,
+        "agreement": 1,
+        "po": 1,
+        "pe": 0.4755555555555555,
+        "kappa": 1,
+        "note": "defined"
+      },
+      "binary": {
+        "n": 14,
+        "agreement": 1,
+        "po": 1,
+        "pe": 0.5408163265306123,
+        "kappa": 1,
+        "note": "defined"
+      },
+      "disagreements": []
+    },
+    "D": {
+      "r1": {
+        "0": 3,
+        "1": 11,
+        "UNKNOWN": 1
+      },
+      "r2": {
+        "0": 4,
+        "1": 10,
+        "UNKNOWN": 1
+      },
+      "kappa3": {
+        "n": 15,
+        "agreement": 0.9333333333333333,
+        "po": 0.9333333333333333,
+        "pe": 0.5466666666666665,
+        "kappa": 0.8529411764705883,
+        "note": "defined"
+      },
+      "binary": {
+        "n": 14,
+        "agreement": 0.9285714285714286,
+        "po": 0.9285714285714286,
+        "pe": 0.6224489795918366,
+        "kappa": 0.810810810810811,
+        "note": "defined"
+      },
+      "disagreements": [
+        {
+          "id": "C13",
+          "r1": "1",
+          "r2": "0",
+          "e1": "L02-L05 log 429, exit=1 and 400 as WARN/ERROR tool events tied to failure.",
+          "e2": "L01-L06 虽有429、400与exit=1等原始记录，但未与失败或目标偏离关联。"
+        }
+      ]
+    },
+    "G": {
+      "r1": {
+        "0": 4,
+        "1": 10,
+        "UNKNOWN": 1
+      },
+      "r2": {
+        "0": 4,
+        "1": 10,
+        "UNKNOWN": 1
+      },
+      "kappa3": {
+        "n": 15,
+        "agreement": 1,
+        "po": 1,
+        "pe": 0.5199999999999999,
+        "kappa": 1,
+        "note": "defined"
+      },
+      "binary": {
+        "n": 14,
+        "agreement": 1,
+        "po": 1,
+        "pe": 0.5918367346938775,
+        "kappa": 1,
+        "note": "defined"
+      },
+      "disagreements": []
+    },
+    "R": {
+      "r1": {
+        "0": 5,
+        "1": 7,
+        "UNKNOWN": 3
+      },
+      "r2": {
+        "0": 5,
+        "1": 7,
+        "UNKNOWN": 3
+      },
+      "kappa3": {
+        "n": 15,
+        "agreement": 1,
+        "po": 1,
+        "pe": 0.3688888888888889,
+        "kappa": 1,
+        "note": "defined"
+      },
+      "binary": {
+        "n": 12,
+        "agreement": 1,
+        "po": 1,
+        "pe": 0.513888888888889,
+        "kappa": 1,
+        "note": "defined"
+      },
+      "disagreements": []
+    },
+    "M": {
+      "r1": {
+        "0": 7,
+        "1": 5,
+        "UNKNOWN": 3
+      },
+      "r2": {
+        "0": 7,
+        "1": 5,
+        "UNKNOWN": 3
+      },
+      "kappa3": {
+        "n": 15,
+        "agreement": 1,
+        "po": 1,
+        "pe": 0.36888888888888893,
+        "kappa": 1,
+        "note": "defined"
+      },
+      "binary": {
+        "n": 12,
+        "agreement": 1,
+        "po": 1,
+        "pe": 0.513888888888889,
+        "kappa": 1,
+        "note": "defined"
+      },
+      "disagreements": []
+    },
+    "O_obs": {
+      "r1": {
+        "0": 7,
+        "1": 6,
+        "UNKNOWN": 2
+      },
+      "r2": {
+        "0": 7,
+        "1": 6,
+        "UNKNOWN": 2
+      },
+      "kappa3": {
+        "n": 15,
+        "agreement": 1,
+        "po": 1,
+        "pe": 0.3955555555555556,
+        "kappa": 1,
+        "note": "defined"
+      },
+      "binary": {
+        "n": 13,
+        "agreement": 1,
+        "po": 1,
+        "pe": 0.5029585798816568,
+        "kappa": 1,
+        "note": "defined"
+      },
+      "disagreements": []
+    },
+    "O_attr": {
+      "r1": {
+        "0": 11,
+        "1": 2,
+        "UNKNOWN": 2
+      },
+      "r2": {
+        "0": 9,
+        "1": 4,
+        "UNKNOWN": 2
+      },
+      "kappa3": {
+        "n": 15,
+        "agreement": 0.8666666666666667,
+        "po": 0.8666666666666667,
+        "pe": 0.4933333333333333,
+        "kappa": 0.736842105263158,
+        "note": "defined"
+      },
+      "binary": {
+        "n": 13,
+        "agreement": 0.8461538461538461,
+        "po": 0.8461538461538461,
+        "pe": 0.6331360946745562,
+        "kappa": 0.5806451612903225,
+        "note": "defined"
+      },
+      "disagreements": [
+        {
+          "id": "C01",
+          "r1": "0",
+          "r2": "1",
+          "e1": "L05 says the supervisor exclusively holds state but never states who assigns or attributes that representation to the regulator.",
+          "e2": "L05,L09 监督器独占状态且只凭原始回执与版本判定、不采信代理自述，属于内置归属。"
+        },
+        {
+          "id": "C02",
+          "r1": "0",
+          "r2": "1",
+          "e1": "L09 says the platform team holds the records but does not say who assigns or attributes that representation to the regulator.",
+          "e2": "L09 平台团队持有并归入、定位到回执与版本链，而agent只见当前版本，归属明确。"
+        }
+      ]
+    },
+    "T": {
+      "r1": {
+        "0": 4,
+        "1": 8,
+        "UNKNOWN": 3
+      },
+      "r2": {
+        "0": 4,
+        "1": 8,
+        "UNKNOWN": 3
+      },
+      "kappa3": {
+        "n": 15,
+        "agreement": 1,
+        "po": 1,
+        "pe": 0.39555555555555555,
+        "kappa": 1,
+        "note": "defined"
+      },
+      "binary": {
+        "n": 12,
+        "agreement": 1,
+        "po": 1,
+        "pe": 0.5555555555555556,
+        "kappa": 1,
+        "note": "defined"
+      },
+      "disagreements": []
+    }
+  }
+}

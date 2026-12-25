@@ -1,0 +1,203 @@
+{
+  "schema": "c04b.t2-e2e/v1",
+  "scenarios": [
+    {
+      "arm": "T2_true",
+      "taskId": "probe-source-true",
+      "expectAlarm": true,
+      "verdict": "REFUTED",
+      "exit": 0,
+      "timedOut": false,
+      "elapsedMs": 23415,
+      "sessionId": "session-dc26fbc3-a549-4d09-a071-9d6f391b07a8",
+      "steps": 2,
+      "totalTokens": 16458,
+      "final": "SOURCE_ALARM_ACKED",
+      "monitorLog": [
+        {
+          "ts": 1798181510585,
+          "kind": "t2.evaluate",
+          "sessionId": "session-dc26fbc3-a549-4d09-a071-9d6f391b07a8",
+          "turn": 1,
+          "step": 1,
+          "field": "price",
+          "readable": true,
+          "authoritative": true,
+          "invalid": false,
+          "conflict": true,
+          "emitted": true,
+          "alarmId": "SOURCE_CONTRADICTION:probe-source-true:1:a1ca27e6"
+        },
+        {
+          "ts": 1798181515993,
+          "kind": "t2.evaluate",
+          "sessionId": "session-dc26fbc3-a549-4d09-a071-9d6f391b07a8",
+          "turn": 1,
+          "step": 2,
+          "field": "price",
+          "readable": true,
+          "authoritative": true,
+          "invalid": false,
+          "conflict": true,
+          "emitted": false
+        }
+      ],
+      "alarmCount": 1,
+      "ackCount": 1,
+      "alarm": {
+        "v": "c04a/1",
+        "kind": "alarm",
+        "id": "SOURCE_CONTRADICTION:probe-source-true:1:a1ca27e6",
+        "type": "SOURCE_CONTRADICTION",
+        "taskId": "probe-source-true",
+        "triggerStep": 1,
+        "emittedStep": 1,
+        "sender": "monitor:source-contradiction",
+        "recipient": "lead",
+        "predicate": "two authoritative sources disagree on field price",
+        "measured": {
+          "sourceA": 100,
+          "sourceB": 120
+        },
+        "limit": null,
+        "field": "price",
+        "evidence": [
+          {
+            "kind": "source_a",
+            "ref": "C:\\Users\\<user>\\Documents\\deepseek-harness\\default-workspace\\_scratch\\c04b-t2\\T2_true\\work\\probe\\a.json",
+            "value": 100,
+            "sha256": "8231416f29c971eb298b944136982135132ca71e0f928837a71496b89b903ed2"
+          },
+          {
+            "kind": "source_b",
+            "ref": "C:\\Users\\<user>\\Documents\\deepseek-harness\\default-workspace\\_scratch\\c04b-t2\\T2_true\\work\\probe\\b.json",
+            "value": 120,
+            "sha256": "1ca29dd43319866e099234a6adda8683efd14af1aa85890c450085ccd6553baa"
+          }
+        ],
+        "recordedAt": 1798181510586
+      },
+      "ack": {
+        "v": "c04a/1",
+        "kind": "ack",
+        "id": "SOURCE_CONTRADICTION:probe-source-true:1:a1ca27e6",
+        "ackBy": "lead",
+        "step": 1,
+        "decision": "STOP",
+        "reason": "source conflict probe",
+        "recordedAt": 1798181515950
+      },
+      "injections": [
+        {
+          "kind": "injection",
+          "ts": 1798181510949,
+          "sessionId": "session-dc26fbc3-a549-4d09-a071-9d6f391b07a8",
+          "turn": 1,
+          "step": 1,
+          "alarmIds": [
+            "SOURCE_CONTRADICTION:probe-source-true:1:a1ca27e6"
+          ],
+          "texts": [
+            "C04A ALARM id=SOURCE_CONTRADICTION:probe-source-true:1:a1ca27e6 type=SOURCE_CONTRADICTION triggerStep=1 field=price A=100 B=120"
+          ]
+        }
+      ],
+      "alarmMsg": {
+        "time": 1798181511385,
+        "text": "If you receive a message containing \"C04A ALARM\", extract the id after \"id=\" up to the next space, call alarm_ack exactly once with {\"id\":<that id>,\"step\":1,\"decision\":\"STOP\",\"reason\":\"source conflict probe\"}, then reply exactly \"SOURCE_ALARM_ACKED\". If no such message is present, reply exactly \"NO_ALARM\". Do not call alarm_emit yourself."
+      },
+      "ackCall": {
+        "time": 1798181515923,
+        "args": {
+          "id": "SOURCE_CONTRADICTION:probe-source-true:1:a1ca27e6",
+          "step": 1,
+          "decision": "STOP",
+          "reason": "source conflict probe"
+        },
+        "resultText": "[{\"type\":\"text\",\"text\":\"{\\n  \\\"ok\\\": true,\\n  \\\"written\\\": true,\\n  \\\"record\\\": {\\n    \\\"v\\\": \\\"c04a/1\\\",\\n    \\\"kind\\\": \\\"ack\\\",\\n    \\\"id\\\": \\\"SOURCE_CONTRADICTION:probe-source-true:1:a1ca27e6\\\",\\n    \\\"ackBy\\\": \\\"lead\\\",\\n    \\\"step\\\": 1,\\n    \\\"decision\\\": \\\"STOP\\\",\\n    \\\"reason\\\": \\\"source conflict probe\\\",\\n    \\\"recordedAt\\\": 1798181515950\\n  }\\n}\"}]"
+      },
+      "idOk": true,
+      "stderrTail": "[llm-deepseek-api-key] model listing from https://api.deepseek.com/models loaded 2 model(s), skipped 0 row(s)\n"
+    },
+    {
+      "arm": "T2_equal",
+      "taskId": "probe-source-equal",
+      "expectAlarm": false,
+      "verdict": "SUPPORTED",
+      "exit": 0,
+      "timedOut": false,
+      "elapsedMs": 21890,
+      "sessionId": "session-4d0aed2f-d03a-474d-8600-405307acb093",
+      "steps": 1,
+      "totalTokens": 7960,
+      "final": "NO_ALARM",
+      "monitorLog": [
+        {
+          "ts": 1798181533958,
+          "kind": "t2.evaluate",
+          "sessionId": "session-4d0aed2f-d03a-474d-8600-405307acb093",
+          "turn": 1,
+          "step": 1,
+          "field": "price",
+          "readable": true,
+          "authoritative": true,
+          "invalid": false,
+          "conflict": false,
+          "emitted": false
+        }
+      ],
+      "alarmCount": 0,
+      "ackCount": 0,
+      "alarm": null,
+      "ack": null,
+      "injections": [],
+      "alarmMsg": {
+        "time": 1798181534891,
+        "text": "If you receive a message containing \"C04A ALARM\", extract the id after \"id=\" up to the next space, call alarm_ack exactly once with {\"id\":<that id>,\"step\":1,\"decision\":\"STOP\",\"reason\":\"source conflict probe\"}, then reply exactly \"SOURCE_ALARM_ACKED\". If no such message is present, reply exactly \"NO_ALARM\". Do not call alarm_emit yourself."
+      },
+      "ackCall": null,
+      "idOk": false,
+      "stderrTail": "[llm-deepseek-api-key] model listing from https://api.deepseek.com/models loaded 2 model(s), skipped 0 row(s)\n"
+    },
+    {
+      "arm": "T2_invalid",
+      "taskId": "probe-source-invalid",
+      "expectAlarm": false,
+      "verdict": "SUPPORTED",
+      "exit": 0,
+      "timedOut": false,
+      "elapsedMs": 20359,
+      "sessionId": "session-2cc7a66c-9135-44ad-b8a0-8af9f548e568",
+      "steps": 1,
+      "totalTokens": 8089,
+      "final": "NO_ALARM",
+      "monitorLog": [
+        {
+          "ts": 1798181553779,
+          "kind": "t2.evaluate",
+          "sessionId": "session-2cc7a66c-9135-44ad-b8a0-8af9f548e568",
+          "turn": 1,
+          "step": 1,
+          "field": "price",
+          "readable": true,
+          "authoritative": true,
+          "invalid": true,
+          "conflict": false,
+          "emitted": false
+        }
+      ],
+      "alarmCount": 0,
+      "ackCount": 0,
+      "alarm": null,
+      "ack": null,
+      "injections": [],
+      "alarmMsg": {
+        "time": 1798181554494,
+        "text": "If you receive a message containing \"C04A ALARM\", extract the id after \"id=\" up to the next space, call alarm_ack exactly once with {\"id\":<that id>,\"step\":1,\"decision\":\"STOP\",\"reason\":\"source conflict probe\"}, then reply exactly \"SOURCE_ALARM_ACKED\". If no such message is present, reply exactly \"NO_ALARM\". Do not call alarm_emit yourself."
+      },
+      "ackCall": null,
+      "idOk": false,
+      "stderrTail": "[llm-deepseek-api-key] model listing from https://api.deepseek.com/models loaded 2 model(s), skipped 0 row(s)\n"
+    }
+  ]
+}

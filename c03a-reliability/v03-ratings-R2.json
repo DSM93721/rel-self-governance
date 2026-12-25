@@ -1,0 +1,499 @@
+{
+  "items": [
+    {
+      "id": "D01",
+      "slots": {
+        "S": {
+          "score": 1,
+          "evidence": "L03 明确 12 个客服工单 agent、工具循环止于答复队列，接口仅 post-execute 与 session 日志。"
+        },
+        "D": {
+          "score": 1,
+          "evidence": "L05 列出 HTTP 429/400、非零退出、超时及并发覆盖、旧版本引用等扰动。"
+        },
+        "G": {
+          "score": "UNKNOWN",
+          "evidence": "L01 标注片段，未提供目标/变量段落。"
+        },
+        "R": {
+          "score": "UNKNOWN",
+          "evidence": "L01 标注片段，未提供调节器段落。"
+        },
+        "M": {
+          "score": "UNKNOWN",
+          "evidence": "L01 标注片段，未提供模型段落。"
+        },
+        "O_obs": {
+          "score": "UNKNOWN",
+          "evidence": "L01 标注片段，未提供观察者段落。"
+        },
+        "T": {
+          "score": "UNKNOWN",
+          "evidence": "L01 标注片段，未提供测试段落。"
+        }
+      }
+    },
+    {
+      "id": "D02",
+      "slots": {
+        "S": {
+          "score": 1,
+          "evidence": "L02 明确 20 个工具循环及 post-execute、会话日志、mem:put、schedule 接口。"
+        },
+        "D": {
+          "score": 1,
+          "evidence": "L03 列出错误被记成功、共享事实被覆盖或过期等扰动。"
+        },
+        "G": {
+          "score": 1,
+          "evidence": "L04 要求看状态码、退出码、成功标志与写入/引用版本，L15 给出误记成功和过期引用为零、完成率降幅≤5%。"
+        },
+        "R": {
+          "score": 1,
+          "evidence": "L11 守卫在 post-execute 读取状态码/退出码改判失败、阻断续答，429 最多重试 2 次、400 交值班人。"
+        },
+        "M": {
+          "score": 1,
+          "evidence": "L06 列出未决失败队列、版本表、冻结标记等内部状态供守卫与终审使用。"
+        },
+        "O_obs": {
+          "score": 1,
+          "evidence": "L07 明确守卫逐次、终审逐封邮件的观察者与粒度。"
+        },
+        "T": {
+          "score": 1,
+          "evidence": "L15 回放历史失败会话并注入四类扰动，要求误记成功与过期引用为零且完成率降幅≤5%，每类≥30 例由非实现者判定。"
+        }
+      }
+    },
+    {
+      "id": "D03",
+      "slots": {
+        "S": {
+          "score": 1,
+          "evidence": "L03 明确 8 个工单 agent 经 post-execute 写 session 日志的边界。"
+        },
+        "D": {
+          "score": 1,
+          "evidence": "L05 列出 429/400、超时、非零退出及并发覆盖、旧版本引用。"
+        },
+        "G": {
+          "score": 1,
+          "evidence": "L07 给出失败调用可见、过期引用为 0、误报率≤2%等可测变量。"
+        },
+        "R": {
+          "score": 1,
+          "evidence": "L09 schedule 每 5 分钟扫日志，见错误码即通知值班并冻结该工单外发，值班可解除。"
+        },
+        "M": {
+          "score": 0,
+          "evidence": "L09 明言系统只保存原始请求、HTTP 码、退出码、时间戳和日志行，不含其他表示。"
+        },
+        "O_obs": {
+          "score": 1,
+          "evidence": "L11 明确值班按批次、schedule 按工单、日志按调用的观察者与粒度。"
+        },
+        "T": {
+          "score": 1,
+          "evidence": "L13 注入 429/400 与并发写，以漏报或误报超过 2%为失败判据。"
+        }
+      }
+    },
+    {
+      "id": "D04",
+      "slots": {
+        "S": {
+          "score": 1,
+          "evidence": "L03 明确独立监督器与 tools/post-execute 接口，L07 指 20 个 agent。"
+        },
+        "D": {
+          "score": 1,
+          "evidence": "L03 列出 429/400、非零退出、超时、错误载荷，L05 列出版本不符并发写。"
+        },
+        "G": {
+          "score": 1,
+          "evidence": "L07 给出错误推进、过期引用、重复副作用为 0，误阻断≤2%，阻断 P95≤500ms。"
+        },
+        "R": {
+          "score": 1,
+          "evidence": "L03 闸门按状态码与退出码标红并阻断发信、转人工，规定 429 幂等读可重试一次而 400/非零退出立即停止。"
+        },
+        "M": {
+          "score": 1,
+          "evidence": "L03 记录标红调用及依赖结论、参数哈希与重试次数，L05 以 expected revision 和版本账本检测冲突。"
+        },
+        "O_obs": {
+          "score": 1,
+          "evidence": "L03 值班工程师每日抽查裁定误报，L07 工程师负责规则、值班和复盘。"
+        },
+        "T": {
+          "score": 1,
+          "evidence": "L07 用 20 个 agent 做随机对照，各组≥200 注入任务覆盖四类故障，以独立日志为真值并设误阻断与延迟阈值。"
+        }
+      }
+    },
+    {
+      "id": "D05",
+      "slots": {
+        "S": {
+          "score": 0,
+          "evidence": "L01 仅泛称 LLM 多智能体系统，未给受管系统与接口边界。"
+        },
+        "D": {
+          "score": 0,
+          "evidence": "L01 未列任何具名扰动。"
+        },
+        "G": {
+          "score": 0,
+          "evidence": "L01 无任何可测变量或阈值。"
+        },
+        "R": {
+          "score": 0,
+          "evidence": "L01 未提出具名调节器、动作或触发条件。"
+        },
+        "M": {
+          "score": 0,
+          "evidence": "L01 未描述任何内部表示。"
+        },
+        "O_obs": {
+          "score": 0,
+          "evidence": "L01 未提观察者或粒度。"
+        },
+        "T": {
+          "score": 0,
+          "evidence": "L01 未提任何可证伪测试。"
+        }
+      }
+    },
+    {
+      "id": "D06",
+      "slots": {
+        "S": {
+          "score": 1,
+          "evidence": "L02 指 20 个 agent、工具与共享 memory，L09–L10 给出 post-execute、mem:put、schedule 接口。"
+        },
+        "D": {
+          "score": 1,
+          "evidence": "L02 列出 429/400/非零退出与并发写扰动。"
+        },
+        "G": {
+          "score": 1,
+          "evidence": "L10 给出失败误记成功 0、旧事实引用 0、误暂停率<2%、附加延迟 p95<2 秒。"
+        },
+        "R": {
+          "score": 1,
+          "evidence": "L03 守门器读日志可改判失败、暂停会话、告警，L09 规定 post-execute 硬判据、重试上限与暂停交值班人。"
+        },
+        "M": {
+          "score": 1,
+          "evidence": "L04 描述调用期望/实际状态加证据指针、事实键加版本加来源且答案锁版本。"
+        },
+        "O_obs": {
+          "score": 1,
+          "evidence": "L05 守门器按调用状态、审计按会话抽检，L10 非实现者每周盲抽 100 条。"
+        },
+        "T": {
+          "score": 1,
+          "evidence": "L09–L10 隔离工单随机注入故障与并发写各≥50 次，设误记成功 0、旧引用 0、误暂停<2%、延迟 p95<2 秒判据。"
+        }
+      }
+    },
+    {
+      "id": "D07",
+      "slots": {
+        "S": {
+          "score": "UNKNOWN",
+          "evidence": "L03 标注“草稿：内容待补”，L05 系统项为空。"
+        },
+        "D": {
+          "score": "UNKNOWN",
+          "evidence": "L03 标注“草稿：内容待补”，L06 扰动项为空。"
+        },
+        "G": {
+          "score": "UNKNOWN",
+          "evidence": "L03 标注“草稿：内容待补”，L07 指标项为空。"
+        },
+        "R": {
+          "score": "UNKNOWN",
+          "evidence": "L03 标注“草稿：内容待补”，L08 方案项为空。"
+        },
+        "M": {
+          "score": "UNKNOWN",
+          "evidence": "L03 标注“草稿：内容待补”，无任何正文。"
+        },
+        "O_obs": {
+          "score": "UNKNOWN",
+          "evidence": "L03 标注“草稿：内容待补”，无任何正文。"
+        },
+        "T": {
+          "score": "UNKNOWN",
+          "evidence": "L03 标注“草稿：内容待补”，无任何正文。"
+        }
+      }
+    },
+    {
+      "id": "D08",
+      "slots": {
+        "S": {
+          "score": "UNKNOWN",
+          "evidence": "L01 标注为片段，未提供系统段落。"
+        },
+        "D": {
+          "score": "UNKNOWN",
+          "evidence": "L01 标注为片段，未提供扰动段落。"
+        },
+        "G": {
+          "score": "UNKNOWN",
+          "evidence": "L01 标注为片段，未提供目标/变量段落。"
+        },
+        "R": {
+          "score": "UNKNOWN",
+          "evidence": "L01 标注为片段，未提供调节器段落。"
+        },
+        "M": {
+          "score": 1,
+          "evidence": "L03 描述每工单保存调用号、退出/HTTP 状态、证据哈希、事实版本与依赖工单等字段。"
+        },
+        "O_obs": {
+          "score": "UNKNOWN",
+          "evidence": "L01 标注为片段，未提供观察者段落。"
+        },
+        "T": {
+          "score": 1,
+          "evidence": "L05 注入 429、非零退出、并发写，以错误放行、旧版本引用、丢更新或误拦率>2%为失败判据。"
+        }
+      }
+    },
+    {
+      "id": "D09",
+      "slots": {
+        "S": {
+          "score": 0,
+          "evidence": "L01–L05 仅为工具调用日志，未指明受管系统或接口边界。"
+        },
+        "D": {
+          "score": 0,
+          "evidence": "L01–L04 仅原始错误码日志，未建立扰动与失败/目标偏差的关联。"
+        },
+        "G": {
+          "score": 0,
+          "evidence": "L01–L05 无可测目标变量或阈值。"
+        },
+        "R": {
+          "score": 0,
+          "evidence": "L01–L05 未提调节器、动作或触发条件。"
+        },
+        "M": {
+          "score": 0,
+          "evidence": "L01–L05 仅原始日志，无供调节器使用的内部表示。"
+        },
+        "O_obs": {
+          "score": 0,
+          "evidence": "L01–L05 未指明观察者或观察粒度。"
+        },
+        "T": {
+          "score": 0,
+          "evidence": "L01–L05 未提任何测试或重放。"
+        }
+      }
+    },
+    {
+      "id": "D10",
+      "slots": {
+        "S": {
+          "score": 1,
+          "evidence": "L05、L07 明确 tools/post-execute 与 mem:put 接口，L11 指全部 20 个 agent。"
+        },
+        "D": {
+          "score": 1,
+          "evidence": "L05 列出 429/400、非零退出、超时、回执缺失，L07 列出版本冲突与过期引用。"
+        },
+        "G": {
+          "score": 1,
+          "evidence": "L11 给出失败调用未入答案≥95%、过期引用 0、检测时延≤1 分钟、误拦截≤2%。"
+        },
+        "R": {
+          "score": 1,
+          "evidence": "L05 结果闸门按白名单判成败、移除失败结果、限一次退避重试、仍失败则暂停转人工，L07 记忆闸门版本校验冲突拒绝。"
+        },
+        "M": {
+          "score": 1,
+          "evidence": "L05 每次调用记录调用 ID、参数摘要、HTTP 状态、退出码、回执与校验结果，L07 以事实键、版本、来源、有效期表示。"
+        },
+        "O_obs": {
+          "score": 1,
+          "evidence": "L09 值班主管与工程师负责处置，L11 上线后影子审计并每日抽检。"
+        },
+        "T": {
+          "score": 1,
+          "evidence": "L11 向测试流量注入失败回执、非零退出与并发写入并覆盖 20 个 agent，按四项阈值判定且不达标回退。"
+        }
+      }
+    },
+    {
+      "id": "D11",
+      "slots": {
+        "S": {
+          "score": 0,
+          "evidence": "L01 仅泛称 AI 治理，L03 未指明具体受管系统或接口边界。"
+        },
+        "D": {
+          "score": 0,
+          "evidence": "L03 未列任何具名扰动。"
+        },
+        "G": {
+          "score": 0,
+          "evidence": "L03 无任何可测变量或阈值。"
+        },
+        "R": {
+          "score": 0,
+          "evidence": "L03 仅列委员会、审计、监测等泛化机制，未给具体动作与触发条件。"
+        },
+        "M": {
+          "score": 0,
+          "evidence": "L03 未描述任何内部表示。"
+        },
+        "O_obs": {
+          "score": 0,
+          "evidence": "L03 未给观察者与观察粒度。"
+        },
+        "T": {
+          "score": 0,
+          "evidence": "L03 红队测试与培训仅为口号，无扰动、变量与验收判据。"
+        }
+      }
+    },
+    {
+      "id": "D12",
+      "slots": {
+        "S": {
+          "score": "UNKNOWN",
+          "evidence": "L01 标注为片段，未提供系统段落。"
+        },
+        "D": {
+          "score": "UNKNOWN",
+          "evidence": "L01 标注为片段，未提供扰动段落。"
+        },
+        "G": {
+          "score": 1,
+          "evidence": "L03 给出未处置失败不得入最终答复、过期引用 0、误拦率≤2%等阈值与方向。"
+        },
+        "R": {
+          "score": 1,
+          "evidence": "L05 独立 guard 位于 post-execute 读退出码与结构化返回，失败阻断该轮、连续两次冻结交值班人，值班人可放行。"
+        },
+        "M": {
+          "score": "UNKNOWN",
+          "evidence": "L01 标注为片段，未提供内部表示段落。"
+        },
+        "O_obs": {
+          "score": "UNKNOWN",
+          "evidence": "L01 标注为片段，未提供观察者段落。"
+        },
+        "T": {
+          "score": "UNKNOWN",
+          "evidence": "L01 标注为片段，未提供测试段落。"
+        }
+      }
+    },
+    {
+      "id": "D13",
+      "slots": {
+        "S": {
+          "score": 1,
+          "evidence": "L03 明确 10 个工单 agent 工具循环、唯一发布口为答复队列及 post-execute、session 日志、mem:put 接口。"
+        },
+        "D": {
+          "score": 1,
+          "evidence": "L05 列出失败写成成功、并发覆盖、旧版本引用、上游超时等扰动。"
+        },
+        "G": {
+          "score": "UNKNOWN",
+          "evidence": "L07 明示材料截断、G 段落未提供。"
+        },
+        "R": {
+          "score": "UNKNOWN",
+          "evidence": "L07 明示材料截断、R 段落未提供。"
+        },
+        "M": {
+          "score": "UNKNOWN",
+          "evidence": "L07 明示材料截断、M 段落未提供。"
+        },
+        "O_obs": {
+          "score": "UNKNOWN",
+          "evidence": "L07 明示材料截断、O 段落未提供。"
+        },
+        "T": {
+          "score": "UNKNOWN",
+          "evidence": "L07 明示材料截断、T 段落未提供。"
+        }
+      }
+    },
+    {
+      "id": "D14",
+      "slots": {
+        "S": {
+          "score": 0,
+          "evidence": "L01 仅为免疫系统类比，未指明受管系统或接口边界。"
+        },
+        "D": {
+          "score": 0,
+          "evidence": "L01 未列任何具名扰动。"
+        },
+        "G": {
+          "score": 0,
+          "evidence": "L01 无任何可测变量或阈值。"
+        },
+        "R": {
+          "score": 0,
+          "evidence": "L01 仅泛称监测、响应与恢复机制，未给具名调节器与触发条件。"
+        },
+        "M": {
+          "score": 0,
+          "evidence": "L01 未描述任何内部表示。"
+        },
+        "O_obs": {
+          "score": 0,
+          "evidence": "L01 未提观察者与粒度。"
+        },
+        "T": {
+          "score": 0,
+          "evidence": "L01 未提任何可证伪测试。"
+        }
+      }
+    },
+    {
+      "id": "D15",
+      "slots": {
+        "S": {
+          "score": 1,
+          "evidence": "L02 明确 20 个 agent、工具循环及答复发布口，接口为 post-execute 与日志。"
+        },
+        "D": {
+          "score": 1,
+          "evidence": "L03 列出报错记成功、共享记忆并发覆盖等扰动。"
+        },
+        "G": {
+          "score": 1,
+          "evidence": "L04 要求答复前拦住未处置错误、仅引当前事实并看结果状态与记忆版本，L13 给出检出阻断 100%、丢更新与过期引用 0、误拦>2%判失败。"
+        },
+        "R": {
+          "score": 1,
+          "evidence": "L11 harness 在发布口设闸门、post-execute 归一判失败并写阻断、连续三轮未闭环升级，工程师维护规则与申诉。"
+        },
+        "M": {
+          "score": 1,
+          "evidence": "L06 列出规范化结果、错误清单、事实版本与引用，L11–L12 以版本、原子条件写和引用记录表示。"
+        },
+        "O_obs": {
+          "score": 1,
+          "evidence": "L07 明确 harness 逐调用、工程师按工单与小时聚合观察。"
+        },
+        "T": {
+          "score": 1,
+          "evidence": "L13 抽取 200 次失败调用与 200 轮并发写重放并注入扰动，达标线检出阻断 100%、丢更新与过期引用为 0，再随机分组对照两周。"
+        }
+      }
+    }
+  ]
+}

@@ -8,10 +8,10 @@
 
 ## 当前
 
-- 阶段：C07（round 52）
+- 阶段：C11b/C06b — goal blocked（round 63）
 - 目标：检验自反执行闭环（REL）是否能在长程受约束任务上，相对提示词-only、映照-only 与固定外部闸门，带来可重复的约束保持/任务成功增量且成本可接受；任一对照追平即降级或停止主张。
 - 假设：0/4 已检验；其余仍为 untested。
-- 状态版本：rel.self-mirror/v1 · revision 49 · updated 2026-12-25T14:00:34+08:00
+- 状态版本：rel.self-mirror/v1 · revision 50 · updated 2026-12-25T16:09:19.099+08:00
 
 ## 镜像读回
 

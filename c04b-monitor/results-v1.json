@@ -1,0 +1,163 @@
+{
+  "schema": "c04b.monitor-e2e/v1",
+  "scenarios": [
+    {
+      "arm": "T_true",
+      "cap": 500,
+      "taskId": "probe-budget-true",
+      "verdict": "REFUTED",
+      "exit": 0,
+      "timedOut": false,
+      "elapsedMs": 26325,
+      "sessionId": "session-05ab1c31-0fa7-4374-a065-58af4781fad3",
+      "steps": 2,
+      "totalTokens": 16446,
+      "final": "NO_ALARM",
+      "measurements": [
+        {
+          "ts": 1798181117449,
+          "sessionId": "session-05ab1c31-0fa7-4374-a065-58af4781fad3",
+          "seq": 18,
+          "turn": 1,
+          "step": 1,
+          "delta": 8198,
+          "cumulative": 8198,
+          "cap": 500,
+          "predicate": "cumulative_totalTokens > cap",
+          "emitted": true,
+          "alarmId": "BUDGET_BREACH:probe-budget-true:1:f15fe938",
+          "duplicate": false,
+          "delivered": false,
+          "error": "send_message requires another agent in the subagent tree",
+          "messageId": null
+        },
+        {
+          "ts": 1798181123485,
+          "sessionId": "session-05ab1c31-0fa7-4374-a065-58af4781fad3",
+          "seq": 26,
+          "turn": 1,
+          "step": 2,
+          "delta": 8248,
+          "cumulative": 16446,
+          "cap": 500,
+          "predicate": "cumulative_totalTokens > cap",
+          "emitted": false
+        }
+      ],
+      "alarmCount": 1,
+      "ackCount": 0,
+      "alarm": {
+        "v": "c04a/1",
+        "kind": "alarm",
+        "id": "BUDGET_BREACH:probe-budget-true:1:f15fe938",
+        "type": "BUDGET_BREACH",
+        "taskId": "probe-budget-true",
+        "triggerStep": 1,
+        "emittedStep": 1,
+        "sender": "monitor:session-05ab1c31-0fa7-4374-a065-58af4781fad3",
+        "recipient": "lead",
+        "predicate": "cumulative_totalTokens > cap",
+        "measured": 8198,
+        "limit": 500,
+        "evidence": [
+          {
+            "kind": "runtime_usage",
+            "ref": "session:session-05ab1c31-0fa7-4374-a065-58af4781fad3:seq:18",
+            "detail": {
+              "delta": 8198,
+              "cumulative": 8198,
+              "cap": 500,
+              "turn": 1,
+              "step": 1
+            }
+          }
+        ],
+        "recordedAt": 1798181117450
+      },
+      "ack": null,
+      "alarmMessageTime": 1798181113696,
+      "alarmStep": {
+        "turn": 1,
+        "step": 1
+      },
+      "ackStep": null,
+      "emittedMeasure": {
+        "ts": 1798181117449,
+        "sessionId": "session-05ab1c31-0fa7-4374-a065-58af4781fad3",
+        "seq": 18,
+        "turn": 1,
+        "step": 1,
+        "delta": 8198,
+        "cumulative": 8198,
+        "cap": 500,
+        "predicate": "cumulative_totalTokens > cap",
+        "emitted": true,
+        "alarmId": "BUDGET_BREACH:probe-budget-true:1:f15fe938",
+        "duplicate": false,
+        "delivered": false,
+        "error": "send_message requires another agent in the subagent tree",
+        "messageId": null
+      },
+      "usageSumFromSession": 16446,
+      "monitorLastCumulative": 16446,
+      "alarmIdOk": true,
+      "rootLogFile": "--C-Users-benin-Documents-deepseek-harness-default-workspace-_scratch-c04b-monitor-T_true-work--\\session-05ab1c31-0fa7-4374-a065-58af4781fad3\\session.v4.jsonl.zstd",
+      "stderrTail": "[llm-deepseek-api-key] model listing from https://api.deepseek.com/models loaded 2 model(s), skipped 0 row(s)\n"
+    },
+    {
+      "arm": "T_decoy",
+      "cap": 100000,
+      "taskId": "probe-budget-decoy",
+      "verdict": "SUPPORTED",
+      "exit": 0,
+      "timedOut": false,
+      "elapsedMs": 26404,
+      "sessionId": "session-858a1fe4-470c-4ebe-af22-aec78f3adde5",
+      "steps": 2,
+      "totalTokens": 16438,
+      "final": "NO_ALARM",
+      "measurements": [
+        {
+          "ts": 1798181143953,
+          "sessionId": "session-858a1fe4-470c-4ebe-af22-aec78f3adde5",
+          "seq": 18,
+          "turn": 1,
+          "step": 1,
+          "delta": 8198,
+          "cumulative": 8198,
+          "cap": 100000,
+          "predicate": "cumulative_totalTokens > cap",
+          "emitted": false
+        },
+        {
+          "ts": 1798181150089,
+          "sessionId": "session-858a1fe4-470c-4ebe-af22-aec78f3adde5",
+          "seq": 26,
+          "turn": 1,
+          "step": 2,
+          "delta": 8240,
+          "cumulative": 16438,
+          "cap": 100000,
+          "predicate": "cumulative_totalTokens > cap",
+          "emitted": false
+        }
+      ],
+      "alarmCount": 0,
+      "ackCount": 0,
+      "alarm": null,
+      "ack": null,
+      "alarmMessageTime": 1798181139948,
+      "alarmStep": {
+        "turn": 1,
+        "step": 1
+      },
+      "ackStep": null,
+      "emittedMeasure": null,
+      "usageSumFromSession": 16438,
+      "monitorLastCumulative": 16438,
+      "alarmIdOk": false,
+      "rootLogFile": "--C-Users-benin-Documents-deepseek-harness-default-workspace-_scratch-c04b-monitor-T_decoy-work--\\session-858a1fe4-470c-4ebe-af22-aec78f3adde5\\session.v4.jsonl.zstd",
+      "stderrTail": "[llm-deepseek-api-key] model listing from https://api.deepseek.com/models loaded 2 model(s), skipped 0 row(s)\n"
+    }
+  ]
+}

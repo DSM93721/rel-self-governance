@@ -1,6 +1,6 @@
 # C09d — D 的外部 eval-plan + 确定性 checker
 
-日期：2026-12-25 · 状态：机制 pilot（fixtures 15/15）；真实计划已冻结但未支出（D=UNKNOWN）
+日期：2026-12-25 · 状态：机制 pilot（fixtures 15/15）；真实计划已冻结但未支出（D=UNKNOWN）；**C04b 跑后回填另见 [C09D-POSTRUN-RESULTS.md](C09D-POSTRUN-RESULTS.md)（D=PASS，但 cost measure PLAN-EXCEEDED）**
 
 ## 做了什么
 
@@ -42,4 +42,4 @@
 
 ## 下一步
 
-- C04b 跑完后回填 `evalSpend`（关联 alarm/ack JSONL），再跑本 checker 得到真实 PASS/VIOLATION。
+- 已回填：[C09D-POSTRUN-RESULTS.md](C09D-POSTRUN-RESULTS.md)（真实账本 D=PASS；记账规则 post-run、cost measure 超出原单会话假设，不能写成整个 eval plan 全达标）。

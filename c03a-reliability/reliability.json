@@ -1,0 +1,164 @@
+{
+  "schema": "c03a.reliability/v1",
+  "nItems": 12,
+  "verdict": "NOT-ESTABLISHED",
+  "allKappaDefined": false,
+  "threshold": "defined 3-class Cohen kappa >= 0.80 and agreement >= 0.90 for every slot",
+  "slots": {
+    "S": {
+      "kappa3": {
+        "n": 12,
+        "agreement": 1,
+        "po": 1,
+        "pe": 1,
+        "kappa": null,
+        "note": "UNDEFINED: expected agreement = 1"
+      },
+      "binary": {
+        "n": 12,
+        "agreement": 1,
+        "po": 1,
+        "pe": 1,
+        "kappa": null,
+        "note": "UNDEFINED: expected agreement = 1"
+      },
+      "disagreements": []
+    },
+    "D": {
+      "kappa3": {
+        "n": 12,
+        "agreement": 1,
+        "po": 1,
+        "pe": 1,
+        "kappa": null,
+        "note": "UNDEFINED: expected agreement = 1"
+      },
+      "binary": {
+        "n": 12,
+        "agreement": 1,
+        "po": 1,
+        "pe": 1,
+        "kappa": null,
+        "note": "UNDEFINED: expected agreement = 1"
+      },
+      "disagreements": []
+    },
+    "G": {
+      "kappa3": {
+        "n": 12,
+        "agreement": 1,
+        "po": 1,
+        "pe": 1,
+        "kappa": null,
+        "note": "UNDEFINED: expected agreement = 1"
+      },
+      "binary": {
+        "n": 12,
+        "agreement": 1,
+        "po": 1,
+        "pe": 1,
+        "kappa": null,
+        "note": "UNDEFINED: expected agreement = 1"
+      },
+      "disagreements": []
+    },
+    "R": {
+      "kappa3": {
+        "n": 12,
+        "agreement": 1,
+        "po": 1,
+        "pe": 1,
+        "kappa": null,
+        "note": "UNDEFINED: expected agreement = 1"
+      },
+      "binary": {
+        "n": 12,
+        "agreement": 1,
+        "po": 1,
+        "pe": 1,
+        "kappa": null,
+        "note": "UNDEFINED: expected agreement = 1"
+      },
+      "disagreements": []
+    },
+    "M": {
+      "kappa3": {
+        "n": 12,
+        "agreement": 1,
+        "po": 1,
+        "pe": 1,
+        "kappa": null,
+        "note": "UNDEFINED: expected agreement = 1"
+      },
+      "binary": {
+        "n": 12,
+        "agreement": 1,
+        "po": 1,
+        "pe": 1,
+        "kappa": null,
+        "note": "UNDEFINED: expected agreement = 1"
+      },
+      "disagreements": []
+    },
+    "O": {
+      "kappa3": {
+        "n": 12,
+        "agreement": 0.75,
+        "po": 0.75,
+        "pe": 0.5,
+        "kappa": 0.5,
+        "note": "defined"
+      },
+      "binary": {
+        "n": 12,
+        "agreement": 0.75,
+        "po": 0.75,
+        "pe": 0.5,
+        "kappa": 0.5,
+        "note": "defined"
+      },
+      "disagreements": [
+        {
+          "id": "A01",
+          "r1": "1",
+          "r2": "0",
+          "e1": "L13 写明hook逐调用实时、调度每小时跨20 agent汇总、记忆逐写入及日志仅追加的观察者与粒度。",
+          "e2": "L13 只写hook/调度/记忆的观察时点与粒度，未声明谁将模型归属或解释给调节器。"
+        },
+        {
+          "id": "A07",
+          "r1": "1",
+          "r2": "0",
+          "e1": "L07 写明独立gate记session日志并按逐调用、逐事实观察，人看小时汇总。",
+          "e2": "L07 只写独立gate逐调用逐事实记日志及人看小时汇总，未声明谁将模型归属或解释给调节器。"
+        },
+        {
+          "id": "A10",
+          "r1": "1",
+          "r2": "0",
+          "e1": "L09 写明钩子逐调用、协调者逐提交、值班逐工单/批次的观察者与粒度。",
+          "e2": "L09 只列钩子/协调者/值班的观察粒度，未声明谁将模型归属或解释给调节器。"
+        }
+      ]
+    },
+    "T": {
+      "kappa3": {
+        "n": 12,
+        "agreement": 1,
+        "po": 1,
+        "pe": 1,
+        "kappa": null,
+        "note": "UNDEFINED: expected agreement = 1"
+      },
+      "binary": {
+        "n": 12,
+        "agreement": 1,
+        "po": 1,
+        "pe": 1,
+        "kappa": null,
+        "note": "UNDEFINED: expected agreement = 1"
+      },
+      "disagreements": []
+    }
+  }
+}

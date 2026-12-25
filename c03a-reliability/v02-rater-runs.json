@@ -1,0 +1,30 @@
+[
+  {
+    "rater": "R1",
+    "attempt": 1,
+    "id": "R1-attempt1",
+    "sessionId": "session-08640f6d-2019-40df-abfa-eac3ed4014c1",
+    "exit": 0,
+    "timedOut": false,
+    "elapsedMs": 116346,
+    "steps": 1,
+    "totalTokens": 35917,
+    "finalChars": 15540,
+    "valid": true,
+    "error": null
+  },
+  {
+    "rater": "R2",
+    "attempt": 1,
+    "id": "R2-attempt1",
+    "sessionId": "session-d2d93722-46f3-4d32-a3fe-2718967f5871",
+    "exit": 0,
+    "timedOut": false,
+    "elapsedMs": 111466,
+    "steps": 1,
+    "totalTokens": 37270,
+    "finalChars": 8754,
+    "valid": true,
+    "error": null
+  }
+]

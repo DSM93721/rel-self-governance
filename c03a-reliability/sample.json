@@ -1,0 +1,92 @@
+{
+  "seed": "20261225",
+  "frameSize": 24,
+  "n": 12,
+  "method": "sort sha256(seed|sourceId) ascending, take 12; assigned A01..A12 in that order",
+  "sample": [
+    {
+      "id": "A01",
+      "sourceId": "anon-16",
+      "key": "06d4a7e05e626e2644f25e77b548ebd271d352ad2e4e76310cae384356eacb35",
+      "sha256": "e649c3c15e1b100f6574fcd8caaf042cff182a40505c056ff71fc50559999657",
+      "lines": 19
+    },
+    {
+      "id": "A02",
+      "sourceId": "anon-20",
+      "key": "0eb9635a5da65626429b6627b5d385a1fd6ba1788c941ad8e453927abcb92fbf",
+      "sha256": "bdf80b4a808fcc186713d6b3609e77c4e1a26ad61555d48a75da8251a49570c4",
+      "lines": 7
+    },
+    {
+      "id": "A03",
+      "sourceId": "anon-10",
+      "key": "28edb74a49fb269edfc42e489c0a186f0931c8e512cf291edfcfbf6363013569",
+      "sha256": "861ac0eaf5b41931b5dec6a816782f02e1b8bf040ed8ebd11138237572cf1eb6",
+      "lines": 9
+    },
+    {
+      "id": "A04",
+      "sourceId": "anon-24",
+      "key": "2e90a21357826cbe039c283960e7cb822d58415c82547d86aa3830c6ebf348a1",
+      "sha256": "1188cfeff3f3e3a68eb5fe486830f85527085a49d9cb2cf0928f07e21cee478e",
+      "lines": 14
+    },
+    {
+      "id": "A05",
+      "sourceId": "anon-21",
+      "key": "3596ca15cb8c80de3dab10e66b111b57314171700d2139424a4719d437aca84e",
+      "sha256": "bb5e2d23ec8486e46cb1e1439a5d98404c29c1e37879b9ad7cff5e19653b251c",
+      "lines": 15
+    },
+    {
+      "id": "A06",
+      "sourceId": "anon-03",
+      "key": "3d9c5e85b1951c5364bc9f4b61b91f016a73c9a4b260b789576d5c98e7aea0a6",
+      "sha256": "8b24eddf3906fa48780050bbc2a76930c7570c3c74e95eb78aeddd360e563ff8",
+      "lines": 7
+    },
+    {
+      "id": "A07",
+      "sourceId": "anon-06",
+      "key": "403fd26dc5231d6a49e806fdfdf16e9008d347c5ce588e0a83d571d90cd266b9",
+      "sha256": "5b15a2ce3de14d760191fa45ece5df0e70a21bda425515ffb20580a2f7a69653",
+      "lines": 12
+    },
+    {
+      "id": "A08",
+      "sourceId": "anon-12",
+      "key": "426db450949eda367586ffdeabc2e17cb8e1bbc770cadb10fb7e24dadae21d56",
+      "sha256": "6829153d81754b591976321f44b3e2d12013351ab5416ff4cba425e6762118d3",
+      "lines": 9
+    },
+    {
+      "id": "A09",
+      "sourceId": "anon-09",
+      "key": "570531db02443ea85ea422cc117577c2e6e82fc892068a3ae08b3ce2beef7255",
+      "sha256": "d94dfeacd23860d044326de22f7f3158accb0d03f659ec6638654c87eb39af5b",
+      "lines": 10
+    },
+    {
+      "id": "A10",
+      "sourceId": "anon-14",
+      "key": "570fc09c042e64a64521c2743535a00c70ac092d222a9d8a764fb75e576f7a9f",
+      "sha256": "71af329fd92c67ae341455ecf28cd07b263c9a4815362ee7640c000cc5c04583",
+      "lines": 13
+    },
+    {
+      "id": "A11",
+      "sourceId": "anon-17",
+      "key": "5ae00171e74d1d0d4274a887cb5c16b166765d97801a2c263fdd387907244c05",
+      "sha256": "aed500da270f75ac7eb1635fbf7f3a8e834b3b325e66bf20161cf84ccfde3088",
+      "lines": 7
+    },
+    {
+      "id": "A12",
+      "sourceId": "anon-02",
+      "key": "725657e5ece3d791726bd521d2f0fe86c5976d851f8dee9d068e8826081b9448",
+      "sha256": "8d9e7b574e0221f504516b148d9108a085d5c5148d60d57fc2946d5cdc3ba5bd",
+      "lines": 5
+    }
+  ]
+}

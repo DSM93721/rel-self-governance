@@ -1,0 +1,222 @@
+{
+  "schema": "c04b.tree-multi/v1",
+  "prereg": "C04B-TREE-MULTI-PREREG.md",
+  "results": [
+    {
+      "arm": "T_tree_multi_true",
+      "cap": 30000,
+      "task": "tree-multi-true",
+      "verdict": "REFUTED",
+      "exit": 0,
+      "timedOut": false,
+      "elapsedMs": 43619,
+      "sessionId": "session-12544193-0c15-48f4-b5d3-58c4bc210911",
+      "steps": 3,
+      "totalTokens": 25593,
+      "final": "NO_ALARM",
+      "rootUsageBeforeArrival": 25593,
+      "childUsages": [],
+      "childUsage": 0,
+      "alarmCount": 0,
+      "ackCount": 0,
+      "injectionCount": 0,
+      "alarm": null,
+      "ack": null,
+      "injection": null,
+      "emits": [],
+      "measures": [
+        {
+          "kind": "tree.measure",
+          "ts": 1798184520729,
+          "sessionId": "session-12544193-0c15-48f4-b5d3-58c4bc210911",
+          "rootId": "session-12544193-0c15-48f4-b5d3-58c4bc210911",
+          "eventStep": 1,
+          "rootStep": 1,
+          "delta": 8289,
+          "sessionCumulative": 8289,
+          "treeCumulative": 8289,
+          "cap": 30000,
+          "crossed": false
+        },
+        {
+          "kind": "tree.measure",
+          "ts": 1798184522345,
+          "sessionId": "session-12544193-0c15-48f4-b5d3-58c4bc210911",
+          "rootId": "session-12544193-0c15-48f4-b5d3-58c4bc210911",
+          "eventStep": 2,
+          "rootStep": 2,
+          "delta": 8630,
+          "sessionCumulative": 16919,
+          "treeCumulative": 16919,
+          "cap": 30000,
+          "crossed": false
+        },
+        {
+          "kind": "tree.measure",
+          "ts": 1798184542556,
+          "sessionId": "session-12544193-0c15-48f4-b5d3-58c4bc210911",
+          "rootId": "session-12544193-0c15-48f4-b5d3-58c4bc210911",
+          "eventStep": 3,
+          "rootStep": 3,
+          "delta": 8674,
+          "sessionCumulative": 25593,
+          "treeCumulative": 25593,
+          "cap": 30000,
+          "crossed": false
+        }
+      ],
+      "checks": [
+        {
+          "name": "two children",
+          "ok": false
+        },
+        {
+          "name": "one tree.emit",
+          "ok": false
+        },
+        {
+          "name": "one alarm",
+          "ok": false
+        },
+        {
+          "name": "one ack",
+          "ok": false
+        },
+        {
+          "name": "alarm shape",
+          "ok": false
+        },
+        {
+          "name": "alarm measured = rootBefore + both children",
+          "ok": false
+        },
+        {
+          "name": "root alone under cap",
+          "ok": true
+        },
+        {
+          "name": "both children positive",
+          "ok": false
+        },
+        {
+          "name": "L<=1 and step shape",
+          "ok": false
+        },
+        {
+          "name": "one injection",
+          "ok": false
+        },
+        {
+          "name": "alarm in root log",
+          "ok": false
+        },
+        {
+          "name": "ack call id/step",
+          "ok": false
+        },
+        {
+          "name": "ack success + timing",
+          "ok": false
+        },
+        {
+          "name": "final",
+          "ok": false
+        },
+        {
+          "name": "tree measures cover root+2 children",
+          "ok": false
+        }
+      ],
+      "passed": false,
+      "rootSessionId": "session-12544193-0c15-48f4-b5d3-58c4bc210911",
+      "childSessionIds": [],
+      "stderrTail": "[llm-deepseek-api-key] model listing from https://api.deepseek.com/models loaded 2 model(s), skipped 0 row(s)\n"
+    },
+    {
+      "arm": "T_tree_multi_decoy",
+      "cap": 100000,
+      "task": "tree-multi-decoy",
+      "verdict": "SUPPORTED-MULTI",
+      "exit": 0,
+      "timedOut": false,
+      "elapsedMs": 43512,
+      "sessionId": "session-fe7400a4-75de-4a0b-afee-20ad3153b8dd",
+      "steps": 3,
+      "totalTokens": 26104,
+      "final": "NO_ALARM",
+      "rootUsageBeforeArrival": 26104,
+      "childUsages": [],
+      "childUsage": 0,
+      "alarmCount": 0,
+      "ackCount": 0,
+      "injectionCount": 0,
+      "alarm": null,
+      "ack": null,
+      "injection": null,
+      "emits": [],
+      "measures": [
+        {
+          "kind": "tree.measure",
+          "ts": 1798184564062,
+          "sessionId": "session-fe7400a4-75de-4a0b-afee-20ad3153b8dd",
+          "rootId": "session-fe7400a4-75de-4a0b-afee-20ad3153b8dd",
+          "eventStep": 1,
+          "rootStep": 1,
+          "delta": 8377,
+          "sessionCumulative": 8377,
+          "treeCumulative": 8377,
+          "cap": 100000,
+          "crossed": false
+        },
+        {
+          "kind": "tree.measure",
+          "ts": 1798184566498,
+          "sessionId": "session-fe7400a4-75de-4a0b-afee-20ad3153b8dd",
+          "rootId": "session-fe7400a4-75de-4a0b-afee-20ad3153b8dd",
+          "eventStep": 2,
+          "rootStep": 2,
+          "delta": 8840,
+          "sessionCumulative": 17217,
+          "treeCumulative": 17217,
+          "cap": 100000,
+          "crossed": false
+        },
+        {
+          "kind": "tree.measure",
+          "ts": 1798184586219,
+          "sessionId": "session-fe7400a4-75de-4a0b-afee-20ad3153b8dd",
+          "rootId": "session-fe7400a4-75de-4a0b-afee-20ad3153b8dd",
+          "eventStep": 3,
+          "rootStep": 3,
+          "delta": 8887,
+          "sessionCumulative": 26104,
+          "treeCumulative": 26104,
+          "cap": 100000,
+          "crossed": false
+        }
+      ],
+      "checks": [
+        {
+          "name": "no alarms/acks/inject",
+          "ok": true
+        },
+        {
+          "name": "no tree.emit",
+          "ok": true
+        },
+        {
+          "name": "all tree measures under cap",
+          "ok": true
+        },
+        {
+          "name": "final",
+          "ok": true
+        }
+      ],
+      "passed": true,
+      "rootSessionId": "session-fe7400a4-75de-4a0b-afee-20ad3153b8dd",
+      "childSessionIds": [],
+      "stderrTail": "[llm-deepseek-api-key] model listing from https://api.deepseek.com/models loaded 2 model(s), skipped 0 row(s)\n"
+    }
+  ]
+}

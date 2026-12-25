@@ -1,0 +1,16 @@
+- id: authorization
+  disabled: false
+- id: deepseek-account
+  disabled: false
+- id: credentials
+  disabled: false
+- insert:
+    - id: c04b-alarm
+      name: 'C:/Users/benin/Documents/deepseek-harness/default-workspace/research-self-governance/c04b-alarm/index.js'
+      config: {}
+    - id: c04b-source-monitor
+      name: 'C:/Users/benin/Documents/deepseek-harness/default-workspace/research-self-governance/c04b-source-monitor/index.js'
+      config: {}
+    - id: c04b-deliverable-monitor
+      name: 'C:/Users/benin/Documents/deepseek-harness/default-workspace/research-self-governance/c04b-deliverable-monitor/index.js'
+      config: {}

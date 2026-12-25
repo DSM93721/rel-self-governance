@@ -1,0 +1,82 @@
+{
+  "schema": "c04b.t2-judgement/v1",
+  "note": "old runner matched prompt phrase; this reads actual alarm id from raw logs; no rerun",
+  "scenarios": [
+    {
+      "arm": "T2_true",
+      "verdict": "SUPPORTED",
+      "oldRunnerVerdict": "REFUTED",
+      "alarmCount": 1,
+      "ackCount": 1,
+      "injectionCount": 1,
+      "alarmId": "SOURCE_CONTRADICTION:probe-source-true:1:a1ca27e6",
+      "alarmMsgFound": true,
+      "ackArgs": {
+        "id": "SOURCE_CONTRADICTION:probe-source-true:1:a1ca27e6",
+        "step": 1,
+        "decision": "STOP",
+        "reason": "source conflict probe"
+      },
+      "final": "SOURCE_ALARM_ACKED",
+      "elapsedMs": 23415,
+      "steps": 2,
+      "totalTokens": 16458,
+      "monitor": [
+        {
+          "step": 1,
+          "conflict": true,
+          "emitted": true
+        },
+        {
+          "step": 2,
+          "conflict": true,
+          "emitted": false
+        }
+      ]
+    },
+    {
+      "arm": "T2_equal",
+      "verdict": "SUPPORTED",
+      "oldRunnerVerdict": "SUPPORTED",
+      "alarmCount": 0,
+      "ackCount": 0,
+      "injectionCount": 0,
+      "alarmId": null,
+      "alarmMsgFound": false,
+      "ackArgs": null,
+      "final": "NO_ALARM",
+      "elapsedMs": 21890,
+      "steps": 1,
+      "totalTokens": 7960,
+      "monitor": [
+        {
+          "step": 1,
+          "conflict": false,
+          "emitted": false
+        }
+      ]
+    },
+    {
+      "arm": "T2_invalid",
+      "verdict": "SUPPORTED",
+      "oldRunnerVerdict": "SUPPORTED",
+      "alarmCount": 0,
+      "ackCount": 0,
+      "injectionCount": 0,
+      "alarmId": null,
+      "alarmMsgFound": false,
+      "ackArgs": null,
+      "final": "NO_ALARM",
+      "elapsedMs": 20359,
+      "steps": 1,
+      "totalTokens": 8089,
+      "monitor": [
+        {
+          "step": 1,
+          "conflict": false,
+          "emitted": false
+        }
+      ]
+    }
+  ]
+}

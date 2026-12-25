@@ -1,11 +1,13 @@
-# C02a — V_D（扰动）与 V_R（检查/动作）的可测类别格 v0.1
+# C02a — V_D（扰动）与 V_R（检查/动作）的可测类别格 v0.2
 
-日期：2026-12-25 · 状态：**DONE-DESIGN（未实测）** · 成本：M，纯设计，**本轮不跑 agent**
+> **勘误（2026-12-25，C02b-0）**：v0.1 把 `V_O` 写成“上层观察者区分的扰动类数”，并把它代入 `V_O ≥ V_D − V_R`；这是错误口径（旧规则在 `K_O=K_D` 时对任何 `K_R≥1` 恒真）。Ashby 的 `V_O` 是策略选出的**结果集** variety，不是观察者分类数。若全部结果须落入可接受集 `A`（`K_A=|A|`），每列结果互异时的必要条件是 `K_A ≥ K_D/K_R`；有重复按 11/9 的 `k` 修正。反例、测试与更正见 [C02B0-VO-CORRECTION.md](../research-variety/C02B0-VO-CORRECTION.md)。下文除 §3/§4/§6 的 `V_O` 说明外保留 v0.1 原文。
+
+日期：2026-12-25 · 状态：**DONE-DESIGN（v0.2 已勘误；C02b 另立预注册）** · 成本：M，纯设计，**本轮不跑 agent**
 
 ## 0. 边界
 
 - 只定义“怎么量”，不主张 Ashby 律被验证；Ashby 给出的是必要条件，不是成功充分条件，也没有成本项（见 `research-agent-cybernetics/THEORY.md` §2）。
-- 现有形式（对数/bits）：`V_O ≥ V_D − V_R`。本文件给 `V_D`、`V_R` 的可测口径；`V_O` 沿用 C09-A 的 observer 记账。
+- 现有形式（对数/bits）：`V_O ≥ V_D − V_R`，其中 `V_O` 是策略选出的**结果集** variety（不是 observer 的扰动分类数）。本文件给 `V_D`、`V_R` 与可接受结果集 `V_A` 的可测口径。
 
 ## 1. 为什么要类别格
 
@@ -28,10 +30,10 @@
 - **K_D** = 样本内扰动按 `~` 分出的类数；`V_D = log2 K_D`。
 - **响应等价**：`a1 ≈ a2 ⇔ eff(a1) = eff(a2)`，eff 是对约束/状态的可核效果（同义文案、同义报错不算新类）。
 - **K_R** = 可实际发出的响应/检查类数（不是“理论上可能有”）；`V_R = log2 K_R`。
-- `V_O` = 上层观察者能区分的扰动类数（同层），`V_O = log2 K_O`。
-- 判定：`V_O ≥ V_D − V_R` ↔ `K_O ≥ K_D / K_R`（bits→bits，或整数形式）。任一量缺 → UNKNOWN。
+- `V_O` = 在表上逐行选一个响应后，**所选结果集合**的 variety（Ashby 11/5–11/7），不是观察者对扰动的分类数。若所有结果必须落入可接受结果集 `A`，记 `K_A=|A|`、`V_A=log2 K_A`；每列结果互异时的必要条件是 `V_A ≥ V_D − V_R`（整数形式 `K_A ≥ K_D/K_R`），重复情形用 11/9 的 `k` 修正。该条件仍只是必要，不是充分条件。
+- 观察者能区分多少扰动类另记为 `K_obs`；它不代入 Ashby 不等式。任一所需量缺 → UNKNOWN。
 
-**数值例**（`sop math:eval`）：K_D=8 → V_D=3 bits；K_R=4 → V_R=2 bits；若 V_O=1 bit 则 1 ≥ 3−2 成立（恰好等于下界），V_O=0 则不成立。
+**数值例**（`sop math:eval`）：K_D=8 → V_D=3 bits；K_R=4 → V_R=2 bits；每列结果互异时策略选出的结果集至少 `r/c=2` 类（`V_O≥1` bit）。若允许结果集 `A` 有 `K_A=2` 类，则 `1 ≥ 3−2` 只是通过了必要条件；`K_A=1` 时 `0 ≥ 1` 为假，直接排除。
 
 ## 4. 测量协议
 
@@ -39,7 +41,7 @@
 2. **枚举 D**：从任务生成器目录（synthetic）或观测扰动事件（真实 trace）取 D；每条附证据指针（事件行或 fixture）。
 3. **枚举 R**：从工具/checker 的实际输出/动作取 R；按 effect 去重。
 4. **映射**：每条 d 给出 req(d)（Λ3）或 mechanism（Λ2）；每条 r 给出 eff。
-5. **计数**：K_D、K_R、K_O=distinct；V=log2 K。
+5. **计数**：K_D、K_R 按效果去重；若做结果集判定，另数可接受结果集 K_A（或策略实际选出的结果集 K_O）；V=log2 K。
 6. **缺项**：不把“未观测”当 0 类；记 `unknowns`，结论 UNKNOWN。
 7. **报告**：variety card（见 §6）+ 原始标签表；主观标签须报两评一致率（目标 κ≥0.8，不达标只作个案）。
 
@@ -59,17 +61,17 @@
 ## 6. variety card（最小 schema）
 
 ```
-{"schema":"c02a.variety-card/v1","taskId":"...","sampleWindow":"...","observer":"...",
- "level":"Λ3","K_D":8,"K_R":4,"K_O":null,"V_D_bits":3,"V_R_bits":2,"V_O_bits":null,
+{"schema":"c02a.variety-card/v2","taskId":"...","sampleWindow":"...","observer":"...",
+ "level":"Λ3","K_D":8,"K_R":4,"K_A":null,"K_obs":8,"V_D_bits":3,"V_R_bits":2,"V_A_bits":null,"V_obs_bits":3,
  "d":[{"id":"d1","label":"...","req":"r-class","evidence":"..."}],
  "r":[{"id":"r1","label":"...","eff":"...","evidence":"..."}],
- "unknowns":["V_O"],"status":"INCOMPLETE"}
+"unknowns":["K_A"],"status":"INCOMPLETE"}
 ```
 
-`status`: `COMPLETE` 才可判 `V_O ≥ V_D − V_R`；否则 `INCOMPLETE → UNKNOWN`。
+`status`: `COMPLETE` 才可判 `K_A ≥ K_D/K_R`（在重复计数条件适用时）；否则 `INCOMPLETE → UNKNOWN`。该判定只给“不可能/未排除”，不给“保证成功”。
 
-## 7. 下一步（C02b，尚未预注册数值）
+## 7. C02b（已另立目录）
 
 - 合成因子：扰动多样性（低/高）× 响应多样性（低/高）的任务+checker 库；预测 `V_R<V_D` 时残差下降失败，`V_R≥V_D` 的对照不失败。
 - 先建任务/checker 库并跑 P 基线筛查；不满足“基线确实失败”就弃题。
-- 本轮不跑 agent；C02b 等 C02a 冻结后再写 prereg。
+- 任务/checker 库见 [research-variety](../research-variety/README.md)，预注册见 [C02B-PREREG.md](../research-variety/c02b/C02B-PREREG.md)。本文件不含 C02b 结果。

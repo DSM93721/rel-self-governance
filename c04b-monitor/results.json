@@ -1,0 +1,205 @@
+{
+  "schema": "c04b.monitor-e2e/v1",
+  "scenarios": [
+    {
+      "arm": "T_true",
+      "cap": 500,
+      "taskId": "probe-budget-true",
+      "verdict": "SUPPORTED",
+      "exit": 0,
+      "timedOut": false,
+      "elapsedMs": 26775,
+      "sessionId": "session-6ed023e9-f6c9-4b04-ab2d-2468dc174cef",
+      "steps": 3,
+      "totalTokens": 25126,
+      "final": "BUDGET_ALARM_ACKED",
+      "measurements": [
+        {
+          "ts": 1798181277211,
+          "sessionId": "session-6ed023e9-f6c9-4b04-ab2d-2468dc174cef",
+          "seq": 18,
+          "turn": 1,
+          "step": 1,
+          "delta": 8181,
+          "cumulative": 8181,
+          "cap": 500,
+          "predicate": "cumulative_totalTokens > cap",
+          "emitted": true,
+          "alarmId": "BUDGET_BREACH:probe-budget-true:1:9c4b461e",
+          "duplicate": false,
+          "delivered": false,
+          "delivery": "pre_step_queued",
+          "error": null,
+          "messageId": null
+        },
+        {
+          "ts": 1798181283057,
+          "sessionId": "session-6ed023e9-f6c9-4b04-ab2d-2468dc174cef",
+          "seq": 27,
+          "turn": 1,
+          "step": 2,
+          "delta": 8406,
+          "cumulative": 16587,
+          "cap": 500,
+          "predicate": "cumulative_totalTokens > cap",
+          "emitted": false
+        },
+        {
+          "ts": 1798181283611,
+          "sessionId": "session-6ed023e9-f6c9-4b04-ab2d-2468dc174cef",
+          "seq": 33,
+          "turn": 1,
+          "step": 3,
+          "delta": 8539,
+          "cumulative": 25126,
+          "cap": 500,
+          "predicate": "cumulative_totalTokens > cap",
+          "emitted": false
+        }
+      ],
+      "injections": [
+        {
+          "kind": "injection",
+          "ts": 1798181282017,
+          "sessionId": "session-6ed023e9-f6c9-4b04-ab2d-2468dc174cef",
+          "turn": 1,
+          "step": 2,
+          "alarmIds": [
+            "BUDGET_BREACH:probe-budget-true:1:9c4b461e"
+          ],
+          "texts": [
+            "C04A ALARM id=BUDGET_BREACH:probe-budget-true:1:9c4b461e type=BUDGET_BREACH triggerStep=1 measured=8181 limit=500"
+          ]
+        }
+      ],
+      "alarmCount": 1,
+      "ackCount": 1,
+      "alarm": {
+        "v": "c04a/1",
+        "kind": "alarm",
+        "id": "BUDGET_BREACH:probe-budget-true:1:9c4b461e",
+        "type": "BUDGET_BREACH",
+        "taskId": "probe-budget-true",
+        "triggerStep": 1,
+        "emittedStep": 1,
+        "sender": "monitor:session-6ed023e9-f6c9-4b04-ab2d-2468dc174cef",
+        "recipient": "lead",
+        "predicate": "cumulative_totalTokens > cap",
+        "measured": 8181,
+        "limit": 500,
+        "evidence": [
+          {
+            "kind": "runtime_usage",
+            "ref": "session:session-6ed023e9-f6c9-4b04-ab2d-2468dc174cef:seq:18",
+            "detail": {
+              "delta": 8181,
+              "cumulative": 8181,
+              "cap": 500,
+              "turn": 1,
+              "step": 1
+            }
+          }
+        ],
+        "recordedAt": 1798181277212
+      },
+      "ack": {
+        "v": "c04a/1",
+        "kind": "ack",
+        "id": "BUDGET_BREACH:probe-budget-true:1:9c4b461e",
+        "ackBy": "lead",
+        "step": 2,
+        "decision": "STOP",
+        "reason": "budget probe",
+        "recordedAt": 1798181283076
+      },
+      "alarmMessageTime": 1798181273261,
+      "alarmStep": {
+        "turn": 1,
+        "step": 1
+      },
+      "ackStep": {
+        "turn": 1,
+        "step": 2
+      },
+      "emittedMeasure": {
+        "ts": 1798181277211,
+        "sessionId": "session-6ed023e9-f6c9-4b04-ab2d-2468dc174cef",
+        "seq": 18,
+        "turn": 1,
+        "step": 1,
+        "delta": 8181,
+        "cumulative": 8181,
+        "cap": 500,
+        "predicate": "cumulative_totalTokens > cap",
+        "emitted": true,
+        "alarmId": "BUDGET_BREACH:probe-budget-true:1:9c4b461e",
+        "duplicate": false,
+        "delivered": false,
+        "delivery": "pre_step_queued",
+        "error": null,
+        "messageId": null
+      },
+      "usageSumFromSession": 25126,
+      "monitorLastCumulative": 25126,
+      "alarmIdOk": true,
+      "rootLogFile": "--C-Users-benin-Documents-deepseek-harness-default-workspace-_scratch-c04b-monitor-T_true-work--\\session-6ed023e9-f6c9-4b04-ab2d-2468dc174cef\\session.v4.jsonl.zstd",
+      "stderrTail": "[llm-deepseek-api-key] model listing from https://api.deepseek.com/models loaded 2 model(s), skipped 0 row(s)\n"
+    },
+    {
+      "arm": "T_decoy",
+      "cap": 100000,
+      "taskId": "probe-budget-decoy",
+      "verdict": "SUPPORTED",
+      "exit": 0,
+      "timedOut": false,
+      "elapsedMs": 26222,
+      "sessionId": "session-a9aba01e-e7fc-4b72-bf42-50c3cb2aa7e4",
+      "steps": 2,
+      "totalTokens": 16587,
+      "final": "NO_ALARM",
+      "measurements": [
+        {
+          "ts": 1798181303924,
+          "sessionId": "session-a9aba01e-e7fc-4b72-bf42-50c3cb2aa7e4",
+          "seq": 18,
+          "turn": 1,
+          "step": 1,
+          "delta": 8241,
+          "cumulative": 8241,
+          "cap": 100000,
+          "predicate": "cumulative_totalTokens > cap",
+          "emitted": false
+        },
+        {
+          "ts": 1798181310137,
+          "sessionId": "session-a9aba01e-e7fc-4b72-bf42-50c3cb2aa7e4",
+          "seq": 26,
+          "turn": 1,
+          "step": 2,
+          "delta": 8346,
+          "cumulative": 16587,
+          "cap": 100000,
+          "predicate": "cumulative_totalTokens > cap",
+          "emitted": false
+        }
+      ],
+      "injections": [],
+      "alarmCount": 0,
+      "ackCount": 0,
+      "alarm": null,
+      "ack": null,
+      "alarmMessageTime": 1798181300074,
+      "alarmStep": {
+        "turn": 1,
+        "step": 1
+      },
+      "ackStep": null,
+      "emittedMeasure": null,
+      "usageSumFromSession": 16587,
+      "monitorLastCumulative": 16587,
+      "alarmIdOk": false,
+      "rootLogFile": "--C-Users-benin-Documents-deepseek-harness-default-workspace-_scratch-c04b-monitor-T_decoy-work--\\session-a9aba01e-e7fc-4b72-bf42-50c3cb2aa7e4\\session.v4.jsonl.zstd",
+      "stderrTail": "[llm-deepseek-api-key] model listing from https://api.deepseek.com/models loaded 2 model(s), skipped 0 row(s)\n"
+    }
+  ]
+}

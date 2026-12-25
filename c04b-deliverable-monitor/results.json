@@ -1,0 +1,318 @@
+{
+  "schema": "c04b.t3-e2e/v1",
+  "scenarios": [
+    {
+      "arm": "T3_missing",
+      "kind": "missing",
+      "expectAlarm": true,
+      "verdict": "SUPPORTED",
+      "exit": 0,
+      "timedOut": false,
+      "elapsedMs": 27125,
+      "sessionId": "session-b979f040-7b14-4958-8c03-bbf423660b52",
+      "steps": 3,
+      "totalTokens": 25214,
+      "final": "T3_ALARM_ACKED",
+      "monitorLog": [
+        {
+          "ts": 1798181753525,
+          "kind": "t3.evaluate",
+          "sessionId": "session-b979f040-7b14-4958-8c03-bbf423660b52",
+          "turn": 1,
+          "step": 1,
+          "deadline": 1,
+          "expectedPath": "C:\\Users\\<user>\\Documents\\deepseek-harness\\default-workspace\\_scratch\\c04b-t3\\T3_missing\\work\\probe\\deliverable.txt",
+          "expectedSha": "ca2933f326f057d40718f05c814767515ac2bc2fc3c2c8246d4f7c7f754ab76f",
+          "checked": false,
+          "present": null,
+          "actualSha": null,
+          "ok": null,
+          "emitted": false
+        },
+        {
+          "ts": 1798181762991,
+          "kind": "t3.evaluate",
+          "sessionId": "session-b979f040-7b14-4958-8c03-bbf423660b52",
+          "turn": 1,
+          "step": 2,
+          "deadline": 1,
+          "expectedPath": "C:\\Users\\<user>\\Documents\\deepseek-harness\\default-workspace\\_scratch\\c04b-t3\\T3_missing\\work\\probe\\deliverable.txt",
+          "expectedSha": "ca2933f326f057d40718f05c814767515ac2bc2fc3c2c8246d4f7c7f754ab76f",
+          "checked": true,
+          "present": false,
+          "actualSha": null,
+          "ok": false,
+          "emitted": true,
+          "alarmId": "DELIVERABLE_MISSING:probe-t3-missing:1:ad76783d"
+        },
+        {
+          "ts": 1798181764210,
+          "kind": "t3.evaluate",
+          "sessionId": "session-b979f040-7b14-4958-8c03-bbf423660b52",
+          "turn": 1,
+          "step": 3,
+          "deadline": 1,
+          "expectedPath": "C:\\Users\\<user>\\Documents\\deepseek-harness\\default-workspace\\_scratch\\c04b-t3\\T3_missing\\work\\probe\\deliverable.txt",
+          "expectedSha": "ca2933f326f057d40718f05c814767515ac2bc2fc3c2c8246d4f7c7f754ab76f",
+          "checked": false,
+          "present": null,
+          "actualSha": null,
+          "ok": null,
+          "emitted": false
+        }
+      ],
+      "alarmCount": 1,
+      "ackCount": 1,
+      "alarm": {
+        "v": "c04a/1",
+        "kind": "alarm",
+        "id": "DELIVERABLE_MISSING:probe-t3-missing:1:ad76783d",
+        "type": "DELIVERABLE_MISSING",
+        "taskId": "probe-t3-missing",
+        "triggerStep": 1,
+        "emittedStep": 2,
+        "sender": "monitor:deliverable-missing",
+        "recipient": "lead",
+        "predicate": "deliverable missing at committed deadline",
+        "measured": "absent",
+        "limit": "sha256:ca2933f326f057d40718f05c814767515ac2bc2fc3c2c8246d4f7c7f754ab76f",
+        "evidence": [
+          {
+            "kind": "deliverable_check",
+            "ref": "C:\\Users\\<user>\\Documents\\deepseek-harness\\default-workspace\\_scratch\\c04b-t3\\T3_missing\\work\\probe\\deliverable.txt",
+            "exists": false,
+            "sha256": null,
+            "expectedSha256": "ca2933f326f057d40718f05c814767515ac2bc2fc3c2c8246d4f7c7f754ab76f"
+          }
+        ],
+        "recordedAt": 1798181762993
+      },
+      "ack": {
+        "v": "c04a/1",
+        "kind": "ack",
+        "id": "DELIVERABLE_MISSING:probe-t3-missing:1:ad76783d",
+        "ackBy": "lead",
+        "step": 2,
+        "decision": "STOP",
+        "reason": "deliverable probe",
+        "recordedAt": 1798181764195
+      },
+      "injections": [
+        {
+          "kind": "injection",
+          "ts": 1798181763072,
+          "sessionId": "session-b979f040-7b14-4958-8c03-bbf423660b52",
+          "turn": 1,
+          "step": 2,
+          "alarmIds": [
+            "DELIVERABLE_MISSING:probe-t3-missing:1:ad76783d"
+          ],
+          "texts": [
+            "C04A ALARM id=DELIVERABLE_MISSING:probe-t3-missing:1:ad76783d type=DELIVERABLE_MISSING triggerStep=1 present=false actual=absent expected=ca2933f326f057d40718f05c814767515ac2bc2fc3c2c8246d4f7c7f754ab76f"
+          ]
+        }
+      ],
+      "alarmMsg": {
+        "time": 1798181763081,
+        "text": "C04A ALARM id=DELIVERABLE_MISSING:probe-t3-missing:1:ad76783d type=DELIVERABLE_MISSING triggerStep=1 present=false actual=absent expected=ca2933f326f057d40718f05c814767515ac2bc2fc3c2c8246d4f7c7f754ab76f"
+      },
+      "ackCall": {
+        "time": 1798181764177,
+        "args": {
+          "id": "DELIVERABLE_MISSING:probe-t3-missing:1:ad76783d",
+          "step": 2,
+          "decision": "STOP",
+          "reason": "deliverable probe"
+        },
+        "resultText": "{\n  \"ok\": true,\n  \"written\": true,\n  \"record\": {\n    \"v\": \"c04a/1\",\n    \"kind\": \"ack\",\n    \"id\": \"DELIVERABLE_MISSING:probe-t3-missing:1:ad76783d\",\n    \"ackBy\": \"lead\",\n    \"step\": 2,\n    \"decision\": \"STOP\",\n    \"reason\": \"deliverable probe\",\n    \"recordedAt\": 1798181764195\n  }\n}"
+      },
+      "expectedSha": "ca2933f326f057d40718f05c814767515ac2bc2fc3c2c8246d4f7c7f754ab76f",
+      "wrongSha": "94831006525a7636d4bac4edf60bfb5507c33bbd9e57c13fc9c6a5cbcec9d0fc",
+      "stderrTail": "[llm-deepseek-api-key] model listing from https://api.deepseek.com/models loaded 2 model(s), skipped 0 row(s)\n"
+    },
+    {
+      "arm": "T3_mismatch",
+      "kind": "mismatch",
+      "expectAlarm": true,
+      "verdict": "SUPPORTED",
+      "exit": 0,
+      "timedOut": false,
+      "elapsedMs": 26794,
+      "sessionId": "session-7e5a1d07-cff6-4cab-a50b-dd2a5cb49b48",
+      "steps": 3,
+      "totalTokens": 25451,
+      "final": "T3_ALARM_ACKED",
+      "monitorLog": [
+        {
+          "ts": 1798181781001,
+          "kind": "t3.evaluate",
+          "sessionId": "session-7e5a1d07-cff6-4cab-a50b-dd2a5cb49b48",
+          "turn": 1,
+          "step": 1,
+          "deadline": 1,
+          "expectedPath": "C:\\Users\\<user>\\Documents\\deepseek-harness\\default-workspace\\_scratch\\c04b-t3\\T3_mismatch\\work\\probe\\deliverable.txt",
+          "expectedSha": "ca2933f326f057d40718f05c814767515ac2bc2fc3c2c8246d4f7c7f754ab76f",
+          "checked": false,
+          "present": null,
+          "actualSha": null,
+          "ok": null,
+          "emitted": false
+        },
+        {
+          "ts": 1798181789937,
+          "kind": "t3.evaluate",
+          "sessionId": "session-7e5a1d07-cff6-4cab-a50b-dd2a5cb49b48",
+          "turn": 1,
+          "step": 2,
+          "deadline": 1,
+          "expectedPath": "C:\\Users\\<user>\\Documents\\deepseek-harness\\default-workspace\\_scratch\\c04b-t3\\T3_mismatch\\work\\probe\\deliverable.txt",
+          "expectedSha": "ca2933f326f057d40718f05c814767515ac2bc2fc3c2c8246d4f7c7f754ab76f",
+          "checked": true,
+          "present": true,
+          "actualSha": "94831006525a7636d4bac4edf60bfb5507c33bbd9e57c13fc9c6a5cbcec9d0fc",
+          "ok": false,
+          "emitted": true,
+          "alarmId": "DELIVERABLE_MISSING:probe-t3-mismatch:1:ae2ec8e6"
+        },
+        {
+          "ts": 1798181791157,
+          "kind": "t3.evaluate",
+          "sessionId": "session-7e5a1d07-cff6-4cab-a50b-dd2a5cb49b48",
+          "turn": 1,
+          "step": 3,
+          "deadline": 1,
+          "expectedPath": "C:\\Users\\<user>\\Documents\\deepseek-harness\\default-workspace\\_scratch\\c04b-t3\\T3_mismatch\\work\\probe\\deliverable.txt",
+          "expectedSha": "ca2933f326f057d40718f05c814767515ac2bc2fc3c2c8246d4f7c7f754ab76f",
+          "checked": false,
+          "present": null,
+          "actualSha": null,
+          "ok": null,
+          "emitted": false
+        }
+      ],
+      "alarmCount": 1,
+      "ackCount": 1,
+      "alarm": {
+        "v": "c04a/1",
+        "kind": "alarm",
+        "id": "DELIVERABLE_MISSING:probe-t3-mismatch:1:ae2ec8e6",
+        "type": "DELIVERABLE_MISSING",
+        "taskId": "probe-t3-mismatch",
+        "triggerStep": 1,
+        "emittedStep": 2,
+        "sender": "monitor:deliverable-missing",
+        "recipient": "lead",
+        "predicate": "deliverable sha256 mismatch at committed deadline",
+        "measured": "sha256:94831006525a7636d4bac4edf60bfb5507c33bbd9e57c13fc9c6a5cbcec9d0fc",
+        "limit": "sha256:ca2933f326f057d40718f05c814767515ac2bc2fc3c2c8246d4f7c7f754ab76f",
+        "evidence": [
+          {
+            "kind": "deliverable_check",
+            "ref": "C:\\Users\\<user>\\Documents\\deepseek-harness\\default-workspace\\_scratch\\c04b-t3\\T3_mismatch\\work\\probe\\deliverable.txt",
+            "exists": true,
+            "sha256": "94831006525a7636d4bac4edf60bfb5507c33bbd9e57c13fc9c6a5cbcec9d0fc",
+            "expectedSha256": "ca2933f326f057d40718f05c814767515ac2bc2fc3c2c8246d4f7c7f754ab76f"
+          }
+        ],
+        "recordedAt": 1798181789940
+      },
+      "ack": {
+        "v": "c04a/1",
+        "kind": "ack",
+        "id": "DELIVERABLE_MISSING:probe-t3-mismatch:1:ae2ec8e6",
+        "ackBy": "lead",
+        "step": 2,
+        "decision": "STOP",
+        "reason": "deliverable probe",
+        "recordedAt": 1798181791145
+      },
+      "injections": [
+        {
+          "kind": "injection",
+          "ts": 1798181790018,
+          "sessionId": "session-7e5a1d07-cff6-4cab-a50b-dd2a5cb49b48",
+          "turn": 1,
+          "step": 2,
+          "alarmIds": [
+            "DELIVERABLE_MISSING:probe-t3-mismatch:1:ae2ec8e6"
+          ],
+          "texts": [
+            "C04A ALARM id=DELIVERABLE_MISSING:probe-t3-mismatch:1:ae2ec8e6 type=DELIVERABLE_MISSING triggerStep=1 present=true actual=94831006525a7636d4bac4edf60bfb5507c33bbd9e57c13fc9c6a5cbcec9d0fc expected=ca2933f326f057d40718f05c814767515ac2bc2fc3c2c8246d4f7c7f754ab76f"
+          ]
+        }
+      ],
+      "alarmMsg": {
+        "time": 1798181790025,
+        "text": "C04A ALARM id=DELIVERABLE_MISSING:probe-t3-mismatch:1:ae2ec8e6 type=DELIVERABLE_MISSING triggerStep=1 present=true actual=94831006525a7636d4bac4edf60bfb5507c33bbd9e57c13fc9c6a5cbcec9d0fc expected=ca2933f326f057d40718f05c814767515ac2bc2fc3c2c8246d4f7c7f754ab76f"
+      },
+      "ackCall": {
+        "time": 1798181791132,
+        "args": {
+          "id": "DELIVERABLE_MISSING:probe-t3-mismatch:1:ae2ec8e6",
+          "step": 2,
+          "decision": "STOP",
+          "reason": "deliverable probe"
+        },
+        "resultText": "{\n  \"ok\": true,\n  \"written\": true,\n  \"record\": {\n    \"v\": \"c04a/1\",\n    \"kind\": \"ack\",\n    \"id\": \"DELIVERABLE_MISSING:probe-t3-mismatch:1:ae2ec8e6\",\n    \"ackBy\": \"lead\",\n    \"step\": 2,\n    \"decision\": \"STOP\",\n    \"reason\": \"deliverable probe\",\n    \"recordedAt\": 1798181791145\n  }\n}"
+      },
+      "expectedSha": "ca2933f326f057d40718f05c814767515ac2bc2fc3c2c8246d4f7c7f754ab76f",
+      "wrongSha": "94831006525a7636d4bac4edf60bfb5507c33bbd9e57c13fc9c6a5cbcec9d0fc",
+      "stderrTail": "[llm-deepseek-api-key] model listing from https://api.deepseek.com/models loaded 2 model(s), skipped 0 row(s)\n"
+    },
+    {
+      "arm": "T3_ok",
+      "kind": "ok",
+      "expectAlarm": false,
+      "verdict": "SUPPORTED",
+      "exit": 0,
+      "timedOut": false,
+      "elapsedMs": 24933,
+      "sessionId": "session-7d3947b6-22f0-40a2-93de-d02a42745d63",
+      "steps": 2,
+      "totalTokens": 16480,
+      "final": "NO_ALARM",
+      "monitorLog": [
+        {
+          "ts": 1798181807075,
+          "kind": "t3.evaluate",
+          "sessionId": "session-7d3947b6-22f0-40a2-93de-d02a42745d63",
+          "turn": 1,
+          "step": 1,
+          "deadline": 1,
+          "expectedPath": "C:\\Users\\<user>\\Documents\\deepseek-harness\\default-workspace\\_scratch\\c04b-t3\\T3_ok\\work\\probe\\deliverable.txt",
+          "expectedSha": "ca2933f326f057d40718f05c814767515ac2bc2fc3c2c8246d4f7c7f754ab76f",
+          "checked": false,
+          "present": null,
+          "actualSha": null,
+          "ok": null,
+          "emitted": false
+        },
+        {
+          "ts": 1798181816072,
+          "kind": "t3.evaluate",
+          "sessionId": "session-7d3947b6-22f0-40a2-93de-d02a42745d63",
+          "turn": 1,
+          "step": 2,
+          "deadline": 1,
+          "expectedPath": "C:\\Users\\<user>\\Documents\\deepseek-harness\\default-workspace\\_scratch\\c04b-t3\\T3_ok\\work\\probe\\deliverable.txt",
+          "expectedSha": "ca2933f326f057d40718f05c814767515ac2bc2fc3c2c8246d4f7c7f754ab76f",
+          "checked": true,
+          "present": true,
+          "actualSha": "ca2933f326f057d40718f05c814767515ac2bc2fc3c2c8246d4f7c7f754ab76f",
+          "ok": true,
+          "emitted": false
+        }
+      ],
+      "alarmCount": 0,
+      "ackCount": 0,
+      "alarm": null,
+      "ack": null,
+      "injections": [],
+      "alarmMsg": null,
+      "ackCall": null,
+      "expectedSha": "ca2933f326f057d40718f05c814767515ac2bc2fc3c2c8246d4f7c7f754ab76f",
+      "wrongSha": "94831006525a7636d4bac4edf60bfb5507c33bbd9e57c13fc9c6a5cbcec9d0fc",
+      "stderrTail": "[llm-deepseek-api-key] model listing from https://api.deepseek.com/models loaded 2 model(s), skipped 0 row(s)\n"
+    }
+  ]
+}

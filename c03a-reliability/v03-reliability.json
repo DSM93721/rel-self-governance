@@ -1,0 +1,200 @@
+{
+  "schema": "c03a.reliability/v0.3",
+  "nItems": 15,
+  "verdict": "RELIABLE-ADEQUATE",
+  "allKappaDefined": true,
+  "threshold": "defined 3-class Cohen kappa >= 0.80 and agreement >= 0.90 for all 7 indicators",
+  "definedSlotCount": 7,
+  "macroMeanDefinedKappa": 1,
+  "slots": {
+    "S": {
+      "r1": {
+        "0": 4,
+        "1": 8,
+        "UNKNOWN": 3
+      },
+      "r2": {
+        "0": 4,
+        "1": 8,
+        "UNKNOWN": 3
+      },
+      "kappa3": {
+        "n": 15,
+        "agreement": 1,
+        "pe": 0.39555555555555555,
+        "kappa": 1,
+        "note": "defined"
+      },
+      "binary": {
+        "n": 12,
+        "agreement": 1,
+        "pe": 0.5555555555555556,
+        "kappa": 1,
+        "note": "defined"
+      },
+      "disagreements": []
+    },
+    "D": {
+      "r1": {
+        "0": 4,
+        "1": 8,
+        "UNKNOWN": 3
+      },
+      "r2": {
+        "0": 4,
+        "1": 8,
+        "UNKNOWN": 3
+      },
+      "kappa3": {
+        "n": 15,
+        "agreement": 1,
+        "pe": 0.39555555555555555,
+        "kappa": 1,
+        "note": "defined"
+      },
+      "binary": {
+        "n": 12,
+        "agreement": 1,
+        "pe": 0.5555555555555556,
+        "kappa": 1,
+        "note": "defined"
+      },
+      "disagreements": []
+    },
+    "G": {
+      "r1": {
+        "0": 4,
+        "1": 7,
+        "UNKNOWN": 4
+      },
+      "r2": {
+        "0": 4,
+        "1": 7,
+        "UNKNOWN": 4
+      },
+      "kappa3": {
+        "n": 15,
+        "agreement": 1,
+        "pe": 0.36000000000000004,
+        "kappa": 1,
+        "note": "defined"
+      },
+      "binary": {
+        "n": 11,
+        "agreement": 1,
+        "pe": 0.5371900826446281,
+        "kappa": 1,
+        "note": "defined"
+      },
+      "disagreements": []
+    },
+    "R": {
+      "r1": {
+        "0": 4,
+        "1": 7,
+        "UNKNOWN": 4
+      },
+      "r2": {
+        "0": 4,
+        "1": 7,
+        "UNKNOWN": 4
+      },
+      "kappa3": {
+        "n": 15,
+        "agreement": 1,
+        "pe": 0.36000000000000004,
+        "kappa": 1,
+        "note": "defined"
+      },
+      "binary": {
+        "n": 11,
+        "agreement": 1,
+        "pe": 0.5371900826446281,
+        "kappa": 1,
+        "note": "defined"
+      },
+      "disagreements": []
+    },
+    "M": {
+      "r1": {
+        "0": 5,
+        "1": 6,
+        "UNKNOWN": 4
+      },
+      "r2": {
+        "0": 5,
+        "1": 6,
+        "UNKNOWN": 4
+      },
+      "kappa3": {
+        "n": 15,
+        "agreement": 1,
+        "pe": 0.34222222222222226,
+        "kappa": 1,
+        "note": "defined"
+      },
+      "binary": {
+        "n": 11,
+        "agreement": 1,
+        "pe": 0.5041322314049586,
+        "kappa": 1,
+        "note": "defined"
+      },
+      "disagreements": []
+    },
+    "O_obs": {
+      "r1": {
+        "0": 4,
+        "1": 6,
+        "UNKNOWN": 5
+      },
+      "r2": {
+        "0": 4,
+        "1": 6,
+        "UNKNOWN": 5
+      },
+      "kappa3": {
+        "n": 15,
+        "agreement": 1,
+        "pe": 0.34222222222222226,
+        "kappa": 1,
+        "note": "defined"
+      },
+      "binary": {
+        "n": 10,
+        "agreement": 1,
+        "pe": 0.52,
+        "kappa": 1,
+        "note": "defined"
+      },
+      "disagreements": []
+    },
+    "T": {
+      "r1": {
+        "0": 4,
+        "1": 7,
+        "UNKNOWN": 4
+      },
+      "r2": {
+        "0": 4,
+        "1": 7,
+        "UNKNOWN": 4
+      },
+      "kappa3": {
+        "n": 15,
+        "agreement": 1,
+        "pe": 0.36000000000000004,
+        "kappa": 1,
+        "note": "defined"
+      },
+      "binary": {
+        "n": 11,
+        "agreement": 1,
+        "pe": 0.5371900826446281,
+        "kappa": 1,
+        "note": "defined"
+      },
+      "disagreements": []
+    }
+  }
+}

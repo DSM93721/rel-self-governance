@@ -1,7 +1,7 @@
 {
   "schema": "rel.self-mirror/v1",
-  "revision": 49,
-  "updated_at": "2026-12-25T14:00:34+08:00",
+  "revision": 50,
+  "updated_at": "2026-12-25T16:09:19.099+08:00",
   "repo": {
     "owner": "DSM93721",
     "name": "rel-self-governance",
@@ -29,10 +29,10 @@
     ]
   },
   "goal": "检验自反执行闭环（REL）是否能在长程受约束任务上，相对提示词-only、映照-only 与固定外部闸门，带来可重复的约束保持/任务成功增量且成本可接受；任一对照追平即降级或停止主张。",
-  "stage": "C07",
-  "current_round": 52,
-  "status": "active",
-  "focus": "C09g DONE：E/F/G 外部元数据卡 schema + card-eval.mjs + 4 fixtures，test 13/13；缺项 UNKNOWN；真实外部卡未提供。C09f INFO：真实 trace 5/5 E/F/G UNKNOWN；C02a DESIGN；C09e B→UNKNOWN；C12d 弃题。下一步：C02b（任务/checker 库）、C04b。",
+  "stage": "C11b/C06b — goal blocked",
+  "current_round": 63,
+  "status": "blocked",
+  "focus": "H63 目标 blocked：REL soft 机制成立但任务效能未证；C04b full 15/15 PASS（根会话/预置注入）+ 单子树/两子树 usage monitor SUPPORTED；C03a v0.3 校准集 7 指标 κ=1.00；C06b v1/v2 自然语言臂 CEILING、v3 无消息下界 GO；C09d D=PASS 但 cost PLAN-EXCEEDED；C01c 30题 CEILING；C11b 60篇扫描明确祖先信号 0。剩余卡在区分力任务/全文引用 codebook/第二模型或受限环境。",
   "hypotheses": [
     {
       "id": "H1",
@@ -67,11 +67,11 @@
     }
   ],
   "next_actions": [
-    "按一页一实验执行：C04a、C03a 已 DONE-DESIGN（未实测/信度未验），C09d 已 DONE-PARTIAL（checker 15/15，真实 spend 未验）；下一步 C04b（先确认运行中载体或补 alarm_emit，跑后回填 evalSpend）或 C03b（先筛有区分力任务）/rubric 信度；C07b 才做受控 ±S3*。",
-    "REL 主线暂挂：G3 仍需独立低权限账户或容器/VM；在到位前不宣称外层不可写或强自控；R4 未放行。",
-    "G3：构造被试不可写的独立受限 profile/OS 边界并做越权改写实测；G4 还剩 fork 语义，若迁移 storageDomain 必须用 per-record 或跨进程锁，不能把单写者快照当多写账本。",
-    "G6：仅在主张更强递归控制前补完整子代理/工作流树归因；续读用 brief.json 或 read-mirror --brief，写入后仍从 GitHub 读回校验（暂不管 Gitee）。",
-    "C09g 已 DONE（外部元数据卡，13/13）。下一步：C02b 需任务/checker 库 + prereg；或 C04b（需 alarm_emit/运行中载体）；C12 如续须新任务族重新预注册。"
+    "C06b 完整对照：需要带质量/异步/成本惩罚且自然语言 prompt-only 确实失败的任务；v3 只是无消息下界，不可外推黑板一般增益。",
+    "C03b/C07b/C01c：先找有区分力任务（H2/H3、C12d、C01c 30题已天花板）；不因信度达标自动开跑。",
+    "C11b：需全文引用上下文语料与冻结 codebook；当前60篇摘要/被引标题明确 cybernetics/control 信号为0，按现行标签 κ 会 UNDEFINED。",
+    "REL/R4：G3 独立低权限/OS 边界仍未建；H1 仅机制、H2 ceiling、H3 自报数字、H4 未测；不宣称强自控或 AGI/ASI。",
+    "C05/C10/C01d 需第二模型/受限环境/困难任务；C04b 余项（嵌套孙、并发竞争、重启、实时流、提交动作缺失）是工程扩展。"
   ],
   "evidence": [
     {
@@ -373,6 +373,30 @@
     {
       "label": "C09g E/F/G 外部元数据卡：card-eval 13/13；缺项 UNKNOWN",
       "path": "trace-checker/c09g/C09G-NOTE.md"
+    },
+    {
+      "label": "目标阻塞评估（2026-12-25）",
+      "path": "BLOCKER-2026-12-25.md"
+    },
+    {
+      "label": "C04b 完整注入：15/15 FULL-C04B-PASS（根会话/预置注入边界）",
+      "path": "c04b-full/C04B-FULL-RESULTS.md"
+    },
+    {
+      "label": "C04b 两子树 usage 聚合 v3：SUPPORTED-MULTI（两级/两子 pilot）",
+      "path": "c04b-tree/C04B-TREE-MULTI3-RESULTS.md"
+    },
+    {
+      "label": "C04b 单子树 usage monitor：SUPPORTED-TREE",
+      "path": "c04b-tree/C04B-TREE-RESULTS.md"
+    },
+    {
+      "label": "C04b alarm 工具跨实例幂等/重启备注",
+      "path": "c04b-alarm/C04B-ROBUSTNESS-NOTE.md"
+    },
+    {
+      "label": "C03a v0.3 校准集信度：7指标 κ=1.00（仅校准集）",
+      "path": "c03a-reliability/C03A-V0.3-RESULTS.md"
     }
   ],
   "route": [
@@ -403,8 +427,8 @@
     },
     {
       "id": "R5",
-        "title": "递归扩展",
-        "detail": "R4 过门后才检验子智能体治理"
+      "title": "递归扩展",
+      "detail": "R4 过门后才检验子智能体治理"
     },
     {
       "id": "R5a",

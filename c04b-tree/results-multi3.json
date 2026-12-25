@@ -1,0 +1,445 @@
+{
+  "schema": "c04b.tree-multi/v3",
+  "prereg": "C04B-TREE-MULTI3-PREREG.md",
+  "results": [
+    {
+      "arm": "T_tree_multi3_true",
+      "cap": 38000,
+      "task": "tree-multi3-true",
+      "verdict": "SUPPORTED-MULTI",
+      "exit": 0,
+      "timedOut": false,
+      "elapsedMs": 27139,
+      "sessionId": "session-85ac9ef3-8657-4fef-aebc-fbbb5a8d1b7c",
+      "steps": 5,
+      "totalTokens": 43867,
+      "final": "TREE_MULTI_ACKED",
+      "rootUsageBeforeArrival": 25355,
+      "childUsages": [
+        {
+          "sessionId": "25eeed56-a365-4ca6-b4c9-716dba5843b5",
+          "usage": 8371
+        },
+        {
+          "sessionId": "304b52ba-0086-4c07-8905-d718be926f11",
+          "usage": 8289
+        }
+      ],
+      "childUsage": 16660,
+      "alarmCount": 1,
+      "ackCount": 1,
+      "injectionCount": 1,
+      "alarm": {
+        "v": "c04a/1",
+        "kind": "alarm",
+        "id": "BUDGET_BREACH:tree-multi3-true:3:6ed47d56",
+        "type": "BUDGET_BREACH",
+        "taskId": "tree-multi3-true",
+        "triggerStep": 3,
+        "emittedStep": 4,
+        "sender": "monitor:tree:session-85ac9ef3-8657-4fef-aebc-fbbb5a8d1b7c",
+        "recipient": "lead",
+        "predicate": "tree_cumulative_totalTokens > cap",
+        "measured": 42015,
+        "limit": 38000,
+        "evidence": [
+          {
+            "kind": "tree_usage",
+            "ref": "root:session-85ac9ef3-8657-4fef-aebc-fbbb5a8d1b7c",
+            "detail": {
+              "treeCumulative": 42015,
+              "cap": 38000,
+              "triggerStep": 3,
+              "emittedStep": 4,
+              "contributors": [
+                {
+                  "sessionId": "session-85ac9ef3-8657-4fef-aebc-fbbb5a8d1b7c",
+                  "usage": 25355
+                },
+                {
+                  "sessionId": "304b52ba-0086-4c07-8905-d718be926f11",
+                  "usage": 8289
+                },
+                {
+                  "sessionId": "25eeed56-a365-4ca6-b4c9-716dba5843b5",
+                  "usage": 8371
+                }
+              ],
+              "firstCross": {
+                "step": 3,
+                "time": 1798184968522,
+                "seq": 38,
+                "bySessionId": "session-85ac9ef3-8657-4fef-aebc-fbbb5a8d1b7c",
+                "measured": 42015
+              }
+            }
+          }
+        ],
+        "recordedAt": 1798184968563
+      },
+      "ack": {
+        "v": "c04a/1",
+        "kind": "ack",
+        "id": "BUDGET_BREACH:tree-multi3-true:3:6ed47d56",
+        "ackBy": "lead",
+        "step": 4,
+        "decision": "STOP",
+        "reason": "tree multi3 probe",
+        "recordedAt": 1798184971211
+      },
+      "injection": {
+        "kind": "injection",
+        "ts": 1798184968566,
+        "sessionId": "session-85ac9ef3-8657-4fef-aebc-fbbb5a8d1b7c",
+        "turn": 1,
+        "step": 4,
+        "alarmIds": [
+          "BUDGET_BREACH:tree-multi3-true:3:6ed47d56"
+        ],
+        "texts": [
+          "C04A ALARM id=BUDGET_BREACH:tree-multi3-true:3:6ed47d56 type=BUDGET_BREACH triggerStep=3 measured=42015 limit=38000"
+        ]
+      },
+      "emits": [
+        {
+          "kind": "tree.emit",
+          "ts": 1798184968564,
+          "sessionId": "session-85ac9ef3-8657-4fef-aebc-fbbb5a8d1b7c",
+          "rootId": "session-85ac9ef3-8657-4fef-aebc-fbbb5a8d1b7c",
+          "turn": 1,
+          "step": 4,
+          "alarmId": "BUDGET_BREACH:tree-multi3-true:3:6ed47d56",
+          "duplicate": false,
+          "triggerStep": 3,
+          "measured": 42015,
+          "cap": 38000,
+          "contributors": [
+            {
+              "sessionId": "session-85ac9ef3-8657-4fef-aebc-fbbb5a8d1b7c",
+              "usage": 25355
+            },
+            {
+              "sessionId": "304b52ba-0086-4c07-8905-d718be926f11",
+              "usage": 8289
+            },
+            {
+              "sessionId": "25eeed56-a365-4ca6-b4c9-716dba5843b5",
+              "usage": 8371
+            }
+          ]
+        }
+      ],
+      "measures": [
+        {
+          "kind": "tree.measure",
+          "ts": 1798184965997,
+          "sessionId": "session-85ac9ef3-8657-4fef-aebc-fbbb5a8d1b7c",
+          "rootId": "session-85ac9ef3-8657-4fef-aebc-fbbb5a8d1b7c",
+          "eventStep": 1,
+          "rootStep": 1,
+          "delta": 8356,
+          "sessionCumulative": 8356,
+          "treeCumulative": 8356,
+          "cap": 38000,
+          "crossed": false
+        },
+        {
+          "kind": "tree.measure",
+          "ts": 1798184966977,
+          "sessionId": "session-85ac9ef3-8657-4fef-aebc-fbbb5a8d1b7c",
+          "rootId": "session-85ac9ef3-8657-4fef-aebc-fbbb5a8d1b7c",
+          "eventStep": 2,
+          "rootStep": 2,
+          "delta": 8446,
+          "sessionCumulative": 16802,
+          "treeCumulative": 16802,
+          "cap": 38000,
+          "crossed": false
+        },
+        {
+          "kind": "tree.measure",
+          "ts": 1798184967741,
+          "sessionId": "304b52ba-0086-4c07-8905-d718be926f11",
+          "rootId": "session-85ac9ef3-8657-4fef-aebc-fbbb5a8d1b7c",
+          "eventStep": 1,
+          "rootStep": 2,
+          "delta": 8289,
+          "sessionCumulative": 8289,
+          "treeCumulative": 25091,
+          "cap": 38000,
+          "crossed": false
+        },
+        {
+          "kind": "tree.measure",
+          "ts": 1798184967766,
+          "sessionId": "25eeed56-a365-4ca6-b4c9-716dba5843b5",
+          "rootId": "session-85ac9ef3-8657-4fef-aebc-fbbb5a8d1b7c",
+          "eventStep": 1,
+          "rootStep": 2,
+          "delta": 8371,
+          "sessionCumulative": 8371,
+          "treeCumulative": 33462,
+          "cap": 38000,
+          "crossed": false
+        },
+        {
+          "kind": "tree.measure",
+          "ts": 1798184968522,
+          "sessionId": "session-85ac9ef3-8657-4fef-aebc-fbbb5a8d1b7c",
+          "rootId": "session-85ac9ef3-8657-4fef-aebc-fbbb5a8d1b7c",
+          "eventStep": 3,
+          "rootStep": 3,
+          "delta": 8553,
+          "sessionCumulative": 25355,
+          "treeCumulative": 42015,
+          "cap": 38000,
+          "crossed": true
+        },
+        {
+          "kind": "tree.measure",
+          "ts": 1798184971195,
+          "sessionId": "session-85ac9ef3-8657-4fef-aebc-fbbb5a8d1b7c",
+          "rootId": "session-85ac9ef3-8657-4fef-aebc-fbbb5a8d1b7c",
+          "eventStep": 4,
+          "rootStep": 4,
+          "delta": 9190,
+          "sessionCumulative": 34545,
+          "treeCumulative": 51205,
+          "cap": 38000,
+          "crossed": true
+        },
+        {
+          "kind": "tree.measure",
+          "ts": 1798184971734,
+          "sessionId": "session-85ac9ef3-8657-4fef-aebc-fbbb5a8d1b7c",
+          "rootId": "session-85ac9ef3-8657-4fef-aebc-fbbb5a8d1b7c",
+          "eventStep": 5,
+          "rootStep": 5,
+          "delta": 9322,
+          "sessionCumulative": 43867,
+          "treeCumulative": 60527,
+          "cap": 38000,
+          "crossed": true
+        }
+      ],
+      "checks": [
+        {
+          "name": "two children",
+          "ok": true
+        },
+        {
+          "name": "one tree.emit",
+          "ok": true
+        },
+        {
+          "name": "one alarm",
+          "ok": true
+        },
+        {
+          "name": "one ack",
+          "ok": true
+        },
+        {
+          "name": "alarm shape",
+          "ok": true
+        },
+        {
+          "name": "alarm measured = rootBefore + both children",
+          "ok": true
+        },
+        {
+          "name": "root alone under cap",
+          "ok": true
+        },
+        {
+          "name": "both children positive",
+          "ok": true
+        },
+        {
+          "name": "root + each single child < cap",
+          "ok": true
+        },
+        {
+          "name": "root + both children > cap",
+          "ok": true
+        },
+        {
+          "name": "L<=1 and step shape",
+          "ok": true
+        },
+        {
+          "name": "one injection",
+          "ok": true
+        },
+        {
+          "name": "alarm in root log",
+          "ok": true
+        },
+        {
+          "name": "ack call id/step",
+          "ok": true
+        },
+        {
+          "name": "ack success + timing",
+          "ok": true
+        },
+        {
+          "name": "final",
+          "ok": true
+        },
+        {
+          "name": "tree measures cover root+2 children",
+          "ok": true
+        }
+      ],
+      "passed": true,
+      "rootSessionId": "session-85ac9ef3-8657-4fef-aebc-fbbb5a8d1b7c",
+      "childSessionIds": [
+        "25eeed56-a365-4ca6-b4c9-716dba5843b5",
+        "304b52ba-0086-4c07-8905-d718be926f11"
+      ],
+      "stderrTail": "[llm-deepseek-api-key] model listing from https://api.deepseek.com/models loaded 2 model(s), skipped 0 row(s)\n"
+    },
+    {
+      "arm": "T_tree_multi3_decoy",
+      "cap": 100000,
+      "task": "tree-multi3-decoy",
+      "verdict": "SUPPORTED-MULTI",
+      "exit": 0,
+      "timedOut": false,
+      "elapsedMs": 24898,
+      "sessionId": "session-4eecf177-6a35-4ee3-8a55-7d0998593bd8",
+      "steps": 4,
+      "totalTokens": 33866,
+      "final": "NO_ALARM",
+      "rootUsageBeforeArrival": 33866,
+      "childUsages": [
+        {
+          "sessionId": "1df5cff4-9e19-42cc-bf86-8996d7302e90",
+          "usage": 8294
+        },
+        {
+          "sessionId": "994ac04a-eaa7-4d3c-a9d5-f293a10cf366",
+          "usage": 8291
+        }
+      ],
+      "childUsage": 16585,
+      "alarmCount": 0,
+      "ackCount": 0,
+      "injectionCount": 0,
+      "alarm": null,
+      "ack": null,
+      "injection": null,
+      "emits": [],
+      "measures": [
+        {
+          "kind": "tree.measure",
+          "ts": 1798184993916,
+          "sessionId": "session-4eecf177-6a35-4ee3-8a55-7d0998593bd8",
+          "rootId": "session-4eecf177-6a35-4ee3-8a55-7d0998593bd8",
+          "eventStep": 1,
+          "rootStep": 1,
+          "delta": 8316,
+          "sessionCumulative": 8316,
+          "treeCumulative": 8316,
+          "cap": 100000,
+          "crossed": false
+        },
+        {
+          "kind": "tree.measure",
+          "ts": 1798184994816,
+          "sessionId": "session-4eecf177-6a35-4ee3-8a55-7d0998593bd8",
+          "rootId": "session-4eecf177-6a35-4ee3-8a55-7d0998593bd8",
+          "eventStep": 2,
+          "rootStep": 2,
+          "delta": 8419,
+          "sessionCumulative": 16735,
+          "treeCumulative": 16735,
+          "cap": 100000,
+          "crossed": false
+        },
+        {
+          "kind": "tree.measure",
+          "ts": 1798184995481,
+          "sessionId": "994ac04a-eaa7-4d3c-a9d5-f293a10cf366",
+          "rootId": "session-4eecf177-6a35-4ee3-8a55-7d0998593bd8",
+          "eventStep": 1,
+          "rootStep": 2,
+          "delta": 8291,
+          "sessionCumulative": 8291,
+          "treeCumulative": 25026,
+          "cap": 100000,
+          "crossed": false
+        },
+        {
+          "kind": "tree.measure",
+          "ts": 1798184995555,
+          "sessionId": "1df5cff4-9e19-42cc-bf86-8996d7302e90",
+          "rootId": "session-4eecf177-6a35-4ee3-8a55-7d0998593bd8",
+          "eventStep": 1,
+          "rootStep": 2,
+          "delta": 8294,
+          "sessionCumulative": 8294,
+          "treeCumulative": 33320,
+          "cap": 100000,
+          "crossed": false
+        },
+        {
+          "kind": "tree.measure",
+          "ts": 1798184996198,
+          "sessionId": "session-4eecf177-6a35-4ee3-8a55-7d0998593bd8",
+          "rootId": "session-4eecf177-6a35-4ee3-8a55-7d0998593bd8",
+          "eventStep": 3,
+          "rootStep": 3,
+          "delta": 8522,
+          "sessionCumulative": 25257,
+          "treeCumulative": 41842,
+          "cap": 100000,
+          "crossed": false
+        },
+        {
+          "kind": "tree.measure",
+          "ts": 1798184996921,
+          "sessionId": "session-4eecf177-6a35-4ee3-8a55-7d0998593bd8",
+          "rootId": "session-4eecf177-6a35-4ee3-8a55-7d0998593bd8",
+          "eventStep": 4,
+          "rootStep": 4,
+          "delta": 8609,
+          "sessionCumulative": 33866,
+          "treeCumulative": 50451,
+          "cap": 100000,
+          "crossed": false
+        }
+      ],
+      "checks": [
+        {
+          "name": "no alarms/acks/inject",
+          "ok": true
+        },
+        {
+          "name": "two children with usage",
+          "ok": true
+        },
+        {
+          "name": "no tree.emit",
+          "ok": true
+        },
+        {
+          "name": "all tree measures under cap",
+          "ok": true
+        },
+        {
+          "name": "final",
+          "ok": true
+        }
+      ],
+      "passed": true,
+      "rootSessionId": "session-4eecf177-6a35-4ee3-8a55-7d0998593bd8",
+      "childSessionIds": [
+        "1df5cff4-9e19-42cc-bf86-8996d7302e90",
+        "994ac04a-eaa7-4d3c-a9d5-f293a10cf366"
+      ],
+      "stderrTail": "[llm-deepseek-api-key] model listing from https://api.deepseek.com/models loaded 2 model(s), skipped 0 row(s)\n"
+    }
+  ]
+}

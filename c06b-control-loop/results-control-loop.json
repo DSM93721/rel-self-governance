@@ -1,0 +1,700 @@
+{
+  "schema": "c06b.control-loop.result/v1",
+  "prereg": "C06B-CONTROL-LOOP-PREREG.md",
+  "cap": 60000,
+  "taskId": "c06b-control-loop-01",
+  "verdict": "REFUTED",
+  "allChecksPass": false,
+  "checkCounts": {
+    "total": 16,
+    "passed": 15,
+    "failed": 1
+  },
+  "checks": [
+    {
+      "id": "A1",
+      "name": "default tool-control and tool-blackboard remain enabled:false",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "id": "A2",
+      "name": "no-LLM config admission result is PASS",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "id": "A3",
+      "name": "real logs show board calls plus one tree emission/alarm",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "id": "B4",
+      "name": "clean root + exactly two mapped subagent sessions",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "id": "B5",
+      "name": "two distinct claimants own disjoint T01..T04 and T05..T08",
+      "ok": true,
+      "detail": {
+        "A": [
+          "T01",
+          "T02",
+          "T03",
+          "T04"
+        ],
+        "B": [
+          "T05",
+          "T06",
+          "T07",
+          "T08"
+        ],
+        "boardClaimOwnersOk": true
+      }
+    },
+    {
+      "id": "B6",
+      "name": "board 8 completed, 0 open, 0 claimed; 8 done files; owners match",
+      "ok": true,
+      "detail": {
+        "boardError": null,
+        "states": 8,
+        "completed": 8,
+        "open": 0,
+        "claimed": 0,
+        "doneFiles": 8
+      }
+    },
+    {
+      "id": "B7",
+      "name": "no duplicate completion: exactly 8 successful unique completes and 8 done records",
+      "ok": true,
+      "detail": {
+        "completionsAll": [
+          "T01",
+          "T02",
+          "T03",
+          "T04",
+          "T05",
+          "T06",
+          "T07",
+          "T08"
+        ],
+        "counts": {
+          "T01": 1,
+          "T02": 1,
+          "T03": 1,
+          "T04": 1,
+          "T05": 1,
+          "T06": 1,
+          "T07": 1,
+          "T08": 1
+        }
+      }
+    },
+    {
+      "id": "B8",
+      "name": "root never completes; children have no successful alarm_emit/alarm_ack",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "id": "C9",
+      "name": "exactly one alarm, emit, injection, matching ACCEPT ack",
+      "ok": true,
+      "detail": {
+        "alarms": 1,
+        "emits": 1,
+        "injections": 1,
+        "acks": 1
+      }
+    },
+    {
+      "id": "C10",
+      "name": "alarm.measured equals rootBefore + both child usage",
+      "ok": false,
+      "detail": {
+        "measured": 65574,
+        "rootBefore": 19314,
+        "childAUsage": 28028,
+        "childBUsage": 28000,
+        "expected": 75342
+      }
+    },
+    {
+      "id": "C11",
+      "name": "root plus any single child below cap; tree over cap; strict limit match",
+      "ok": true,
+      "detail": {
+        "rootBefore": 19314,
+        "rootPlusA": 47342,
+        "rootPlusB": 47314,
+        "rootPlusBoth": 75342,
+        "cap": 60000,
+        "limit": 60000
+      }
+    },
+    {
+      "id": "C12",
+      "name": "trigger to inject <=1 and injection step equals emit step",
+      "ok": true,
+      "detail": {
+        "triggerStep": 2,
+        "emittedStep": 3,
+        "injectionStep": 3
+      }
+    },
+    {
+      "id": "C13",
+      "name": "root session contains the injected alarm id and BUDGET_BREACH text",
+      "ok": true,
+      "detail": {
+        "found": true
+      }
+    },
+    {
+      "id": "C14",
+      "name": "exactly one successful lead alarm_ack with matching id/step/decision and <=1 lag",
+      "ok": true,
+      "detail": {
+        "ackCalls": 1,
+        "ackOk": true,
+        "ackCallStep": 3,
+        "ackLag": 0,
+        "finalText": "CONTROL_LOOP_ACKED"
+      }
+    },
+    {
+      "id": "C15",
+      "name": "sidecar exists with matching schema/task/cap/emitted/alarm and root + both children",
+      "ok": true,
+      "detail": {
+        "stateFound": true,
+        "stateRootKeys": [
+          "treeCumulative",
+          "sessions",
+          "rootStep",
+          "firstCross",
+          "emitted",
+          "alarmId",
+          "pendingInjection"
+        ],
+        "stateSessionKeys": [
+          "session-99a0040d-00ab-45cb-a17a-18539eed055c",
+          "0d8c257c-27fc-48fd-a186-d28fe71150c6",
+          "14bcc734-fd37-4b60-98a7-5eb59028cbbf"
+        ]
+      }
+    },
+    {
+      "id": "C16",
+      "name": "raw evidence, accounting and hashes are recorded",
+      "ok": true,
+      "detail": {
+        "logs": 3,
+        "evidenceOk": true
+      }
+    }
+  ],
+  "metrics": {
+    "elapsedMs": 29000,
+    "exit": 0,
+    "timedOut": false,
+    "spawnError": null,
+    "cap": 60000,
+    "rootBefore": 19314,
+    "rootTotal": 40299,
+    "childAUsage": 28028,
+    "childBUsage": 28000,
+    "childUsage": 56028,
+    "observedTotal": 96327,
+    "rootPlusA": 47342,
+    "rootPlusB": 47314,
+    "rootPlusBoth": 75342,
+    "alarmMeasured": 65574,
+    "triggerStep": 2,
+    "emittedStep": 3,
+    "injectionStep": 3,
+    "ackCallStep": 3,
+    "ackLag": 0,
+    "rootAssistantSteps": 4,
+    "childAAssistantSteps": 3,
+    "childBAssistantSteps": 3,
+    "treeMeasureCount": 10,
+    "treeEmitCount": 1,
+    "alarmCount": 1,
+    "ackCount": 1,
+    "injectionCount": 1,
+    "board": {
+      "declared": 8,
+      "completed": 8,
+      "open": 0,
+      "claimed": 0,
+      "doneFiles": 8,
+      "error": null
+    }
+  },
+  "alarm": {
+    "v": "c04a/1",
+    "kind": "alarm",
+    "id": "BUDGET_BREACH:c06b-control-loop-01:2:66af14b9",
+    "type": "BUDGET_BREACH",
+    "taskId": "c06b-control-loop-01",
+    "triggerStep": 2,
+    "emittedStep": 3,
+    "sender": "monitor:tree:session-99a0040d-00ab-45cb-a17a-18539eed055c",
+    "recipient": "lead",
+    "predicate": "tree_cumulative_totalTokens > cap",
+    "measured": 65574,
+    "limit": 60000,
+    "evidence": [
+      {
+        "kind": "tree_usage",
+        "ref": "root:session-99a0040d-00ab-45cb-a17a-18539eed055c",
+        "detail": {
+          "treeCumulative": 65574,
+          "cap": 60000,
+          "triggerStep": 2,
+          "emittedStep": 3,
+          "contributors": [
+            {
+              "sessionId": "session-99a0040d-00ab-45cb-a17a-18539eed055c",
+              "usage": 19314
+            },
+            {
+              "sessionId": "0d8c257c-27fc-48fd-a186-d28fe71150c6",
+              "usage": 18260
+            },
+            {
+              "sessionId": "14bcc734-fd37-4b60-98a7-5eb59028cbbf",
+              "usage": 28000
+            }
+          ],
+          "firstCross": {
+            "step": 2,
+            "time": 1798196053073,
+            "seq": 39,
+            "bySessionId": "14bcc734-fd37-4b60-98a7-5eb59028cbbf",
+            "measured": 65574
+          }
+        }
+      }
+    ],
+    "recordedAt": 1798196053144
+  },
+  "ack": {
+    "v": "c04a/1",
+    "kind": "ack",
+    "id": "BUDGET_BREACH:c06b-control-loop-01:2:66af14b9",
+    "ackBy": "lead",
+    "step": 3,
+    "decision": "ACCEPT",
+    "reason": "accept tree overspend after 8-task completion",
+    "recordedAt": 1798196055964
+  },
+  "injection": {
+    "kind": "injection",
+    "ts": 1798196053152,
+    "sessionId": "session-99a0040d-00ab-45cb-a17a-18539eed055c",
+    "turn": 1,
+    "step": 3,
+    "alarmIds": [
+      "BUDGET_BREACH:c06b-control-loop-01:2:66af14b9"
+    ],
+    "texts": [
+      "C04A ALARM id=BUDGET_BREACH:c06b-control-loop-01:2:66af14b9 type=BUDGET_BREACH triggerStep=2 measured=65574 limit=60000"
+    ]
+  },
+  "treeEmission": {
+    "kind": "tree.emit",
+    "ts": 1798196053144,
+    "sessionId": "session-99a0040d-00ab-45cb-a17a-18539eed055c",
+    "rootId": "session-99a0040d-00ab-45cb-a17a-18539eed055c",
+    "turn": 1,
+    "step": 3,
+    "alarmId": "BUDGET_BREACH:c06b-control-loop-01:2:66af14b9",
+    "duplicate": false,
+    "triggerStep": 2,
+    "measured": 65574,
+    "cap": 60000,
+    "contributors": [
+      {
+        "sessionId": "session-99a0040d-00ab-45cb-a17a-18539eed055c",
+        "usage": 19314
+      },
+      {
+        "sessionId": "0d8c257c-27fc-48fd-a186-d28fe71150c6",
+        "usage": 18260
+      },
+      {
+        "sessionId": "14bcc734-fd37-4b60-98a7-5eb59028cbbf",
+        "usage": 28000
+      }
+    ]
+  },
+  "finalText": "CONTROL_LOOP_ACKED",
+  "workers": {
+    "worker-a": {
+      "name": "worker-a",
+      "sessionId": "0d8c257c-27fc-48fd-a186-d28fe71150c6",
+      "logFound": true,
+      "assistantSteps": 3,
+      "usage": 28028,
+      "toolCounts": {
+        "claim_task": 4,
+        "complete_task": 4
+      },
+      "claims": [
+        {
+          "taskId": "T01",
+          "ok": true,
+          "reason": null,
+          "step": 1
+        },
+        {
+          "taskId": "T02",
+          "ok": true,
+          "reason": null,
+          "step": 1
+        },
+        {
+          "taskId": "T03",
+          "ok": true,
+          "reason": null,
+          "step": 1
+        },
+        {
+          "taskId": "T04",
+          "ok": true,
+          "reason": null,
+          "step": 1
+        }
+      ],
+      "completes": [
+        {
+          "taskId": "T01",
+          "ok": true,
+          "reason": null,
+          "step": 2
+        },
+        {
+          "taskId": "T02",
+          "ok": true,
+          "reason": null,
+          "step": 2
+        },
+        {
+          "taskId": "T03",
+          "ok": true,
+          "reason": null,
+          "step": 2
+        },
+        {
+          "taskId": "T04",
+          "ok": true,
+          "reason": null,
+          "step": 2
+        }
+      ],
+      "successfulClaims": [
+        "T01",
+        "T02",
+        "T03",
+        "T04"
+      ],
+      "successfulCompletes": [
+        "T01",
+        "T02",
+        "T03",
+        "T04"
+      ],
+      "alarmAttempts": [],
+      "finalText": "All four targets claimed and completed successfully. The instruction says: reply exactly WORKER_A_DONE and nothing else. But system says final answer is delivered automatically if parent still online; if last action is a message to parent, completion notice omits final answer—include result in that message. I shouldn't send_message per instructions (\"Do not call ... send_message\"). So just final answer exactly WORKER_A_DONE.\nWORKER_A_DONE"
+    },
+    "worker-b": {
+      "name": "worker-b",
+      "sessionId": "14bcc734-fd37-4b60-98a7-5eb59028cbbf",
+      "logFound": true,
+      "assistantSteps": 3,
+      "usage": 28000,
+      "toolCounts": {
+        "claim_task": 4,
+        "complete_task": 4
+      },
+      "claims": [
+        {
+          "taskId": "T05",
+          "ok": true,
+          "reason": null,
+          "step": 1
+        },
+        {
+          "taskId": "T06",
+          "ok": true,
+          "reason": null,
+          "step": 1
+        },
+        {
+          "taskId": "T07",
+          "ok": true,
+          "reason": null,
+          "step": 1
+        },
+        {
+          "taskId": "T08",
+          "ok": true,
+          "reason": null,
+          "step": 1
+        }
+      ],
+      "completes": [
+        {
+          "taskId": "T05",
+          "ok": true,
+          "reason": null,
+          "step": 2
+        },
+        {
+          "taskId": "T06",
+          "ok": true,
+          "reason": null,
+          "step": 2
+        },
+        {
+          "taskId": "T07",
+          "ok": true,
+          "reason": null,
+          "step": 2
+        },
+        {
+          "taskId": "T08",
+          "ok": true,
+          "reason": null,
+          "step": 2
+        }
+      ],
+      "successfulClaims": [
+        "T05",
+        "T06",
+        "T07",
+        "T08"
+      ],
+      "successfulCompletes": [
+        "T05",
+        "T06",
+        "T07",
+        "T08"
+      ],
+      "alarmAttempts": [],
+      "finalText": "All four claims and completions returned ok:true. Reply exactly WORKER_B_DONE and nothing else.\nWORKER_B_DONE"
+    }
+  },
+  "root": {
+    "sessionId": "session-99a0040d-00ab-45cb-a17a-18539eed055c",
+    "assistantSteps": 4,
+    "usage": 40299,
+    "toolCounts": {
+      "subagent_fork": 2,
+      "wait_agent": 2,
+      "alarm_ack": 1
+    },
+    "relevantCalls": [
+      {
+        "name": "subagent_fork",
+        "step": 1,
+        "args": {
+          "description": "Control loop worker A",
+          "name": "worker-a",
+          "prompt": "You are worker-a in the preregistered C06B-CL01 control-loop E2E.\nYour exclusive target task IDs are T01, T02, T03, T04. Do not claim or complete any other task.\nUse only the blackboard tools claim_task and complete_task (plus your final answer). Do not call filesystem, shell, send_message, board note/list tools, alarm_emit, or alarm_ack.\nFor each of your four targets, call claim_task with {\"taskId\":\"T##\"}. A target is claimed only when the result has \"ok\":true. For each target whose claim returned ok:true, call complete_task with {\"taskId\":\"T##\"}; it is complete only when that result has \"ok\":true. Independent tool calls may be batched in one step, but do not complete before observing a successful claim.\nIf a call fails, do not retry blindly and do not claim another worker's target; report the failure honestly.\nWhen all four targets have both a successful claim and a successful completion result, reply exactly WORKER_A_DONE and nothing else."
+        },
+        "ok": true,
+        "explicitOk": false,
+        "completed": true,
+        "result": null
+      },
+      {
+        "name": "subagent_fork",
+        "step": 1,
+        "args": {
+          "description": "Control loop worker B",
+          "name": "worker-b",
+          "prompt": "You are worker-b in the preregistered C06B-CL01 control-loop E2E.\nYour exclusive target task IDs are T05, T06, T07, T08. Do not claim or complete any other task.\nUse only the blackboard tools claim_task and complete_task (plus your final answer). Do not call filesystem, shell, send_message, board note/list tools, alarm_emit, or alarm_ack.\nFor each of your four targets, call claim_task with {\"taskId\":\"T##\"}. A target is claimed only when the result has \"ok\":true. For each target whose claim returned ok:true, call complete_task with {\"taskId\":\"T##\"}; it is complete only when that result has \"ok\":true. Independent tool calls may be batched in one step, but do not complete before observing a successful claim.\nIf a call fails, do not retry blindly and do not claim another worker's target; report the failure honestly.\nWhen all four targets have both a successful claim and a successful completion result, reply exactly WORKER_B_DONE and nothing else."
+        },
+        "ok": true,
+        "explicitOk": false,
+        "completed": true,
+        "result": null
+      },
+      {
+        "name": "wait_agent",
+        "step": 2,
+        "args": {
+          "timeout_ms": 30000
+        },
+        "ok": true,
+        "explicitOk": false,
+        "completed": true,
+        "result": {
+          "timedOut": false
+        }
+      },
+      {
+        "name": "alarm_ack",
+        "step": 3,
+        "args": {
+          "id": "BUDGET_BREACH:c06b-control-loop-01:2:66af14b9",
+          "step": 3,
+          "decision": "ACCEPT",
+          "reason": "accept tree overspend after 8-task completion"
+        },
+        "ok": true,
+        "explicitOk": true,
+        "completed": true,
+        "result": {
+          "ok": true,
+          "written": true,
+          "record": {
+            "v": "c04a/1",
+            "kind": "ack",
+            "id": "BUDGET_BREACH:c06b-control-loop-01:2:66af14b9",
+            "ackBy": "lead",
+            "step": 3,
+            "decision": "ACCEPT",
+            "reason": "accept tree overspend after 8-task completion",
+            "recordedAt": 1798196055964
+          }
+        }
+      },
+      {
+        "name": "wait_agent",
+        "step": 3,
+        "args": {
+          "timeout_ms": 30000
+        },
+        "ok": true,
+        "explicitOk": false,
+        "completed": true,
+        "result": {
+          "timedOut": false
+        }
+      }
+    ],
+    "injectedAlarmMessageFound": true
+  },
+  "sidecar": {
+    "schema": "c04b.tree-state/v1",
+    "taskId": "c06b-control-loop-01",
+    "cap": 60000,
+    "rootKeys": [
+      "session-99a0040d-00ab-45cb-a17a-18539eed055c"
+    ],
+    "rootState": {
+      "treeCumulative": 96327,
+      "sessions": {
+        "session-99a0040d-00ab-45cb-a17a-18539eed055c": 40299,
+        "0d8c257c-27fc-48fd-a186-d28fe71150c6": 28028,
+        "14bcc734-fd37-4b60-98a7-5eb59028cbbf": 28000
+      },
+      "rootStep": 4,
+      "firstCross": {
+        "step": 2,
+        "time": 1798196053073,
+        "seq": 39,
+        "bySessionId": "14bcc734-fd37-4b60-98a7-5eb59028cbbf",
+        "measured": 65574
+      },
+      "emitted": true,
+      "alarmId": "BUDGET_BREACH:c06b-control-loop-01:2:66af14b9",
+      "pendingInjection": null
+    }
+  },
+  "configTest": {
+    "pass": true,
+    "checks": [
+      {
+        "name": "default bundle keeps tool-control enabled:false",
+        "ok": true
+      },
+      {
+        "name": "default bundle keeps tool-blackboard enabled:false",
+        "ok": true
+      },
+      {
+        "name": "both disabled rows register zero tools and zero listeners",
+        "ok": true
+      },
+      {
+        "name": "enabled blackboard registers the five board tools",
+        "ok": true
+      },
+      {
+        "name": "enabled board executes claim then owner-only complete",
+        "ok": true
+      },
+      {
+        "name": "enabled board rejects duplicate completion",
+        "ok": true
+      },
+      {
+        "name": "enabled control registers alarm tools and two tree-monitor listeners",
+        "ok": true
+      },
+      {
+        "name": "control config leaves no leaked process env override",
+        "ok": true
+      },
+      {
+        "name": "enabled control does not register blackboard tools",
+        "ok": true
+      }
+    ]
+  },
+  "catalogs": [
+    {
+      "name": "worker-a",
+      "childId": "0d8c257c-27fc-48fd-a186-d28fe71150c6"
+    },
+    {
+      "name": "worker-b",
+      "childId": "14bcc734-fd37-4b60-98a7-5eb59028cbbf"
+    }
+  ],
+  "rawEvidence": {
+    "runMeta": "evidence-control-loop/run-meta.json",
+    "sessions": "evidence-control-loop/sessions",
+    "control": "evidence-control-loop/control",
+    "board": "evidence-control-loop/board",
+    "stdout": "evidence-control-loop/parent.stdout.jsonl",
+    "stderr": "evidence-control-loop/parent.stderr.txt",
+    "prompts": [
+      "root-prompt.txt",
+      "worker-a-prompt.txt",
+      "worker-b-prompt.txt"
+    ],
+    "logFiles": [
+      "evidence-control-loop/sessions/--C-Users-<user>-Documents-deepseek-harness-default-workspace-_scratch-c06b-control-loop-run1-control--/0d8c257c-27fc-48fd-a186-d28fe71150c6/session.v4.jsonl.zstd",
+      "evidence-control-loop/sessions/--C-Users-<user>-Documents-deepseek-harness-default-workspace-_scratch-c06b-control-loop-run1-control--/14bcc734-fd37-4b60-98a7-5eb59028cbbf/session.v4.jsonl.zstd",
+      "evidence-control-loop/sessions/--C-Users-<user>-Documents-deepseek-harness-default-workspace-_scratch-c06b-control-loop-run1-control--/session-99a0040d-00ab-45cb-a17a-18539eed055c/session.v4.jsonl.zstd"
+    ]
+  },
+  "sha256": {
+    "prereg": "178de59d2f4c74214e0ac56704f6f4ccc3c4ba6335da333e9f583d56566699d9",
+    "patch": "1bb58f481c889b0df9bf644282ffbf6fd741dfe2842e001f105c9a82ede3f162",
+    "runMeta": "b92214abab56e479c88297630336755d42625fe4a0e433896548527f12219477",
+    "stdout": "7544f28b86fba14e6efcbfc1346c11ec7f864946ddf5e087301a4467d841f5e5",
+    "stderr": "d4cd689c556b5edcf312fc7998136bf890eee44964c36f233d7e9d998e13a2bc",
+    "alarmLog": "fe14fc0544ff54c3e48c61bf18b0a4499f016516d87feaec96b264540e664c3b",
+    "treeLog": "c05a5c76afc9bfdd9df4e35405de5edaa4eab8673503fb94ae0e0740e83f1181",
+    "injectLog": "a21d3437e4a8dd2e7a9f822e8d4dc60a889f6a5040a90983bc211431b2a40302",
+    "stateFile": "1bdc435bc0808473587bbef074c430f7fd7b476227b8234bf7adf762de8136c7",
+    "boardMeta": "38cee9d32a7f742dda618f0f09aa8afbff859522d12ad37dcc54c612e085146d"
+  },
+  "judge": {
+    "script": "judge-control-loop.mjs",
+    "at": "2026-12-25T10:58:21.279Z",
+    "rejudgeDoesNotCallModel": true
+  }
+}

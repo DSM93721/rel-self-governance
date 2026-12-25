@@ -1,6 +1,6 @@
 {
   "schema": "rel.publish-manifest/v1",
-  "generated_at": "2026-12-25T09:56:07.322Z",
+  "generated_at": "2026-12-25T10:59:58.026Z",
   "repository": "DSM93721/rel-self-governance",
   "files": [
     {
@@ -50,8 +50,8 @@
     },
     {
       "path": "behavioral-diversity/collect-arc.mjs",
-      "bytes": 1904,
-      "sha256": "65b58a222d678f11a0e284dd1f68b97781b0511c9c14aad8248a51c45ac013cd"
+      "bytes": 1905,
+      "sha256": "f7acd36300bd45385dc5c0b393f5a036974762e420afe2f9aa6614e04cc65fa2"
     },
     {
       "path": "behavioral-diversity/DIAGNOSIS-CONNECTION-STALL.md",
@@ -235,8 +235,8 @@
     },
     {
       "path": "brief.json",
-      "bytes": 2517,
-      "sha256": "f16d7d6a28b03c9ce877e34a26c7d29b59ab07180b2bc8196742f7cfe8a044a6"
+      "bytes": 2933,
+      "sha256": "4131c74bfde7dcc06b66ea984df088a3e27ff9ad0f40e7f5cc886b404cc2d052"
     },
     {
       "path": "C02A-VARIETY-LATTICE.md",
@@ -565,13 +565,13 @@
     },
     {
       "path": "c04b-monitor/results-v1.json",
-      "bytes": 5106,
-      "sha256": "7eb6c8c8085a49c645eecc2a7b94bbe997b5a450ba0b2be02cf7aa664ca970c9"
+      "bytes": 5108,
+      "sha256": "c4acff4d0db0dfef84d5e9973a26a08f041abd67ab22a9b3d8909ab414ad20c7"
     },
     {
       "path": "c04b-monitor/results.json",
-      "bytes": 6236,
-      "sha256": "ee6405143b819634940d1d6b61d0ec7e01e134048b37161498f398c0f129b68f"
+      "bytes": 6238,
+      "sha256": "da002d77dd195ed1a5e2ff1d1164a238561949474f09fc05b04a6b2265745adf"
     },
     {
       "path": "c04b-monitor/run-monitor.mjs",
@@ -724,6 +724,51 @@
       "sha256": "b217b26975ed7871bef02b5e594f1c8a6d9ee5debd93dcd292916be3d274689c"
     },
     {
+      "path": "c06b-control-loop/C06B-CONTROL-LOOP-PREREG.md",
+      "bytes": 9591,
+      "sha256": "178de59d2f4c74214e0ac56704f6f4ccc3c4ba6335da333e9f583d56566699d9"
+    },
+    {
+      "path": "c06b-control-loop/config-test-result.json",
+      "bytes": 1021,
+      "sha256": "a0a244e31feca66ca02630301d8f9ebc66bf68cece03bcbb3046e2a196d3ffb7"
+    },
+    {
+      "path": "c06b-control-loop/control-loop-config.test.mjs",
+      "bytes": 5188,
+      "sha256": "98ffc128b2e79ab790f70fb744c08baeea49975f1024d290250a607e4d2bead1"
+    },
+    {
+      "path": "c06b-control-loop/CONTROL-LOOP-VERIFY-PACK.md",
+      "bytes": 2784,
+      "sha256": "4c83bf5b3297f20f300f8d9f5a36b8e02c9de26b2e65cbe127db3a8435d9ad1e"
+    },
+    {
+      "path": "c06b-control-loop/control-loop.patch.yml",
+      "bytes": 1076,
+      "sha256": "1bb58f481c889b0df9bf644282ffbf6fd741dfe2842e001f105c9a82ede3f162"
+    },
+    {
+      "path": "c06b-control-loop/judge-control-loop.mjs",
+      "bytes": 21793,
+      "sha256": "f45a2e7abca64e3ec6041984549290b61cb598b5ac95ad69e3bc7186808b3553"
+    },
+    {
+      "path": "c06b-control-loop/RESULT.md",
+      "bytes": 7922,
+      "sha256": "3b3d0bc55204c13e444d2ac5dcfc1039f5758d881a221a5423ac3b8641263b71"
+    },
+    {
+      "path": "c06b-control-loop/results-control-loop.json",
+      "bytes": 19991,
+      "sha256": "3c1a23615ff86f35c836edb92c04921888eff8401bf66e23689d41562ff429c8"
+    },
+    {
+      "path": "c06b-control-loop/run-control-loop.mjs",
+      "bytes": 8715,
+      "sha256": "339782e4c4e570cd4d1e717ced907e0d6d97e484a4474811dcdbaaaecb555f1f"
+    },
+    {
       "path": "C12-OGAS-MINI-REPLICATION.md",
       "bytes": 5212,
       "sha256": "eae7a35ed75d8bee8b7f37dd86cc04fd42f645c15f148f94d0f16d7d2444f409"
@@ -745,13 +790,13 @@
     },
     {
       "path": "index.html",
-      "bytes": 37631,
-      "sha256": "e57b1fa2e2351c2955f0ebd7210bf8fee27485a74667175f7d8ecc195c43516d"
+      "bytes": 38778,
+      "sha256": "16e2bc6fe2e35121f2803c09793fbd3750cd131449f10860547bb0d2179987c3"
     },
     {
       "path": "LAB.md",
-      "bytes": 72901,
-      "sha256": "ae05e9c30c0a9367abf69b9d7cbc3087fd3defa4c34fca43a4c768886098ebdc"
+      "bytes": 76592,
+      "sha256": "e75fdb9c98e9520aa2af942d6db80626637bd8599c65a8a043f7c979ffef66fc"
     },
     {
       "path": "MIRROR-PROTOCOL.md",
@@ -1250,13 +1295,13 @@
     },
     {
       "path": "README.md",
-      "bytes": 1271,
-      "sha256": "8f3d96f5e7cc296df03219a57b6526106a2d084b400b0e50ccc7bd498ede2299"
+      "bytes": 1283,
+      "sha256": "24a1de605b4f6f8c9d5b697bbab3f843b19780fbc305522b9d0cf143e6bab09a"
     },
     {
       "path": "REL-SYNTHESIS.md",
-      "bytes": 15152,
-      "sha256": "e431515b13273b667393f25cb517f74a7aed8993a083ff4e3336de8a7513993b"
+      "bytes": 17825,
+      "sha256": "8dda63bfeaa2a5e32b80a263c04215a967bdbaf244c0a1ccf6e5b1bcd234482b"
     },
     {
       "path": "RESEARCH-BACKLOG.md",
@@ -1265,13 +1310,13 @@
     },
     {
       "path": "state.json",
-      "bytes": 19076,
-      "sha256": "1c41ecd5259ebe5ce71d5c54e60ecd8f32b72f891f6515d0c35a51018206f42e"
+      "bytes": 20004,
+      "sha256": "d12ca5024a408b48175209e1481080fe3ec704fe83f72566fff492248786c5e5"
     },
     {
       "path": "tools/build-site.mjs",
-      "bytes": 27518,
-      "sha256": "9adc63fd8ab28dc8f1b87af7233e24a222404c076c4ec2e5b532351ad1256826"
+      "bytes": 28133,
+      "sha256": "cedb5ab3a09639e8783f35d40afe6c9c7da0fd34547d78aa504720c09f481672"
     },
     {
       "path": "tools/gh-net.mjs",

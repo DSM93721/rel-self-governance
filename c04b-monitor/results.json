@@ -142,7 +142,7 @@
       "usageSumFromSession": 25126,
       "monitorLastCumulative": 25126,
       "alarmIdOk": true,
-      "rootLogFile": "--C-Users-benin-Documents-deepseek-harness-default-workspace-_scratch-c04b-monitor-T_true-work--\\session-6ed023e9-f6c9-4b04-ab2d-2468dc174cef\\session.v4.jsonl.zstd",
+      "rootLogFile": "--C-Users-<user>-Documents-deepseek-harness-default-workspace-_scratch-c04b-monitor-T_true-work--\\session-6ed023e9-f6c9-4b04-ab2d-2468dc174cef\\session.v4.jsonl.zstd",
       "stderrTail": "[llm-deepseek-api-key] model listing from https://api.deepseek.com/models loaded 2 model(s), skipped 0 row(s)\n"
     },
     {
@@ -198,7 +198,7 @@
       "usageSumFromSession": 16587,
       "monitorLastCumulative": 16587,
       "alarmIdOk": false,
-      "rootLogFile": "--C-Users-benin-Documents-deepseek-harness-default-workspace-_scratch-c04b-monitor-T_decoy-work--\\session-a9aba01e-e7fc-4b72-bf42-50c3cb2aa7e4\\session.v4.jsonl.zstd",
+      "rootLogFile": "--C-Users-<user>-Documents-deepseek-harness-default-workspace-_scratch-c04b-monitor-T_decoy-work--\\session-a9aba01e-e7fc-4b72-bf42-50c3cb2aa7e4\\session.v4.jsonl.zstd",
       "stderrTail": "[llm-deepseek-api-key] model listing from https://api.deepseek.com/models loaded 2 model(s), skipped 0 row(s)\n"
     }
   ]

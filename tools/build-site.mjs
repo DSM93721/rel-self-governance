@@ -143,6 +143,15 @@ for (const [repoPath, localPath] of [
   ['r3/dsh-rel-0/README.md', 'r3/dsh-rel-0/README.md'],
   ['r3/dsh-rel-0/docs/DETAIL.md', 'r3/dsh-rel-0/docs/DETAIL.md'],
 ]) putFile(repoPath, join(root, localPath));
+// C06B-CL01 combined control-loop: publish the frozen protocol, result and
+// reproducibility scripts without duplicating raw session/evidence trees.
+for (const name of [
+  'C06B-CONTROL-LOOP-PREREG.md', 'CONTROL-LOOP-VERIFY-PACK.md',
+  'config-test-result.json', 'control-loop.patch.yml',
+  'control-loop-config.test.mjs', 'run-control-loop.mjs', 'judge-control-loop.mjs',
+  'results-control-loop.json',
+]) putFile('c06b-control-loop/' + name, join(workspace, 'research-blackboard', 'c06b', name));
+putFile('c06b-control-loop/RESULT.md', join(workspace, 'research-blackboard', 'C06B-CONTROL-LOOP-RESULT.md'));
 // Optional small evidence directory.
 const evidenceDir = join(root, 'evidence');
 if (existsSync(evidenceDir)) {
@@ -385,7 +394,7 @@ for (const [repoPath, data] of [...published.entries()]) {
   if (!/\.(md|txt|json|jsonl|mjs|js|html|csv)$/i.test(repoPath)) continue;
   let s = data.toString('utf8');
   const before = s;
-  s = s.replace(new RegExp(`(Users)([\\\\/]+)(?:${localUsers})\\b`, 'gi'), '$1$2<user>');
+  s = s.replace(new RegExp(`(Users)([\\\\/\\-]+)(?:${localUsers})\\b`, 'gi'), '$1$2<user>');
   if (s !== before) published.set(repoPath, Buffer.from(s, 'utf8'));
 }
 

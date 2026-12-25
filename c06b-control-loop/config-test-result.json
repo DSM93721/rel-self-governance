@@ -1,0 +1,43 @@
+{
+  "schema": "c06b.control-loop.config-test/v1",
+  "at": "2026-12-25T10:52:20.790Z",
+  "pass": true,
+  "checks": [
+    {
+      "name": "default bundle keeps tool-control enabled:false",
+      "ok": true
+    },
+    {
+      "name": "default bundle keeps tool-blackboard enabled:false",
+      "ok": true
+    },
+    {
+      "name": "both disabled rows register zero tools and zero listeners",
+      "ok": true
+    },
+    {
+      "name": "enabled blackboard registers the five board tools",
+      "ok": true
+    },
+    {
+      "name": "enabled board executes claim then owner-only complete",
+      "ok": true
+    },
+    {
+      "name": "enabled board rejects duplicate completion",
+      "ok": true
+    },
+    {
+      "name": "enabled control registers alarm tools and two tree-monitor listeners",
+      "ok": true
+    },
+    {
+      "name": "control config leaves no leaked process env override",
+      "ok": true
+    },
+    {
+      "name": "enabled control does not register blackboard tools",
+      "ok": true
+    }
+  ]
+}

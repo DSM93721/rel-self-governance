@@ -1,7 +1,7 @@
 {
   "schema": "rel.self-mirror/v1",
-  "revision": 52,
-  "updated_at": "2026-12-25T16:44:18.889+08:00",
+  "revision": 53,
+  "updated_at": "2026-12-25T17:12:20.965+08:00",
   "repo": {
     "owner": "DSM93721",
     "name": "rel-self-governance",
@@ -29,10 +29,10 @@
     ]
   },
   "goal": "检验自反执行闭环（REL）是否能在长程受约束任务上，相对提示词-only、映照-only 与固定外部闸门，带来可重复的约束保持/任务成功增量且成本可接受；任一对照追平即降级或停止主张。",
-  "stage": "C04b tree monitor hardened — 主目标 blocked",
-  "current_round": 69,
+  "stage": "C04b hardening + default-off control row — 主目标 blocked",
+  "current_round": 71,
   "status": "blocked",
-  "focus": "C04b 树预算监控加固 CLOSED（M1–M4）：M1–M3 纯单测 18/18；M4 单次预注册两子 E2E cap40000：rootBefore 25201 + 子 8196 + 8287 = 41684>40000，root+任一单子<40000，1 alarm/emit/inject/ack 同 id，trigger3→inject4→ack4，final TREE_HARDENED_ACKED，sidecar emitted=true/final treeCumulative 59898。边界：单写者 sidecar temp+rename，非多进程事务；无新 decoy、无真实嵌套孙 E2E、未测多写/崩溃瞬间/实时流/提交动作缺失。主目标仍 blocked：REL 机制成立但任务效能未证；C06b 自然语言臂天花板、C11b 明确祖先信号 0；等待区分力任务/全文引用 codebook/第二模型或受限环境。",
+  "focus": "H71：C06b v3 无消息下界 R2/R3 复现，n=3 → REPLICATED-LOWERBOUND（P 3/3 FAIL 各 8 重复+8 漏项，B 3/3 CLEAN）。dsh-superop 0.4.0 新增默认关闭的 tool-control 行：enabled:true+cap 时在 Host 内挂加固 C04b 树预算 monitor（root+子树 usage→strict cap→alarm→pre-step injection→sidecar），REL-0 实验行保留；control/monitor/row 28/28、preset-check 51/51。仍 blocked：完整 C06b/C03b/C07b/C01c 缺区分力任务，C11b 缺全文 codebook；tool-control 非多进程事务/非 OS 边界。",
   "hypotheses": [
     {
       "id": "H1",

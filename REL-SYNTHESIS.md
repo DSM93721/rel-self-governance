@@ -49,14 +49,14 @@
 
 ## 产品/工程结论
 
-- soft REL-0 当前 0.1.2，已集成进 `dsh-superop`（本轮升到 **0.3.3**）：`rel_bind`/`rel_verify`/`rel_status`/`rel_submit`/`rel_metrics`，支持文件检查、`metric_min`、固定检查表模式、数字收尾闸门。0.3.3 依据 C06a/C06b 观察到的 Windows 瞬态 EPERM/EBUSY 与临时文件名共享风险，把 `SessionLedger.save()` 改为唯一临时文件名 + 仅对瞬态 fs 错误重试（6 次），失败清理 temp；**不是跨进程事务，不合并多写者内存账本，不改变 REL 效能**；REL 单测 8/8。
-- 研究侧 `research-self-governance/c04b-alarm` 的 tree monitor 已加固并单独测试（M1–M4）：孙级按 parentSession 链归 root 且持久化 parent links；child 先/后 root、两子相继越限、`==cap` 不触发、emit 后不重发；sidecar 保存 tree usage/firstCross/emitted/pending 与 alarmId，新实例只恢复 pending 交付；**单写者状态，不是多进程事务**。该代码不在 `dsh-superop` 0.3.3 运行包内，不是 shipped REL-0 的新工具。
+- soft REL-0 当前 0.1.2，已集成进 `dsh-superop`：`rel_bind`/`rel_verify`/`rel_status`/`rel_submit`/`rel_metrics`，支持文件检查、`metric_min`、固定检查表模式、数字收尾闸门。0.3.3 依据 C06a/C06b 观察到的 Windows 瞬态 EPERM/EBUSY 与临时文件名共享风险，把 `SessionLedger.save()` 改为唯一临时文件名 + 仅对瞬态 fs 错误重试（6 次），失败清理 temp；**不是跨进程事务，不合并多写者内存账本，不改变 REL 效能**；REL 单测 8/8。0.4.0 新增**默认关闭**的 `tool-control` 行，把加固的 tree monitor 作为受控运行流程挂进 Host；普通会话不注册新工具/监听器。
+- `research-self-governance/c04b-alarm` 的 tree monitor 已加固并单独测试（M1–M4）：孙级按 parentSession 链归 root 且持久化 parent links；child 先/后 root、两子相继越限、`==cap` 不触发、emit 后不重发；sidecar 保存 tree usage/firstCross/emitted/pending 与 alarmId，新实例只恢复 pending 交付；**单写者状态，不是多进程事务**。0.4.0 起该代码随 `dsh-superop` 以 opt-in 控制行发布（18/18 monitor 单测 + 2 row smoke tests）；仍不是 OS/安全边界，不证明 H4/REL 任务效能。
 - 仍为 soft：同 profile 有写权限的模型可改 ledger/plugin/env；`storageDomain` 持久化、外层不可写 profile/OS 边界、跨会话恢复均未在确认性实验中验证。
 - 镜像：GitHub Pages 与 Gitee 三个仓库可读回同一版本；日常续读用 `brief.json`/`read-mirror --brief`（约 1.95KB，完整 state 约 8.5KB），原始会话 JSONL/thinking/stderr 只留本地。
 
 ## 下一步（不是继续加样本）
 
-1. **C03b/C07b/C01c/C06b**：需要新的有区分力任务。H2/H3、C12d、C01c 30 题、C06b v1/v2 自然语言臂均已天花板/clean；C06b v3 只是无消息下界的 GO，不足以证明黑板在自然语言团队中的一般增益。优先提供或允许从零构造带质量/异步/成本惩罚的任务。
+1. **C03b/C07b/C01c/C06b**：需要新的有区分力任务。H2/H3、C12d、C01c 30 题、C06b v1/v2 自然语言臂均已天花板/clean；C06b v3 的无消息下界现已在 R2/R3 复现为 **REPLICATED-LOWERBOUND（n=3：P 3/3 FAIL、B 3/3 CLEAN）**，仍不足以证明黑板在自然语言团队中的一般增益。优先提供或允许从零构造带质量/异步/成本惩罚的任务。
 2. **C11b**：10 篇可行性 + 全 60 扫描已完成（60/60 摘要、1853 唯一引用中 1806 解析）；摘要与被引标题中明确 cybernetics/control 关键信号 0 命中。按当前标签编码将零变异，κ 必须报 UNDEFINED；需要全文引用上下文语料与可操作 codebook，不能靠改词表追 κ。
 3. **REL/R4**：G3 独立低权限/OS 边界仍未建；R4 四臂确认性实验未做；H1 只有 micro-test，H2 为 ceiling pilot，H3 仅自报数字，H4 未测。不得据此宣称 AGI/ASI/自我意识或强自控。
 4. **C05/C10/C01d**：需要第二模型、受限环境或新的困难任务；C04b 树监控的孙级归因/顺序边界/重启幂等已由本轮单测（M1–M3）与两子 E2E（M4）加固，但真实嵌套孙 E2E、实时来源流、提交动作缺失、跨进程崩溃/多写者事务仍是未测工程扩展，不是已通过的确认性主张。
@@ -70,7 +70,7 @@
 - **C02a/C02b**：`V_O` 从 observer 分类数改为结果集/可接受集 variety（有限表反例/测试通过）；C02b 4 臂故障分诊 12/12 valid，D4R2（K_R=2<K_D=4）3/3 只修 6/12、残差 6、缺效果票全 NONE；其余高臂 3/3 全修。只在构造内演示必要条件，不是一般能力律。
 - **C04b**：alarm_emit/ack、T1 运行中 usage 超限、T2 双源冲突、T3 交付缺失/错哈希、完整注入 **15/15 FULL-C04B-PASS**（9 真 L≤1/同 step ack，6 诱饵 0）；单子树 usage monitor SUPPORTED-TREE（rootBefore 16348<22000，child 8286，tree 24634>22000）；两子树 v3 SUPPORTED-MULTI（rootBefore 25355+8371+8289=42015>38000，root+任一单子<cap，trigger3→inject4 L1，ACK4；decoy 两子 usage 8294/8291 0 alarm）。alarm 工具跨实例幂等单测 9/9。均限预置注入/根会话/最多两级两子/单模型；不是自发性生产告警或并发强保证。
 - **C03a**：v0.1/v0.2 失败保留；v0.3 移除 O_attr，7 指标新校准集 105/105、κ 全 1.00（5 强/5 中/5 弱，含 10 构造稿）→ RELIABLE-ADEQUATE（仅校准集）。
-- **C06a/C06b**：黑板原型 5/5×3 通过（原子 claim、CAS、成本）。C06b v1（6 任务）/v2（24 任务重叠视图）自然语言 prompt-only 均 0 重复/漏项（CEILING-DROP）；v3 禁止消息的 prompt-only 出现 8 重复+8 漏项，黑板臂 clean（GO-C06B-NOMSG）。只证无通信介质下界，不外推自然语言团队或质量。
+- **C06a/C06b**：黑板原型 5/5×3 通过（原子 claim、CAS、成本）。C06b v1（6 任务）/v2（24 任务重叠视图）自然语言 prompt-only 均 0 重复/漏项（CEILING-DROP）；v3 禁止消息的 prompt-only 出现 8 重复+8 漏项，黑板臂 clean（GO-C06B-NOMSG）；R2/R3 两轮复现，n=3 总判定 **REPLICATED-LOWERBOUND**（P 3/3 FAIL：每次同 8 重复+8 漏项；B 3/3 CLEAN）。只证无通信介质下界，不外推自然语言团队、质量或成本。
 - **C09d**：真实 C04b 账本回填 D=PASS（total 60/60，zeroScales）但记账为 post-run 约定、cost measure PLAN-EXCEEDED（15 会话/401.1s vs ≤1 会话≤60s）。
 - **C01c**：真实 C11a 60 篇元数据 30 题，3 clone 全 30/30 Q=1.00 → CEILING；误差相关因零误差 UNDEFINED，uniqueCorrect 全 0。
 - **C11a/C11b**：C11a 4553 条全量→60 篇分层样本；C11b 10 篇可行（OpenAlex 10/10、union333 refs），全 60 篇摘要 60/60、1853 唯一引用 1806 解析；两套词表 0 命中，未做双编码/κ，零变异只能报 UNDEFINED。数据可行不代表祖先编码已完成。

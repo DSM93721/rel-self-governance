@@ -29,6 +29,8 @@
 - **C06b 筛查（CEILING-DROP）**：3 worker×6 DONE 占位任务，prompt-only 通过 send_message 13/15/6 次也 0 重复 0 漏项；黑板臂 6 claim 全成功且报告一致；任务无区分力，弃题；完整 C06b 仍需更难任务。
 - **C06b 筛查 v2（CEILING-DROP）**：24 DONE 任务、3 worker 各见 16 个重叠任务；prompt-only 用 send_message 24/20/19 次完成 8/12/4 互斥分工、0 重复 0 漏项；黑板臂 24 claim 全覆盖；占位任务仍无区分力。C06b 未完成。
 - **C06b 筛查 v3（GO-C06B-NOMSG）**：同 v2 配置但 P 禁用消息/文件/黑板（无通信下界）；P 出现 8 个重复+漏 T17-24，B claim T01-24 各一次 0/0。只证无介质时黑板有用；完整 C06b 仍需带质量/异步/成本的自然语言 vs 黑板对照。
+- **C06b v3 复现（REPLICATED-LOWERBOUND，n=3）**：R2/R3 不加改动复跑；P 三轮每次同 8 重复+8 漏项，B 三轮均 clean；P R2/R3 96.8/105.4s，B 30.9/31.6s；仅无消息下界可重复，不外推自然语言团队/质量。
+- **控制行（dsh-superop 0.4.0，默认关闭）**：`tool-control` 在 `enabled:true`+cap 时挂加固 C04b 树预算 monitor；普通会话 inert；REL-0 实验行保留；control/rel 测试 28/28、preset-check 51/51；非多进程事务/非 OS 边界。
 - **C04b full（FULL-C04B-PASS，C04a §5 最低样本）**：15 fresh 根会话=3类×(3真+2诱饵)；9/9 真均有 1 alarm+1 ack+1 inject，L≤1（T1/T3=1,T2=0）、ackLag=0；6/6 诱饵0误报；无 infra。限定预置注入/根会话，不含多会话聚合/并发/重启/实时流；不再加同题样本。
 - **C09d 回填（D=PASS，仅记录规则）**：post-run `C04B-eval-plan-postrun.json` evalSpend=30/12/12/6；D checker PASS（total60/60）；但记账约定 post-run、cost measure PLAN-EXCEEDED（15会话/401.1s vs ≤1会话≤60s），不得称整个 eval plan 全达标。
 - **C04b tree monitor（SUPPORTED-TREE，工程 pilot）**：`C04B_TREE_MONITOR=1` 聚合 root+child usage；cap22000 rootBefore16348<cap、child8286、tree24634>cap→alarm trigger2/inject3 L1→lead ACK3→final TREE_ALARM_ACKED；decoy 0；单测 8/8。仅 1 子/两级/单阈值，多子并发/嵌套/重启未测。

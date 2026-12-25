@@ -177,8 +177,9 @@ for (let attempt = 1; attempt <= 3; attempt++) {
     try {
       const rmBuf = await apiRawRequest(`/repos/${OWNER}/${REPO}/contents/manifest.json?ref=${BRANCH}`);
       const rm = JSON.parse(rmBuf.toString('utf8'));
-      const same = Array.isArray(rm.files) && rm.files.length === localFiles.length
-        && localFiles.every((f) => { const r = rm.files.find((x) => x.path === f.path); return r && r.sha256 === f.sha; });
+      const comparable = localFiles.filter((f) => f.path !== 'manifest.json'); // manifest never lists itself
+      const same = Array.isArray(rm.files) && rm.files.length === comparable.length
+        && comparable.every((f) => { const r = rm.files.find((x) => x.path === f.path); return r && r.sha256 === f.sha; });
       if (same) { commitSha = headSha; noop = true; break; }
     } catch { /* no remote manifest yet: proceed with commit */ }
   }

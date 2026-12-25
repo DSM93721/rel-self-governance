@@ -1,6 +1,6 @@
 {
   "schema": "rel.publish-manifest/v1",
-  "generated_at": "2026-12-25T05:49:10.770Z",
+  "generated_at": "2026-12-25T05:50:11.024Z",
   "repository": "DSM93721/rel-self-governance",
   "files": [
     {
@@ -810,8 +810,8 @@
     },
     {
       "path": "tools/sync-github.mjs",
-      "bytes": 13606,
-      "sha256": "0b23336dd7f8e7a4d7430fa2190a2773b471430fb4ae07891e78c7fe4476d992"
+      "bytes": 13716,
+      "sha256": "2f314ed5eeeaacfd3e9a17702e93537afb5e6eb2dffd211a74205738c7eb7288"
     },
     {
       "path": "trace-checker/adapt-dsh-ad.mjs",

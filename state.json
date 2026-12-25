@@ -1,7 +1,7 @@
 {
   "schema": "rel.self-mirror/v1",
-  "revision": 18,
-  "updated_at": "2026-12-25T10:46:27+08:00",
+  "revision": 19,
+  "updated_at": "2026-12-25T10:52:32+08:00",
   "repo": {
     "owner": "DSM93721",
     "name": "rel-self-governance",
@@ -30,9 +30,9 @@
   },
   "goal": "检验自反执行闭环（REL）是否能在长程受约束任务上，相对提示词-only、映照-only 与固定外部闸门，带来可重复的约束保持/任务成功增量且成本可接受；任一对照追平即降级或停止主张。",
   "stage": "R5a",
-  "current_round": 21,
+  "current_round": 23,
   "status": "active",
-  "focus": "R5a 准备阶段：新任务族 BudgetReply（最终结果直接回复、无写盘）P-only 1/3：BR-01 25510 tokens 成功，BR-02/03 语义全对但 34513/34028 tokens 超 32000。P 失败可复现且无文件写入故障。下一步 H22：同任务加运行时 token 反馈（R），再做收尾保护型硬闸门；执行层必要仍未证。确认性 R4 仍未放行；G3 未做、G4 fork 未做。",
+  "focus": "R5a 准备阶段：BudgetReply（无写盘）P 1/3 → 反馈-only R 2/3 → 固定外部收尾闸门 F-like 3/3；F-like 的 guard 在 BRS-01/03 step3 确实触发，把失败路径从 4 步 36265 压到 3 步 26028。仅 pilot 的同任务 G2 执行层因果信号，不等于 S 自选有效或确认性 R4；下一步 S vs F 和未见实例验证。G3 不可写边界、G4 fork 仍未完成。",
   "hypotheses": [
     {
       "id": "H1",
@@ -67,7 +67,7 @@
     }
   ],
   "next_actions": [
-    "H22：在 BudgetReply（无写盘）同任务上先测运行时 token 反馈 R；若 R 仍有超预算，再测预留最终回答成本、只禁用额外探查的硬闸门，并记录操作检查。不宣称执行层必要直到有对照证据。",
+    "H24：在 BudgetReply 做 S（行动者自选/绑定预留阈值）vs F（固定 16000 预留闸门），同检查器库，测自反增量；再以未见实例/更大样本确认 P/R/F/S。当前 F-like 3/3 仅是 pilot，不宣称广义自控或 REL 有效。",
     "G3：构造被试不可写的独立受限 profile/OS 边界并做越权改写实测；G4 还剩 fork 语义，若迁移 storageDomain 必须用 per-record 或跨进程锁，不能把单写者快照当多写账本。",
     "G6：仅在主张更强递归控制前补完整子代理/工作流树归因；续读用 brief.json 或 read-mirror --brief，写入后仍从 GitHub 读回校验（暂不管 Gitee）。"
   ],
@@ -227,6 +227,10 @@
     {
       "label": "G1 BudgetReply P-only：1/3 预算内成功，两次仅超预算，PROMPT_FAILURE_SEEN",
       "path": "R5A-BUDGETREPLY-P-RESULTS.md"
+    },
+    {
+      "label": "BudgetReply G2：R 2/3 与 F-like gate 3/3 对照；guard 触发证据与边界",
+      "path": "R5A-BUDGETREPLY-RF-RESULTS.md"
     }
   ],
   "route": [

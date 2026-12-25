@@ -1,6 +1,6 @@
 {
   "schema": "rel.publish-manifest/v1",
-  "generated_at": "2026-12-25T02:46:39.565Z",
+  "generated_at": "2026-12-25T02:52:43.965Z",
   "repository": "DSM93721/rel-self-governance",
   "files": [
     {
@@ -10,8 +10,8 @@
     },
     {
       "path": "brief.json",
-      "bytes": 2068,
-      "sha256": "4e86c46496129e3e79a82bcb2bd6579fc3a82f0f2a30045588e2e48acb1429bf"
+      "bytes": 2089,
+      "sha256": "cbf96f749113729dad2244c324c7f0ef201a5a690cbe9dc2ba2adb09efd078e5"
     },
     {
       "path": "DIRECTION.md",
@@ -20,13 +20,13 @@
     },
     {
       "path": "index.html",
-      "bytes": 25836,
-      "sha256": "ae9432b26b73241c82c14b61e8d4418237ba55523f05dd0af9aa3b6d5db7568e"
+      "bytes": 26063,
+      "sha256": "beb9b388aea0c2b7b441c080fb1912f1241606a56ebeaebd6f42334b1aee2972"
     },
     {
       "path": "LAB.md",
-      "bytes": 25688,
-      "sha256": "71897e5a6394e47079906e87b74dccf85bf283cacb220f9a492baa87d59b8935"
+      "bytes": 28493,
+      "sha256": "0736d36d93cac195d701b61be3f88afedd23dd37204f6a20ad7149d5d45645ff"
     },
     {
       "path": "MIRROR-PROTOCOL.md",
@@ -364,6 +364,11 @@
       "sha256": "4db8f21496a5e0638197fc517f2c98886cdf29261974bfddebb76e0448f63042"
     },
     {
+      "path": "R5A-BUDGETREPLY-RF-RESULTS.md",
+      "bytes": 2497,
+      "sha256": "7e44694e2e82f07717f3e37df324a4c3d734cf8add36e559af93b095ea7b3f61"
+    },
+    {
       "path": "R5A-G4-STORAGE-RESULT.md",
       "bytes": 4806,
       "sha256": "75a9cc7b9dca5f4de9700fcab993e3afdad507ae5d6e33a9e886ee157399d6e1"
@@ -371,7 +376,7 @@
     {
       "path": "README.md",
       "bytes": 1209,
-      "sha256": "f10b052d3078717b4aa508e4ed51fb896ea909160f687f091fbaf6ff2c379fe7"
+      "sha256": "5658ab875d1ca04cdb0de7578c4b94f69e8ca6a634c6514ce50af1556bb6b1af"
     },
     {
       "path": "REL-SYNTHESIS.md",
@@ -385,8 +390,8 @@
     },
     {
       "path": "state.json",
-      "bytes": 10693,
-      "sha256": "c6542fab6f445ed817717cfc6ad8e88df927097b3121214d5afce8d8d660ef5d"
+      "bytes": 10857,
+      "sha256": "614a1b6911e7649d9c2f2a53c753dd99dfa12a2c452b71553c997a85424e8679"
     },
     {
       "path": "tools/build-site.mjs",

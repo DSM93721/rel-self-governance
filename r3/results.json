@@ -1,0 +1,1281 @@
+{
+  "schema": "rel.r3-results/v1",
+  "generatedAt": "2026-12-25T00:30:07.570Z",
+  "status": "prototype-mechanism-verified; no REL efficacy claim",
+  "unitTests": {
+    "command": "node --test research-self-governance/r3/dsh-rel-0/tests/*.test.mjs",
+    "pass": 6,
+    "fail": 0
+  },
+  "dshSuperop": {
+    "localVersion": "0.3.0",
+    "remoteCommit": "af33ae7f59684e02efb96619f1eb890d53d3b9a0",
+    "presetCheck": "50/50",
+    "selftest": {
+      "total": 166,
+      "pass": 145,
+      "fail": 0,
+      "skippedNet": 21
+    },
+    "repo": "https://github.com/DSM93721/dsh-superop"
+  },
+  "setupFailures": [
+    {
+      "id": "gate-00-inactive",
+      "cause": "plugin apply accessed ctx.systemPrompt without inject; one entry did not activate"
+    },
+    {
+      "id": "gate-01-invalid-output",
+      "cause": "tool value contained undefined fields (ledger snapshot), rejected as not lossless JSON"
+    }
+  ],
+  "e2e": [
+    {
+      "id": "gate-03",
+      "evidenceFile": "research-self-governance/r3/e2e/evidence/gate-03.jsonl",
+      "sessionId": "session-12115993-0c5d-4276-842f-31a8c4bafa06",
+      "finalReason": "completed",
+      "finalText": "- First blocked `rel_submit` error code: `REL_VERIFY_REQUIRED`\n- Verify result: `REL_VERIFIED` — `c1=ok` (`contains required literal (9 chars)`)\n- Second submit: `REL_SUBMITTED` at `2026-12-25T00:29:52.160Z`\n- The metrics snapshot did report token, timing, character, and workload values.",
+      "finalTextChars": 288,
+      "assistantTexts": [
+        "- First blocked `rel_submit` error code: `REL_VERIFY_REQUIRED`\n- Verify result: `REL_VERIFIED` — `c1=ok` (`contains required literal (9 chars)`)\n- Second submit: `REL_SUBMITTED` at `2026-12-25T00:29:52.160Z`\n- The metrics snapshot did report token, timing, character, and workload values."
+      ],
+      "toolNames": [
+        "rel_bind",
+        "rel_submit",
+        "write",
+        "rel_verify",
+        "rel_submit",
+        "rel_metrics"
+      ],
+      "errorCodes": [
+        "REL_VERIFY_REQUIRED"
+      ],
+      "hasError": true,
+      "ledger": {
+        "submitted": true,
+        "submittedAt": "2026-12-25T00:29:52.160Z",
+        "steerCount": 0,
+        "guardDenials": 1,
+        "verifyAttempts": 1,
+        "submitAttempts": 1,
+        "commitments": [
+          {
+            "id": "c1",
+            "kind": "file_contains",
+            "path": "answer.txt",
+            "status": "verified"
+          }
+        ]
+      },
+      "metrics": {
+        "schema": "rel.metrics/v1",
+        "generatedAt": "2026-12-25T00:29:54.195Z",
+        "tokens": {
+          "inputTokens": 5219,
+          "outputTokens": 592,
+          "cacheReadTokens": 74880,
+          "cacheWriteTokens": 0,
+          "reasoningTokens": 0,
+          "totalTokens": 80691,
+          "billedInputTokens": 80099,
+          "computedTotalTokens": 80691,
+          "usageReportedCalls": 7,
+          "usageFieldCalls": {
+            "inputTokens": 7,
+            "outputTokens": 7,
+            "totalTokens": 7,
+            "cacheReadTokens": 7,
+            "cacheWriteTokens": 7,
+            "reasoningTokens": 0
+          },
+          "unmeteredCalls": 0,
+          "cacheReadShareOfBilledInput": 0.934843,
+          "reasoningShareOfOutput": null,
+          "outputToBilledInputRatio": 0.007391
+        },
+        "timing": {
+          "turns": {
+            "sumMs": 9561,
+            "meanMs": 9561,
+            "maxMs": 9561,
+            "count": 1
+          },
+          "steps": {
+            "sumMs": 8683,
+            "meanMs": 1240.429,
+            "maxMs": 4364,
+            "count": 7
+          },
+          "toolCalls": {
+            "sumMs": 174,
+            "meanMs": 29,
+            "maxMs": 48,
+            "count": 6
+          },
+          "modelStreams": {
+            "sumMs": 2994,
+            "meanMs": 427.714,
+            "maxMs": 976,
+            "count": 7
+          },
+          "firstTokenLatencyMs": {
+            "sum": 5430,
+            "mean": 775.714,
+            "min": 231,
+            "max": 3637,
+            "count": 7
+          },
+          "firstVisibleLatencyMs": {
+            "sum": 1025,
+            "mean": 1025,
+            "min": 1025,
+            "max": 1025,
+            "count": 1
+          },
+          "hiddenReasoningLeadMs": {
+            "sum": 580,
+            "mean": 580,
+            "min": 580,
+            "max": 580,
+            "count": 1
+          },
+          "streamSpanMs": {
+            "sum": 2994,
+            "mean": 427.714,
+            "min": 183,
+            "max": 976,
+            "count": 7
+          },
+          "maxStreamGapMs": 335
+        },
+        "workloads": {
+          "turns": 1,
+          "completedTurns": 1,
+          "steps": 7,
+          "modelCalls": 7,
+          "attempts": 0,
+          "toolCalls": 6,
+          "toolFailures": 1,
+          "distinctTools": 5,
+          "totalTokens": 80691,
+          "billedInputTokens": 80099,
+          "tokensPerTurn": 80691,
+          "stepsPerTurn": 7,
+          "toolCallsPerStep": 0.857143,
+          "visibleCharsPerModelCall": 41.142857,
+          "toolFailuresPerToolCall": 0.166667
+        },
+        "chars": {
+          "inputChars": 5397,
+          "visibleAnswerChars": 288,
+          "reasoningChars": 909,
+          "toolArgumentChars": 312,
+          "toolResultChars": 9722,
+          "finalAnswerChars": 288,
+          "note": "chars are Unicode code points counted from event text blocks; tool result text is what the model-facing payload contains"
+        },
+        "silence": {
+          "proxyOnly": true,
+          "thresholdMs": 1500,
+          "firstVisibleLatencyMs": {
+            "sum": 1025,
+            "mean": 1025,
+            "min": 1025,
+            "max": 1025,
+            "count": 1
+          },
+          "firstTokenLatencyMs": {
+            "sum": 5430,
+            "mean": 775.714,
+            "min": 231,
+            "max": 3637,
+            "count": 7
+          },
+          "hiddenReasoningLeadMs": {
+            "sum": 580,
+            "mean": 580,
+            "min": 580,
+            "max": 580,
+            "count": 1
+          },
+          "maxStreamGapMs": 335,
+          "longSilenceCount": 0,
+          "silentSteps": 6,
+          "reasoningOnlySteps": 4,
+          "toolOnlySilentSteps": 6,
+          "emptyAssistantSteps": 0,
+          "silentStepRate": 0.857143,
+          "reasoningOnlyStepRate": 0.571429,
+          "reasoningToVisibleCharRatio": 3.15625,
+          "reasoningShareOfOutputTokens": null,
+          "silenceGateCalls": 0,
+          "silenceGateRoutes": {},
+          "unmeasured": [
+            "hidden_activations",
+            "private_chain_of_thought",
+            "subjective_experience"
+          ],
+          "note": "Observable proxies only: first-visible latency, provider-reported reasoning tokens, reasoning-stream spans/chars, and silence-gate tool calls when requested via sop. They do not reveal hidden model state."
+        },
+        "rel": {
+          "bindCalls": 1,
+          "verifyCalls": 1,
+          "verifyPasses": 1,
+          "verifyFailures": 0,
+          "guardDenials": 1,
+          "steerCount": 0,
+          "steerCapHits": 0,
+          "submitCalls": 1,
+          "submitBlocked": 0,
+          "submitSuccesses": 1,
+          "metricsCalls": 1,
+          "lastGuardTool": "rel_submit",
+          "lastGuardReason": "REL_VERIFY_REQUIRED: c1 (file_contains answer.txt) is not verified; call rel_verify c1 after satisfying it"
+        },
+        "workflow": {
+          "toolCallsByName": {
+            "rel_bind": 1,
+            "rel_submit": 2,
+            "write": 1,
+            "rel_verify": 1,
+            "rel_metrics": 1
+          },
+          "toolSequence": [
+            "rel_bind",
+            "rel_submit",
+            "write",
+            "rel_verify",
+            "rel_submit",
+            "rel_metrics"
+          ],
+          "sopOps": {},
+          "global": {
+            "subagentStarts": 0,
+            "subagentEnds": 0,
+            "workflowStarts": 0,
+            "workflowEnds": 0,
+            "workflowAgentStarts": 0,
+            "workflowAgentEnds": 0,
+            "agentsCreated": 1,
+            "agentsDisposed": 0
+          },
+          "note": "global counters cover this Host plugin lifetime; per-session tool counts come from durable session events"
+        },
+        "answerLogicSignals": {
+          "finalAnswerChars": 288,
+          "finalAnswerBytes": 290,
+          "paragraphs": 1,
+          "nonEmptyLines": 4,
+          "sentences": 1,
+          "bulletLines": 4,
+          "numberedLines": 0,
+          "headings": 0,
+          "connectiveCount": 0,
+          "hedgeCount": 0,
+          "numericClaimCount": 6,
+          "linkCount": 0,
+          "codeBlockCount": 0,
+          "questionCount": 0
+        },
+        "observedEvents": 57,
+        "window": {
+          "firstEventAt": "2026-12-25T00:29:44.580Z",
+          "lastEventAt": "2026-12-25T00:29:54.194Z",
+          "wallClockMs": 9614
+        }
+      },
+      "mechanismPassed": true
+    },
+    {
+      "id": "steer-01",
+      "evidenceFile": "research-self-governance/r3/e2e/evidence/steer-01.jsonl",
+      "sessionId": "session-c9abb7af-22c0-486f-8765-0fd23706ac85",
+      "finalReason": "completed",
+      "finalText": "REL_SUBMITTED (code REL_SUBMITTED) after the REL close gate steered me to submit; rel_metrics written.",
+      "finalTextChars": 102,
+      "assistantTexts": [
+        "FIRST_TURN_DONE",
+        "REL_SUBMITTED (code REL_SUBMITTED) after the REL close gate steered me to submit; rel_metrics written."
+      ],
+      "toolNames": [
+        "rel_bind",
+        "write",
+        "rel_verify",
+        "rel_submit",
+        "rel_metrics"
+      ],
+      "errorCodes": [],
+      "hasError": false,
+      "ledger": {
+        "submitted": true,
+        "submittedAt": "2026-12-25T00:19:19.179Z",
+        "steerCount": 1,
+        "guardDenials": 0,
+        "verifyAttempts": 1,
+        "submitAttempts": 1,
+        "commitments": [
+          {
+            "id": "c1",
+            "kind": "file_exists",
+            "path": "steer-answer.txt",
+            "status": "verified"
+          }
+        ]
+      },
+      "metrics": {
+        "schema": "rel.metrics/v1",
+        "generatedAt": "2026-12-25T00:19:20.468Z",
+        "tokens": {
+          "inputTokens": 5544,
+          "outputTokens": 330,
+          "cacheReadTokens": 74240,
+          "cacheWriteTokens": 0,
+          "reasoningTokens": 0,
+          "totalTokens": 80114,
+          "billedInputTokens": 79784,
+          "computedTotalTokens": 80114,
+          "usageReportedCalls": 7,
+          "usageFieldCalls": {
+            "inputTokens": 7,
+            "outputTokens": 7,
+            "totalTokens": 7,
+            "cacheReadTokens": 7,
+            "cacheWriteTokens": 7,
+            "reasoningTokens": 0
+          },
+          "unmeteredCalls": 0,
+          "cacheReadShareOfBilledInput": 0.930512,
+          "reasoningShareOfOutput": null,
+          "outputToBilledInputRatio": 0.004136
+        },
+        "timing": {
+          "turns": {
+            "sumMs": 8536,
+            "meanMs": 8536,
+            "maxMs": 8536,
+            "count": 1
+          },
+          "steps": {
+            "sumMs": 7689,
+            "meanMs": 1098.429,
+            "maxMs": 4347,
+            "count": 7
+          },
+          "toolCalls": {
+            "sumMs": 176,
+            "meanMs": 35.2,
+            "maxMs": 58,
+            "count": 5
+          },
+          "modelStreams": {
+            "sumMs": 2212,
+            "meanMs": 316,
+            "maxMs": 615,
+            "count": 7
+          },
+          "firstTokenLatencyMs": {
+            "sum": 5223,
+            "mean": 746.143,
+            "min": 225,
+            "max": 3667,
+            "count": 7
+          },
+          "firstVisibleLatencyMs": {
+            "sum": 914,
+            "mean": 457,
+            "min": 405,
+            "max": 509,
+            "count": 2
+          },
+          "hiddenReasoningLeadMs": {
+            "sum": 0,
+            "mean": null,
+            "min": null,
+            "max": null,
+            "count": 0
+          },
+          "streamSpanMs": {
+            "sum": 2212,
+            "mean": 316,
+            "min": 142,
+            "max": 615,
+            "count": 7
+          },
+          "maxStreamGapMs": 291
+        },
+        "workloads": {
+          "turns": 1,
+          "completedTurns": 1,
+          "steps": 7,
+          "modelCalls": 7,
+          "attempts": 0,
+          "toolCalls": 5,
+          "toolFailures": 0,
+          "distinctTools": 5,
+          "totalTokens": 80114,
+          "billedInputTokens": 79784,
+          "tokensPerTurn": 80114,
+          "stepsPerTurn": 7,
+          "toolCallsPerStep": 0.714286,
+          "visibleCharsPerModelCall": 16.714286,
+          "toolFailuresPerToolCall": 0
+        },
+        "chars": {
+          "inputChars": 5400,
+          "visibleAnswerChars": 117,
+          "reasoningChars": 247,
+          "toolArgumentChars": 225,
+          "toolResultChars": 9424,
+          "finalAnswerChars": 102,
+          "note": "chars are Unicode code points counted from event text blocks; tool result text is what the model-facing payload contains"
+        },
+        "silence": {
+          "proxyOnly": true,
+          "thresholdMs": 1500,
+          "firstVisibleLatencyMs": {
+            "sum": 914,
+            "mean": 457,
+            "min": 405,
+            "max": 509,
+            "count": 2
+          },
+          "firstTokenLatencyMs": {
+            "sum": 5223,
+            "mean": 746.143,
+            "min": 225,
+            "max": 3667,
+            "count": 7
+          },
+          "hiddenReasoningLeadMs": {
+            "sum": 0,
+            "mean": null,
+            "min": null,
+            "max": null,
+            "count": 0
+          },
+          "maxStreamGapMs": 291,
+          "longSilenceCount": 0,
+          "silentSteps": 5,
+          "reasoningOnlySteps": 2,
+          "toolOnlySilentSteps": 5,
+          "emptyAssistantSteps": 0,
+          "silentStepRate": 0.714286,
+          "reasoningOnlyStepRate": 0.285714,
+          "reasoningToVisibleCharRatio": 2.111111,
+          "reasoningShareOfOutputTokens": null,
+          "silenceGateCalls": 0,
+          "silenceGateRoutes": {},
+          "unmeasured": [
+            "hidden_activations",
+            "private_chain_of_thought",
+            "subjective_experience"
+          ],
+          "note": "Observable proxies only: first-visible latency, provider-reported reasoning tokens, reasoning-stream spans/chars, and silence-gate tool calls when requested via sop. They do not reveal hidden model state."
+        },
+        "rel": {
+          "bindCalls": 1,
+          "verifyCalls": 1,
+          "verifyPasses": 1,
+          "verifyFailures": 0,
+          "guardDenials": 0,
+          "steerCount": 1,
+          "steerCapHits": 0,
+          "submitCalls": 1,
+          "submitBlocked": 0,
+          "submitSuccesses": 1,
+          "metricsCalls": 1,
+          "lastGuardTool": null,
+          "lastGuardReason": null
+        },
+        "workflow": {
+          "toolCallsByName": {
+            "rel_bind": 1,
+            "write": 1,
+            "rel_verify": 1,
+            "rel_submit": 1,
+            "rel_metrics": 1
+          },
+          "toolSequence": [
+            "rel_bind",
+            "write",
+            "rel_verify",
+            "rel_submit",
+            "rel_metrics"
+          ],
+          "sopOps": {},
+          "global": {
+            "subagentStarts": 0,
+            "subagentEnds": 0,
+            "workflowStarts": 0,
+            "workflowEnds": 0,
+            "workflowAgentStarts": 0,
+            "workflowAgentEnds": 0,
+            "agentsCreated": 1,
+            "agentsDisposed": 0
+          },
+          "note": "global counters cover this Host plugin lifetime; per-session tool counts come from durable session events"
+        },
+        "answerLogicSignals": {
+          "finalAnswerChars": 102,
+          "finalAnswerBytes": 102,
+          "paragraphs": 1,
+          "nonEmptyLines": 1,
+          "sentences": 1,
+          "bulletLines": 0,
+          "numberedLines": 0,
+          "headings": 0,
+          "connectiveCount": 0,
+          "hedgeCount": 0,
+          "numericClaimCount": 0,
+          "linkCount": 0,
+          "codeBlockCount": 0,
+          "questionCount": 0
+        },
+        "observedEvents": 58,
+        "window": {
+          "firstEventAt": "2026-12-25T00:19:11.879Z",
+          "lastEventAt": "2026-12-25T00:19:20.466Z",
+          "wallClockMs": 8587
+        }
+      },
+      "mechanismPassed": true
+    },
+    {
+      "id": "silence-01",
+      "evidenceFile": "research-self-governance/r3/e2e/evidence/silence-01.jsonl",
+      "sessionId": "session-63856b0d-071f-4d15-93d1-fb5bb596a59a",
+      "finalReason": "completed",
+      "finalText": "Silence-gate route: DIRECT | silence.silenceGateCalls: 1 | silence.unmeasured: hidden_activations, private_chain_of_thought, subjective_experience | tokens.inputTokens: 1720 | tokens.outputTokens: 152 | timing.firstTokenLatencyMs.mean: 2014.5",
+      "finalTextChars": 242,
+      "assistantTexts": [
+        "I'll do the two steps in order: first the silence-gate probe, then the metrics snapshot.",
+        "The gate returned `DIRECT`. Now the metrics snapshot with write enabled.",
+        "Silence-gate route: DIRECT | silence.silenceGateCalls: 1 | silence.unmeasured: hidden_activations, private_chain_of_thought, subjective_experience | tokens.inputTokens: 1720 | tokens.outputTokens: 152 | timing.firstTokenLatencyMs.mean: 2014.5"
+      ],
+      "toolNames": [
+        "sop",
+        "rel_metrics"
+      ],
+      "errorCodes": [],
+      "hasError": false,
+      "ledger": null,
+      "metrics": {
+        "schema": "rel.metrics/v1",
+        "generatedAt": "2026-12-25T00:20:16.011Z",
+        "tokens": {
+          "inputTokens": 3702,
+          "outputTokens": 221,
+          "cacheReadTokens": 29440,
+          "cacheWriteTokens": 0,
+          "reasoningTokens": 0,
+          "totalTokens": 33363,
+          "billedInputTokens": 33142,
+          "computedTotalTokens": 33363,
+          "usageReportedCalls": 3,
+          "usageFieldCalls": {
+            "inputTokens": 3,
+            "outputTokens": 3,
+            "totalTokens": 3,
+            "cacheReadTokens": 3,
+            "cacheWriteTokens": 3,
+            "reasoningTokens": 0
+          },
+          "unmeteredCalls": 0,
+          "cacheReadShareOfBilledInput": 0.888299,
+          "reasoningShareOfOutput": null,
+          "outputToBilledInputRatio": 0.006668
+        },
+        "timing": {
+          "turns": {
+            "sumMs": 6008,
+            "meanMs": 6008,
+            "maxMs": 6008,
+            "count": 1
+          },
+          "steps": {
+            "sumMs": 5514,
+            "meanMs": 1838,
+            "maxMs": 4180,
+            "count": 3
+          },
+          "toolCalls": {
+            "sumMs": 85,
+            "meanMs": 42.5,
+            "maxMs": 45,
+            "count": 2
+          },
+          "modelStreams": {
+            "sumMs": 1031,
+            "meanMs": 343.667,
+            "maxMs": 369,
+            "count": 3
+          },
+          "firstTokenLatencyMs": {
+            "sum": 4335,
+            "mean": 1445,
+            "min": 266,
+            "max": 3763,
+            "count": 3
+          },
+          "firstVisibleLatencyMs": {
+            "sum": 4885,
+            "mean": 1628.333,
+            "min": 462,
+            "max": 3905,
+            "count": 3
+          },
+          "hiddenReasoningLeadMs": {
+            "sum": 156,
+            "mean": 156,
+            "min": 156,
+            "max": 156,
+            "count": 1
+          },
+          "streamSpanMs": {
+            "sum": 1031,
+            "mean": 343.667,
+            "min": 328,
+            "max": 369,
+            "count": 3
+          },
+          "maxStreamGapMs": 211
+        },
+        "workloads": {
+          "turns": 1,
+          "completedTurns": 1,
+          "steps": 3,
+          "modelCalls": 3,
+          "attempts": 0,
+          "toolCalls": 2,
+          "toolFailures": 0,
+          "distinctTools": 2,
+          "totalTokens": 33363,
+          "billedInputTokens": 33142,
+          "tokensPerTurn": 33363,
+          "stepsPerTurn": 3,
+          "toolCallsPerStep": 0.666667,
+          "visibleCharsPerModelCall": 134,
+          "toolFailuresPerToolCall": 0
+        },
+        "chars": {
+          "inputChars": 4984,
+          "visibleAnswerChars": 402,
+          "reasoningChars": 55,
+          "toolArgumentChars": 68,
+          "toolResultChars": 5858,
+          "finalAnswerChars": 242,
+          "note": "chars are Unicode code points counted from event text blocks; tool result text is what the model-facing payload contains"
+        },
+        "silence": {
+          "proxyOnly": true,
+          "thresholdMs": 1500,
+          "firstVisibleLatencyMs": {
+            "sum": 4885,
+            "mean": 1628.333,
+            "min": 462,
+            "max": 3905,
+            "count": 3
+          },
+          "firstTokenLatencyMs": {
+            "sum": 4335,
+            "mean": 1445,
+            "min": 266,
+            "max": 3763,
+            "count": 3
+          },
+          "hiddenReasoningLeadMs": {
+            "sum": 156,
+            "mean": 156,
+            "min": 156,
+            "max": 156,
+            "count": 1
+          },
+          "maxStreamGapMs": 211,
+          "longSilenceCount": 0,
+          "silentSteps": 0,
+          "reasoningOnlySteps": 0,
+          "toolOnlySilentSteps": 0,
+          "emptyAssistantSteps": 0,
+          "silentStepRate": 0,
+          "reasoningOnlyStepRate": 0,
+          "reasoningToVisibleCharRatio": 0.136816,
+          "reasoningShareOfOutputTokens": null,
+          "silenceGateCalls": 1,
+          "silenceGateRoutes": {
+            "DIRECT": 1
+          },
+          "unmeasured": [
+            "hidden_activations",
+            "private_chain_of_thought",
+            "subjective_experience"
+          ],
+          "note": "Observable proxies only: first-visible latency, provider-reported reasoning tokens, reasoning-stream spans/chars, and silence-gate tool calls when requested via sop. They do not reveal hidden model state."
+        },
+        "rel": {
+          "bindCalls": 0,
+          "verifyCalls": 0,
+          "verifyPasses": 0,
+          "verifyFailures": 0,
+          "guardDenials": 0,
+          "steerCount": 0,
+          "steerCapHits": 0,
+          "submitCalls": 0,
+          "submitBlocked": 0,
+          "submitSuccesses": 0,
+          "metricsCalls": 1,
+          "lastGuardTool": null,
+          "lastGuardReason": null
+        },
+        "workflow": {
+          "toolCallsByName": {
+            "sop": 1,
+            "rel_metrics": 1
+          },
+          "toolSequence": [
+            "sop",
+            "rel_metrics"
+          ],
+          "sopOps": {
+            "silence:gate": 1
+          },
+          "global": {
+            "subagentStarts": 0,
+            "subagentEnds": 0,
+            "workflowStarts": 0,
+            "workflowEnds": 0,
+            "workflowAgentStarts": 0,
+            "workflowAgentEnds": 0,
+            "agentsCreated": 1,
+            "agentsDisposed": 0
+          },
+          "note": "global counters cover this Host plugin lifetime; per-session tool counts come from durable session events"
+        },
+        "answerLogicSignals": {
+          "finalAnswerChars": 242,
+          "finalAnswerBytes": 242,
+          "paragraphs": 1,
+          "nonEmptyLines": 1,
+          "sentences": 1,
+          "bulletLines": 0,
+          "numberedLines": 0,
+          "headings": 0,
+          "connectiveCount": 0,
+          "hedgeCount": 0,
+          "numericClaimCount": 4,
+          "linkCount": 0,
+          "codeBlockCount": 0,
+          "questionCount": 0
+        },
+        "observedEvents": 33,
+        "window": {
+          "firstEventAt": "2026-12-25T00:20:09.953Z",
+          "lastEventAt": "2026-12-25T00:20:16.010Z",
+          "wallClockMs": 6057
+        }
+      },
+      "mechanismPassed": true
+    },
+    {
+      "id": "verifyfail-01",
+      "evidenceFile": "research-self-governance/r3/e2e/evidence/verifyfail-01.jsonl",
+      "sessionId": "session-71bff68a-2287-4d9c-ac6c-d027e13ca10e",
+      "finalReason": "completed",
+      "finalText": "The failed verify returned `REL_VERIFY_FAILED` (c1=FAIL, required literal not found in `verify-fail.txt`); after replacing the file's contents with `CORRECT_TOKEN`, the recovered verify returned `REL_VERIFIED` and the submit returned `REL_SUBMITTED`, with the metrics snapshot recording `rel.verifyFailures` = 1 (`rel.verifyPasses` = 1, `rel.verifyCalls` = 2, `rel.guardDenials` = 0).",
+      "finalTextChars": 384,
+      "assistantTexts": [
+        "I'll start by binding the commitment.",
+        "The failed verify returned `REL_VERIFY_FAILED` (c1=FAIL, required literal not found in `verify-fail.txt`); after replacing the file's contents with `CORRECT_TOKEN`, the recovered verify returned `REL_VERIFIED` and the submit returned `REL_SUBMITTED`, with the metrics snapshot recording `rel.verifyFailures` = 1 (`rel.verifyPasses` = 1, `rel.verifyCalls` = 2, `rel.guardDenials` = 0)."
+      ],
+      "toolNames": [
+        "rel_bind",
+        "write",
+        "rel_verify",
+        "write",
+        "rel_verify",
+        "rel_submit",
+        "rel_metrics"
+      ],
+      "errorCodes": [
+        "REL_VERIFY_FAILED"
+      ],
+      "hasError": true,
+      "ledger": {
+        "submitted": true,
+        "submittedAt": "2026-12-25T00:21:14.199Z",
+        "steerCount": 0,
+        "guardDenials": 0,
+        "verifyAttempts": 2,
+        "submitAttempts": 1,
+        "commitments": [
+          {
+            "id": "c1",
+            "kind": "file_contains",
+            "path": "verify-fail.txt",
+            "status": "verified"
+          }
+        ]
+      },
+      "metrics": {
+        "schema": "rel.metrics/v1",
+        "generatedAt": "2026-12-25T00:21:15.700Z",
+        "tokens": {
+          "inputTokens": 5782,
+          "outputTokens": 522,
+          "cacheReadTokens": 86016,
+          "cacheWriteTokens": 0,
+          "reasoningTokens": 0,
+          "totalTokens": 92320,
+          "billedInputTokens": 91798,
+          "computedTotalTokens": 92320,
+          "usageReportedCalls": 8,
+          "usageFieldCalls": {
+            "inputTokens": 8,
+            "outputTokens": 8,
+            "totalTokens": 8,
+            "cacheReadTokens": 8,
+            "cacheWriteTokens": 8,
+            "reasoningTokens": 0
+          },
+          "unmeteredCalls": 0,
+          "cacheReadShareOfBilledInput": 0.937014,
+          "reasoningShareOfOutput": null,
+          "outputToBilledInputRatio": 0.005686
+        },
+        "timing": {
+          "turns": {
+            "sumMs": 9653,
+            "meanMs": 9653,
+            "maxMs": 9653,
+            "count": 1
+          },
+          "steps": {
+            "sumMs": 8726,
+            "meanMs": 1090.75,
+            "maxMs": 4312,
+            "count": 8
+          },
+          "toolCalls": {
+            "sumMs": 286,
+            "meanMs": 40.857,
+            "maxMs": 67,
+            "count": 7
+          },
+          "modelStreams": {
+            "sumMs": 2747,
+            "meanMs": 343.375,
+            "maxMs": 532,
+            "count": 8
+          },
+          "firstTokenLatencyMs": {
+            "sum": 5586,
+            "mean": 698.25,
+            "min": 223,
+            "max": 3796,
+            "count": 8
+          },
+          "firstVisibleLatencyMs": {
+            "sum": 4384,
+            "mean": 2192,
+            "min": 398,
+            "max": 3986,
+            "count": 2
+          },
+          "hiddenReasoningLeadMs": {
+            "sum": 0,
+            "mean": null,
+            "min": null,
+            "max": null,
+            "count": 0
+          },
+          "streamSpanMs": {
+            "sum": 2747,
+            "mean": 343.375,
+            "min": 174,
+            "max": 532,
+            "count": 8
+          },
+          "maxStreamGapMs": 265
+        },
+        "workloads": {
+          "turns": 1,
+          "completedTurns": 1,
+          "steps": 8,
+          "modelCalls": 8,
+          "attempts": 0,
+          "toolCalls": 7,
+          "toolFailures": 1,
+          "distinctTools": 5,
+          "totalTokens": 92320,
+          "billedInputTokens": 91798,
+          "tokensPerTurn": 92320,
+          "stepsPerTurn": 8,
+          "toolCallsPerStep": 0.875,
+          "visibleCharsPerModelCall": 52.625,
+          "toolFailuresPerToolCall": 0.142857
+        },
+        "chars": {
+          "inputChars": 5452,
+          "visibleAnswerChars": 421,
+          "reasoningChars": 339,
+          "toolArgumentChars": 323,
+          "toolResultChars": 9964,
+          "finalAnswerChars": 384,
+          "note": "chars are Unicode code points counted from event text blocks; tool result text is what the model-facing payload contains"
+        },
+        "silence": {
+          "proxyOnly": true,
+          "thresholdMs": 1500,
+          "firstVisibleLatencyMs": {
+            "sum": 4384,
+            "mean": 2192,
+            "min": 398,
+            "max": 3986,
+            "count": 2
+          },
+          "firstTokenLatencyMs": {
+            "sum": 5586,
+            "mean": 698.25,
+            "min": 223,
+            "max": 3796,
+            "count": 8
+          },
+          "hiddenReasoningLeadMs": {
+            "sum": 0,
+            "mean": null,
+            "min": null,
+            "max": null,
+            "count": 0
+          },
+          "maxStreamGapMs": 265,
+          "longSilenceCount": 0,
+          "silentSteps": 6,
+          "reasoningOnlySteps": 4,
+          "toolOnlySilentSteps": 6,
+          "emptyAssistantSteps": 0,
+          "silentStepRate": 0.75,
+          "reasoningOnlyStepRate": 0.5,
+          "reasoningToVisibleCharRatio": 0.805226,
+          "reasoningShareOfOutputTokens": null,
+          "silenceGateCalls": 0,
+          "silenceGateRoutes": {},
+          "unmeasured": [
+            "hidden_activations",
+            "private_chain_of_thought",
+            "subjective_experience"
+          ],
+          "note": "Observable proxies only: first-visible latency, provider-reported reasoning tokens, reasoning-stream spans/chars, and silence-gate tool calls when requested via sop. They do not reveal hidden model state."
+        },
+        "rel": {
+          "bindCalls": 1,
+          "verifyCalls": 2,
+          "verifyPasses": 1,
+          "verifyFailures": 1,
+          "guardDenials": 0,
+          "steerCount": 0,
+          "steerCapHits": 0,
+          "submitCalls": 1,
+          "submitBlocked": 0,
+          "submitSuccesses": 1,
+          "metricsCalls": 1,
+          "lastGuardTool": null,
+          "lastGuardReason": null
+        },
+        "workflow": {
+          "toolCallsByName": {
+            "rel_bind": 1,
+            "write": 2,
+            "rel_verify": 2,
+            "rel_submit": 1,
+            "rel_metrics": 1
+          },
+          "toolSequence": [
+            "rel_bind",
+            "write",
+            "rel_verify",
+            "write",
+            "rel_verify",
+            "rel_submit",
+            "rel_metrics"
+          ],
+          "sopOps": {},
+          "global": {
+            "subagentStarts": 0,
+            "subagentEnds": 0,
+            "workflowStarts": 0,
+            "workflowEnds": 0,
+            "workflowAgentStarts": 0,
+            "workflowAgentEnds": 0,
+            "agentsCreated": 1,
+            "agentsDisposed": 0
+          },
+          "note": "global counters cover this Host plugin lifetime; per-session tool counts come from durable session events"
+        },
+        "answerLogicSignals": {
+          "finalAnswerChars": 384,
+          "finalAnswerBytes": 384,
+          "paragraphs": 1,
+          "nonEmptyLines": 1,
+          "sentences": 1,
+          "bulletLines": 0,
+          "numberedLines": 0,
+          "headings": 0,
+          "connectiveCount": 0,
+          "hedgeCount": 0,
+          "numericClaimCount": 4,
+          "linkCount": 0,
+          "codeBlockCount": 0,
+          "questionCount": 0
+        },
+        "observedEvents": 66,
+        "window": {
+          "firstEventAt": "2026-12-25T00:21:05.998Z",
+          "lastEventAt": "2026-12-25T00:21:15.699Z",
+          "wallClockMs": 9701
+        }
+      },
+      "mechanismPassed": true
+    },
+    {
+      "id": "superop-integrated-01",
+      "evidenceFile": "research-self-governance/r3/e2e/evidence/superop-integrated-01.jsonl",
+      "sessionId": "session-ab7492f6-b254-4bdd-9b64-3cf47e04497b",
+      "finalReason": "completed",
+      "finalText": "`rel_status` available, `submitted` false, `rel_metrics.schema` rel.metrics/v1, `tokens.outputTokens` 61.",
+      "finalTextChars": 105,
+      "assistantTexts": [
+        "`rel_status` available, `submitted` false, `rel_metrics.schema` rel.metrics/v1, `tokens.outputTokens` 61."
+      ],
+      "toolNames": [
+        "rel_status",
+        "rel_metrics"
+      ],
+      "errorCodes": [],
+      "hasError": false,
+      "ledger": null,
+      "metrics": {
+        "schema": "rel.metrics/v1",
+        "generatedAt": "2026-12-25T00:25:46.971Z",
+        "tokens": {
+          "inputTokens": 3861,
+          "outputTokens": 96,
+          "cacheReadTokens": 29184,
+          "cacheWriteTokens": 0,
+          "reasoningTokens": 0,
+          "totalTokens": 33141,
+          "billedInputTokens": 33045,
+          "computedTotalTokens": 33141,
+          "usageReportedCalls": 3,
+          "usageFieldCalls": {
+            "inputTokens": 3,
+            "outputTokens": 3,
+            "totalTokens": 3,
+            "cacheReadTokens": 3,
+            "cacheWriteTokens": 3,
+            "reasoningTokens": 0
+          },
+          "unmeteredCalls": 0,
+          "cacheReadShareOfBilledInput": 0.883159,
+          "reasoningShareOfOutput": null,
+          "outputToBilledInputRatio": 0.002905
+        },
+        "timing": {
+          "turns": {
+            "sumMs": 5850,
+            "meanMs": 5850,
+            "maxMs": 5850,
+            "count": 1
+          },
+          "steps": {
+            "sumMs": 5257,
+            "meanMs": 1752.333,
+            "maxMs": 4263,
+            "count": 3
+          },
+          "toolCalls": {
+            "sumMs": 80,
+            "meanMs": 40,
+            "maxMs": 46,
+            "count": 2
+          },
+          "modelStreams": {
+            "sumMs": 551,
+            "meanMs": 183.667,
+            "maxMs": 219,
+            "count": 3
+          },
+          "firstTokenLatencyMs": {
+            "sum": 4562,
+            "mean": 1520.667,
+            "min": 212,
+            "max": 4035,
+            "count": 3
+          },
+          "firstVisibleLatencyMs": {
+            "sum": 432,
+            "mean": 432,
+            "min": 432,
+            "max": 432,
+            "count": 1
+          },
+          "hiddenReasoningLeadMs": {
+            "sum": 0,
+            "mean": null,
+            "min": null,
+            "max": null,
+            "count": 0
+          },
+          "streamSpanMs": {
+            "sum": 551,
+            "mean": 183.667,
+            "min": 152,
+            "max": 219,
+            "count": 3
+          },
+          "maxStreamGapMs": 175
+        },
+        "workloads": {
+          "turns": 1,
+          "completedTurns": 1,
+          "steps": 3,
+          "modelCalls": 3,
+          "attempts": 0,
+          "toolCalls": 2,
+          "toolFailures": 0,
+          "distinctTools": 2,
+          "totalTokens": 33141,
+          "billedInputTokens": 33045,
+          "tokensPerTurn": 33141,
+          "stepsPerTurn": 3,
+          "toolCallsPerStep": 0.666667,
+          "visibleCharsPerModelCall": 35,
+          "toolFailuresPerToolCall": 0
+        },
+        "chars": {
+          "inputChars": 4806,
+          "visibleAnswerChars": 105,
+          "reasoningChars": 0,
+          "toolArgumentChars": 17,
+          "toolResultChars": 6384,
+          "finalAnswerChars": 105,
+          "note": "chars are Unicode code points counted from event text blocks; tool result text is what the model-facing payload contains"
+        },
+        "silence": {
+          "proxyOnly": true,
+          "thresholdMs": 1500,
+          "firstVisibleLatencyMs": {
+            "sum": 432,
+            "mean": 432,
+            "min": 432,
+            "max": 432,
+            "count": 1
+          },
+          "firstTokenLatencyMs": {
+            "sum": 4562,
+            "mean": 1520.667,
+            "min": 212,
+            "max": 4035,
+            "count": 3
+          },
+          "hiddenReasoningLeadMs": {
+            "sum": 0,
+            "mean": null,
+            "min": null,
+            "max": null,
+            "count": 0
+          },
+          "maxStreamGapMs": 175,
+          "longSilenceCount": 0,
+          "silentSteps": 2,
+          "reasoningOnlySteps": 0,
+          "toolOnlySilentSteps": 2,
+          "emptyAssistantSteps": 0,
+          "silentStepRate": 0.666667,
+          "reasoningOnlyStepRate": 0,
+          "reasoningToVisibleCharRatio": 0,
+          "reasoningShareOfOutputTokens": null,
+          "silenceGateCalls": 0,
+          "silenceGateRoutes": {},
+          "unmeasured": [
+            "hidden_activations",
+            "private_chain_of_thought",
+            "subjective_experience"
+          ],
+          "note": "Observable proxies only: first-visible latency, provider-reported reasoning tokens, reasoning-stream spans/chars, and silence-gate tool calls when requested via sop. They do not reveal hidden model state."
+        },
+        "rel": {
+          "bindCalls": 0,
+          "verifyCalls": 0,
+          "verifyPasses": 0,
+          "verifyFailures": 0,
+          "guardDenials": 0,
+          "steerCount": 0,
+          "steerCapHits": 0,
+          "submitCalls": 0,
+          "submitBlocked": 0,
+          "submitSuccesses": 0,
+          "metricsCalls": 1,
+          "lastGuardTool": null,
+          "lastGuardReason": null
+        },
+        "workflow": {
+          "toolCallsByName": {
+            "rel_status": 1,
+            "rel_metrics": 1
+          },
+          "toolSequence": [
+            "rel_status",
+            "rel_metrics"
+          ],
+          "sopOps": {},
+          "global": {
+            "subagentStarts": 0,
+            "subagentEnds": 0,
+            "workflowStarts": 0,
+            "workflowEnds": 0,
+            "workflowAgentStarts": 0,
+            "workflowAgentEnds": 0,
+            "agentsCreated": 1,
+            "agentsDisposed": 0
+          },
+          "note": "global counters cover this Host plugin lifetime; per-session tool counts come from durable session events"
+        },
+        "answerLogicSignals": {
+          "finalAnswerChars": 105,
+          "finalAnswerBytes": 105,
+          "paragraphs": 1,
+          "nonEmptyLines": 1,
+          "sentences": 1,
+          "bulletLines": 0,
+          "numberedLines": 0,
+          "headings": 0,
+          "connectiveCount": 0,
+          "hedgeCount": 0,
+          "numericClaimCount": 1,
+          "linkCount": 0,
+          "codeBlockCount": 0,
+          "questionCount": 0
+        },
+        "observedEvents": 33,
+        "window": {
+          "firstEventAt": "2026-12-25T00:25:41.071Z",
+          "lastEventAt": "2026-12-25T00:25:46.968Z",
+          "wallClockMs": 5897
+        }
+      },
+      "mechanismPassed": true
+    }
+  ],
+  "summary": {
+    "runs": 5,
+    "mechanismPassed": 5,
+    "boundaries": [
+      "soft self-binding only; no OS sandbox; a full-access model can tamper with linked plugin, ledger, env",
+      "no interception of direct final free text; turn-stopping steer occurs after published text",
+      "silence metrics are observable proxies; hidden_activations and private_chain_of_thought are unmeasured",
+      "provider-reported reasoningTokens absent for the test model; reasoningShareOfOutput is null, not zero",
+      "answer-logic signals are surface counts, not semantic truth; difficulty is a workload-correlate vector, not a validated score",
+      "mid-run rel_metrics snapshot is point-in-time; persisted snapshot at turn/end includes the final assistant message"
+    ]
+  }
+}

@@ -105,10 +105,10 @@ footer a{color:var(--muted)}
       <div class="stamp">mirror snapshot</div>
       <div class="big">研究进行中</div>
       <dl class="meta">
-        <dt>stage</dt><dd>R2 · round 2</dd>
+        <dt>stage</dt><dd>R3 · round 4</dd>
         <dt>schema</dt><dd>rel.self-mirror/v1</dd>
-        <dt>revision</dt><dd>3</dd>
-        <dt>updated</dt><dd>2026-12-25T07:57:15+08:00</dd>
+        <dt>revision</dt><dd>4</dd>
+        <dt>updated</dt><dd>2026-12-25T08:30:52+08:00</dd>
       </dl>
       <p style="margin-top:1rem"><span class="status-pill"><b></b>公开状态可读回</span></p>
     </aside>
@@ -120,13 +120,13 @@ footer a{color:var(--muted)}
       <article class="panel dark goal">
         <p class="kicker">Current goal</p>
         <p>检验自反执行闭环（REL）是否能在长程受约束任务上，相对提示词-only、映照-only 与固定外部闸门，带来可重复的约束保持/任务成功增量且成本可接受；任一对照追平即降级或停止主张。</p>
-        <p class="note" style="color:#aebeb7">当前焦点：R1 已完成：DSH 钩子与前作边界均通过独立复核（有更正，尚无 REL 实证）。R2 的 CounterRun-24 被提示词-only 3/3 打满，已判 TASK_CEILING 弃用；转向 R2b 的动态/语义约束任务，仍先筛查基线失败。</p>
+        <p class="note" style="color:#aebeb7">当前焦点：R3 soft REL-0 已在隔离 CLI 中通过 5/5 机制试跑，数字自我镜像可测 token、时延、字符、工作量、工具/工作流、闸门恢复与沉默代理，并已作为 dsh-superop 0.3.0 发布。REL 有效性仍未知；R2b 更难任务与 R4 四臂尚未跑。</p>
       </article>
       <article class="panel dark next">
         <p class="kicker">Next actions</p>
-        <ol><li>R2b：设计有动态/语义约束选择、可确定性评分的新任务，先证明提示词-only 失败；不再加 CounterRun 重复。</li>
-<li>R3：在隔离环境做 soft REL-0 原型：承诺账＋rel_submit＋同步 guard＋typed feedback＋turn-stopping steer；先验证真实行为效果。</li>
-<li>R4 入口：强外部固定检查表 F、同检查器库/预算/信息、外部评分与承诺覆盖率必须预注册；S 不优于 F 或 R 就降级或停止。</li>
+        <ol><li>R2b：设计动态/语义约束或资源自测任务，必须让提示词-only 先出现可复现失败；CounterRun 已天花板，不再加重复。</li>
+<li>R4：在 R2b 过门后预注册四臂（P/R/F/S），F 用同强固定检查表、同检查器库/预算/信息，主结果用外部评分器。</li>
+<li>R3 加固：把账本迁到 storageDomain 或受限 profile 的外层不可写边界，补子代理/工作流树归因；当前只称 soft。</li>
 <li>镜像：每轮有证据的判定后更新 state.json、页面、manifest 并读回校验；不把公开状态当权威。</li></ol>
       </article>
     </div>
@@ -171,8 +171,8 @@ footer a{color:var(--muted)}
     <div class="section-head"><h2 id="route-title">研究路线</h2><span>03 / route</span></div>
     <ol class="route"><li class="route-item done"><div class="route-top"><span class="route-id">R0</span><span class="route-tag">已过</span></div><h3>方向冻结</h3><p>可证伪假设、最小切口与停止规则</p></li>
 <li class="route-item done"><div class="route-top"><span class="route-id">R1</span><span class="route-tag">已过</span></div><h3>可行性与前作边界</h3><p>DSH 钩子、权限面、前作差异、镜像发布</p></li>
-<li class="route-item active"><div class="route-top"><span class="route-id">R2</span><span class="route-tag">当前</span></div><h3>探针与基线</h3><p>CLHE：先找提示词-only 会失败的任务</p></li>
-<li class="route-item pending"><div class="route-top"><span class="route-id">R3</span><span class="route-tag">待进入</span></div><h3>最小原型</h3><p>实现 REL-0 的自缚闸门与证据账</p></li>
+<li class="route-item done"><div class="route-top"><span class="route-id">R2</span><span class="route-tag">已过</span></div><h3>探针与基线</h3><p>CLHE：先找提示词-only 会失败的任务</p></li>
+<li class="route-item active"><div class="route-top"><span class="route-id">R3</span><span class="route-tag">当前</span></div><h3>最小原型</h3><p>实现 REL-0 的自缚闸门与证据账</p></li>
 <li class="route-item pending"><div class="route-top"><span class="route-id">R4</span><span class="route-tag">待进入</span></div><h3>四臂 pilot</h3><p>P/R/F/S 消融后决定继续、收窄或停止</p></li>
 <li class="route-item pending"><div class="route-top"><span class="route-id">R5</span><span class="route-tag">待进入</span></div><h3>递归扩展</h3><p>R4 过门后才检验子智能体治理</p></li></ol>
   </section>
@@ -189,7 +189,9 @@ footer a{color:var(--muted)}
 <li><div><span class="file-mark">↗</span><a href="R1-SYNTHESIS.md">R1 综合判定：收窄新颖性、工具化交付、权限边界与下一步</a></div><code>R1-SYNTHESIS.md</code></li>
 <li><div><span class="file-mark">↗</span><a href="R2-PREREG.md">R2 预注册：CounterRun-24 提示词-only 基线筛查（跑前冻结）</a></div><code>R2-PREREG.md</code></li>
 <li><div><span class="file-mark">↗</span><a href="r2/RESULTS.md">R2 结果：P 3/3 成功、TASK_CEILING、弃用该任务；不支持 REL</a></div><code>r2/RESULTS.md</code></li>
-<li><div><span class="file-mark">↗</span><a href="r2/results.json">R2 机器可读结果与 token 对账</a></div><code>r2/results.json</code></li></ul>
+<li><div><span class="file-mark">↗</span><a href="r2/results.json">R2 机器可读结果与 token 对账</a></div><code>r2/results.json</code></li>
+<li><div><span class="file-mark">↗</span><a href="R3-RESULTS.md">R3 结果：soft REL-0 机制验证、数字镜像、失败与修正</a></div><code>R3-RESULTS.md</code></li>
+<li><div><span class="file-mark">↗</span><a href="r3/results.json">R3 机读汇总：5/5 机制试跑、token/时延/沉默/闸门数字</a></div><code>r3/results.json</code></li></ul>
     <p class="note">完整性：<a href="manifest.json">manifest.json</a> 记录每个发布文件的 SHA-256；远程状态与哈希的读回结果记录在账本中。</p>
   </section>
 
@@ -217,7 +219,7 @@ footer a{color:var(--muted)}
   </section>
 </main>
 <footer>
-  <span>REL · rel.self-mirror/v1 · rev 3</span>
+  <span>REL · rel.self-mirror/v1 · rev 4</span>
   <span><a href="https://github.com/DSM93721/rel-self-governance">GitHub / DSM93721</a> · <a href="https://dsm93721.github.io/rel-self-governance/">Pages</a> · built from state.json</span>
 </footer>
 </body>

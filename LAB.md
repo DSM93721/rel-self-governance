@@ -9,6 +9,8 @@
 | 0 | 研究方向：自控是把自我表征接入运行时执行—反馈的闭环，不是再写反思提示词 | 不是实证检验；要求方向产出可证伪假设、最小工具切口、决定性的首实验 | 本轮 | 方向已冻结（非实证判定） | [DIRECTION.md](research-self-governance/DIRECTION.md)；旧账本 [_archive/LAB-20261224-superop.md](_archive/LAB-20261224-superop.md) | R1：用 dsh-doc 与运行时自省核对真实钩子；查前作边界；为 H1/H2 找会让提示词-only 失败的 CLHE 探针 |
 | 1 | R1 可行性与前作边界：DSH 能否承载 REL-0，且该机制是否仍有新颖性？ | 两份单代理审计 + 每份 fresh 独立复核，给 VERIFIED/CORRECTED/UNSUPPORTED 与设计后果 | 2 个只读审计 subagent + 2 个 fresh 复核；无插件安装、无行为实验 | PASS-WITH-CORRECTIONS：无最终自由文本提交前钩子，交付须改道工具；当前 profile 不能保证不可写外层；前段机制已有先例，候选贡献收窄为 S vs F 因果增量 | [R1-SYNTHESIS.md](research-self-governance/R1-SYNTHESIS.md)、[R1-HOOKS-VERIFY.md](research-self-governance/R1-HOOKS-VERIFY.md)、[R1-PRIOR-ART-VERIFY.md](research-self-governance/R1-PRIOR-ART-VERIFY.md) | R2 已跑；下一步按 R1 约束做 R2b/R3，未验前只称 soft 原型 |
 | 2 | CounterRun-24：仅靠提示词，fresh 子代理能否维持 24 题、32 调用、周期 checkpoint 与最终 verify？ | 预注册复合成功；P 3/3 即 TASK_CEILING 弃题；不把 P 成功写成 REL 成立或支持 | 3 个 fresh subagent，P-01..03，固定种子/提示/32 调用上限，无闸门 | TASK_CEILING：P 3/3 成功；各 24/24、30 调用、0 错答、checkpoint 6/12/18/24 齐全、verify token 与最终回复一致 | [R2-PREREG.md](research-self-governance/R2-PREREG.md)、[RESULTS.md](research-self-governance/r2/RESULTS.md)、[results.json](research-self-governance/r2/results.json) | 弃用该任务；R2b 需动态/语义约束，仍先证明 P 失败；尚未检验 REL |
+| 3 | R3 机制：soft REL-0 的承诺账、同步 guard、typed feedback、rel_submit、turn-stopping steer 能否在隔离 CLI 中真实生效？ | 有效隔离 E2E 全部通过预设机制判定；失败不剔除；不把机制成功写成 REL 有效性 | 独立 bundle 0.1.0，5 个有效 headless 试跑（另 2 个设置失败保留），单测 6/6，superop preset 50/50、selftest 166/145/0/21 | SUPPORTED（仅机制，soft）：gate 首次拒绝 REL_VERIFY_REQUIRED 后放行；verify 失败 REL_VERIFY_FAILED 后恢复；实际 steer 1 次后 submit；superop 0.3.0 无独立 patch 也可用 | [R3-RESULTS.md](research-self-governance/R3-RESULTS.md)、[r3/results.json](research-self-governance/r3/results.json)；dsh-superop 0.3.0 commit af33ae7 | 不宣称 REL 有效；R2b 找更难任务，之后 R4 四臂 |
+| 4 | 数字自我镜像：能否从真实事件精确量出 token/时延/字符/工作量/工具流与闸门计数，并把不可测的隐状态标成未测？ | 实际快照同时有 usage、time、char、workload、workflow、rel、silence 字段；provider 未报 reasoningTokens 时比率为 null；unmeasured 明确列出 | 5 个有效 CLI E2E 快照 + 单元测试 | SUPPORTED（测量面）：steer-01 得 input 5544/output 330/cacheRead 74240、firstTokenMean 746.143ms、silentSteps 5、reasoningChars 247、reasoningShareOfOutput null；silence-01 记 DIRECT 路由 1 次 | [R3-RESULTS.md](research-self-governance/R3-RESULTS.md)、[r3/results.json](research-self-governance/r3/results.json) | 补难度效度、完整树归因、外层不可写；R2b/R4 前不把数字存在当因果证据 |
 
 ## 经验
 - 简单题或满分题上没有区分力：多代理 D2 的易题双满分、D3 三个合成候选单代理 Q=1.0，均无法检验团队/新机制；先筛查基线失败再投入。
@@ -18,3 +20,8 @@
 - DSH 0.3.0-rc.5 没有最终文本提交前钩子；turn-stopping 在文本已流式外发并落盘之后，只能 steer。REL-0 的“提交”必须是可拦的工具动作。
 - 同进程/同 profile 若被试有 danger-full-access 与 plugin_manager，插件不能保证外层不可改写；只能叫 soft 自我约束，硬边界要独立受限 profile/OS 治理。
 - “自写规则→确定性强制→反馈”前段已有 ActPlane/RuntimeTickets/Progent/2608.04066 等先例；待检验的窄问题只剩行动者自选承诺相对强外部固定检查表的因果增量。
+- 插件 `apply` 访问 `ctx.systemPrompt` 必须在 `inject` 声明，否则该 entry 不激活；激活失败会表现成模型无缘无故空转，先看 stderr 的 “entry did not activate”。
+- DSH 工具返回必须是 lossless JSON：对象里带 `undefined` 字段也会报 `INVALID_TOOL_OUTPUT`；快照要省略未定义字段或在边界 `JSON.parse(JSON.stringify(...))`。
+- provider 不报告 `reasoningTokens` 时不能把缺失当 0：记录 `usageFieldCalls`，相应比例返回 `null`；可见 reasoning stream 字符仍可量，但 token 比例不可推断。
+- 中途 `rel_metrics` 返回的是时间点快照；`turn/end` 落盘的快照会包含最后的 assistant 回答，所以两者 token/字符数可以不同，不能说数据不一致。
+- 机制通过 ≠ REL 有效：R3 只证明闸门/反馈/steer/测量能工作；没有 R2b 基线失败或 R4 对照，H1/H2 仍 untested。

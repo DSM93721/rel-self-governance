@@ -34,7 +34,7 @@
 - 所有 subagent 只读授权文件，不共享目录；需要读文件时给绝对路径、明确只读该文件。
 - 研究文件改动后同步 `rel-self-governance`（`tools/build-site.mjs` + GitHub upload）；`dsh-superop` 插件仓库单独同步。**Gitee 暂不处理。**
 - `dsh-superop` 最新文档已声明：REL 仍是 soft、无任务效能确认、storageDomain 未接账本、BudgetReply 是 pilot。插件代码未加新的 gate 功能（避免把未验收机制写成产品能力）。
-- **GitHub 网络间歇 connect timeout**：DNS 给的 20.205.243.168 时好时坏（实测 140.82.112.5 / 140.82.114.5 / 140.82.116.5 可 200）。**hosts 改不了**（hosts 属 SYSTEM，Users 只读，当前无管理员）→ 用每进程 pin：`GH_API_IP=140.82.112.5 node research-self-governance/tools/sync-github.mjs --message=...`（自定义 lookup，hostname 仍 api.github.com，SNI/cert 正常）。`git credential fill` 需放宽沙箱（danger-full-access）才可用；否则用 `github_upload` 工具（偶发需重试）。
+- **GitHub 网络间歇 connect timeout**：DNS 的 20.205.243.168 时好时坏；hosts 改不了（SYSTEM 所有者、Users 只读、无管理员）。现在 `tools/gh-net.mjs` 做每进程 IP pin（默认 140.82.112.5 / 114.5 / 116.5 / 113.5，`GH_API_IPS` 可覆盖；hostname 仍 api.github.com，SNI 正常）；`sync-github.mjs` 的 API/raw/pages 都走它。`privacy-scan.mjs` 同步前扫 token/私钥/本机路径/邮箱，命中即拒绝；`build-site.mjs` 发布前把本机用户名替换为 `<user>`。`git credential fill` 需放宽沙箱才可用（否则用 `github_upload` 工具，偶发需重试）。
 
 ## 快捷入口
 

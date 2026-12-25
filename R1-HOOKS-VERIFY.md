@@ -2,7 +2,7 @@
 
 - 复核对象：`research-self-governance/R1-HOOKS.md`（下称"报告"），复核包 `R1-HOOKS-VERIFY-PACKET.md`。
 - 安装：`@deepseek-ai/dsh` **0.3.0-rc.5**（`cordis_inspect Runtime.getVersion` 本次实测返回），profile `desktop`，Electron 打包 `app.asar`。路径前缀：
-  - `P = C:\Users\benin\AppData\Local\Programs\DeepSeek Harness\resources\app.asar\dsh\node_modules\@deepseek-ai`
+  - `P = C:\Users\<user>\AppData\Local\Programs\DeepSeek Harness\resources\app.asar\dsh\node_modules\@deepseek-ai`
   - `D = P\dsh\docs`（安装内文档）
   - `K = P\dsh-agent-preset\skills\dsh-doc\references`
 - 方法：只读。`read` 直接读 ASAR 内 `src/*.ts`、README、docs；`cordis_inspect` 重新拉取 Host `Runtime.getVersion`、`Event.listEvents`（全量目录）、`Service.listService(tools / sandboxPolicy)`、`Tool.listTools`。**未安装插件、未注册监听器、未运行任何钩子实验**；除版本号、事件/服务/工具目录外，行为结论全部是源码/文档证据，不是运行实测。

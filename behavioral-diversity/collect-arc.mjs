@@ -3,7 +3,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { decodeSessionFile } from '../decode-session.mjs';
 
-const root = path.join(process.env.USERPROFILE, '.dsh', 'sessions', '--C-Users-benin-Documents-deepseek-harness-default-workspace--');
+const root = path.join(process.env.USERPROFILE, '.dsh', 'sessions', '--C-Users-<user>-Documents-deepseek-harness-default-workspace--');
 const cutoff = Date.parse('2026-12-25T11:20:00+08:00');
 const rows = [];
 for (const d of fs.readdirSync(root)) {

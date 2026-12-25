@@ -2,8 +2,9 @@
 // Build the public GitHub Pages mirror from state.json and the current research files.
 import { createHash } from 'node:crypto';
 import { copyFileSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from 'node:fs';
-import { dirname, join, resolve, sep } from 'node:path';
+import { basename, dirname, join, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { homedir, userInfo } from 'node:os';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const workspace = resolve(root, '..');
@@ -39,7 +40,7 @@ for (const name of readdirSync(root)) {
 putFile('LAB.md', join(workspace, 'LAB.md'));
 putFile('state.json', statePath);
 // Tools are public so the read/build/publish path can be inspected.
-for (const name of ['build-site.mjs', 'sync-github.mjs', 'read-mirror.mjs']) {
+for (const name of ['build-site.mjs', 'sync-github.mjs', 'read-mirror.mjs', 'gh-net.mjs', 'privacy-scan.mjs']) {
   putFile('tools/' + name, join(root, 'tools', name));
 }
 // R2 probe source is published so the baseline can be inspected; run states (with salts) are not.
@@ -353,6 +354,17 @@ putText('brief.json', JSON.stringify({
   full_state: 'state.json',
 }, null, 2) + '\n');
 putText('README.md', `# REL · 自反执行闭环\n\n> GitHub-native self-mirror for the Reflexive Execution Loop research program.\n\n**新页面（GitHub Pages）：** ${page}\n\n**机器可读自我状态：** [state.json](state.json) · **紧凑工作集：** [brief.json](brief.json) · **协议：** [MIRROR-PROTOCOL.md](MIRROR-PROTOCOL.md) · **研究纲领：** [DIRECTION.md](DIRECTION.md) · **账本：** [LAB.md](LAB.md)\n\n## 当前\n\n- 阶段：${state.stage}（round ${state.current_round}）\n- 目标：${state.goal}\n- 假设：${testedCount}/${hypothesesCount} 已检验；其余仍为 untested。\n- 状态版本：${state.schema} · revision ${state.revision} · updated ${state.updated_at}\n\n## 镜像读回\n\n\`\`\`sh\nnode tools/read-mirror.mjs --brief\n\`\`\`\n\n日常续读只打印 brief；完整 state.json 在需要计划细节时再读。页面、状态与证据由本地构建脚本从工作区当前文件生成；每次写入保留 Git 历史。公开仓库不含令牌、PII、私有会话原文或本机路径。\n`);
+
+// Privacy scrub: never publish the local username in home paths (README promises de-identified paths).
+const localUsers = [...new Set([basename(homedir()), userInfo().username])].filter(Boolean)
+  .map((u) => u.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|');
+for (const [repoPath, data] of [...published.entries()]) {
+  if (!/\.(md|txt|json|jsonl|mjs|js|html|csv)$/i.test(repoPath)) continue;
+  let s = data.toString('utf8');
+  const before = s;
+  s = s.replace(new RegExp(`(Users)([-\\\\/])(?:${localUsers})\\b`, 'gi'), '$1$2<user>');
+  if (s !== before) published.set(repoPath, Buffer.from(s, 'utf8'));
+}
 
 const manifest = {
   schema: 'rel.publish-manifest/v1',

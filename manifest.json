@@ -1,6 +1,6 @@
 {
   "schema": "rel.publish-manifest/v1",
-  "generated_at": "2026-12-25T05:31:43.774Z",
+  "generated_at": "2026-12-25T05:36:17.447Z",
   "repository": "DSM93721/rel-self-governance",
   "files": [
     {
@@ -50,8 +50,8 @@
     },
     {
       "path": "behavioral-diversity/collect-arc.mjs",
-      "bytes": 1904,
-      "sha256": "65b58a222d678f11a0e284dd1f68b97781b0511c9c14aad8248a51c45ac013cd"
+      "bytes": 1905,
+      "sha256": "f7acd36300bd45385dc5c0b393f5a036974762e420afe2f9aa6614e04cc65fa2"
     },
     {
       "path": "behavioral-diversity/DIAGNOSIS-CONNECTION-STALL.md",
@@ -260,8 +260,8 @@
     },
     {
       "path": "HANDOFF-NEXT-SESSION.md",
-      "bytes": 6162,
-      "sha256": "678e20116c1d279e444699d83d0237422ff3f0de4e87c842994c2eefe958cf8a"
+      "bytes": 6242,
+      "sha256": "f1c67831bd318d5d9e0b01834f570d8f1e4c2f60c3f63cdd5b8b411e8fd69cea"
     },
     {
       "path": "index.html",
@@ -430,18 +430,18 @@
     },
     {
       "path": "R1-HOOKS-VERIFY-PACKET.md",
-      "bytes": 2208,
-      "sha256": "9abfa2dce5690543f9931ca50b50a15bc36b8bcbc67e319253ec92e95af06cd8"
+      "bytes": 2209,
+      "sha256": "51d13956c29484545ad9b200c52aba66f4d1cca12586923cccf404bd7fde3dfc"
     },
     {
       "path": "R1-HOOKS-VERIFY.md",
-      "bytes": 21745,
-      "sha256": "b77793aee53d344405b5c60e7879483891eb3fdaf78c8f9dabaa30c0615ebb39"
+      "bytes": 21746,
+      "sha256": "617f359dbfc7fc8c684c60b9061dbd1dfd07605355eb86a491e47c0b17d7ca34"
     },
     {
       "path": "R1-HOOKS.md",
-      "bytes": 30218,
-      "sha256": "9d98c67202e2661943ab7ec32641cbb0cb844d3c5b453b2815e73e105f0141ef"
+      "bytes": 30220,
+      "sha256": "e5407f6e53a186cf0d3ab14efcf214a8e54ab2c92205206e799059a9845b37f7"
     },
     {
       "path": "R1-PRIOR-ART-VERIFY-PACKET.md",
@@ -790,8 +790,18 @@
     },
     {
       "path": "tools/build-site.mjs",
-      "bytes": 25454,
-      "sha256": "948537af4b1937c04bbbfaf112480f0916dc21a94e2e31fb5394ea4722801c72"
+      "bytes": 26155,
+      "sha256": "d7fc5ec3fbd0c371e345346d00c7e9fdb1722825dfc4476338afc11a0e7a666a"
+    },
+    {
+      "path": "tools/gh-net.mjs",
+      "bytes": 2916,
+      "sha256": "b9752edfc859b2ec33473dc63c2c820876c8afe38b096a8f12f3beddb7db00b2"
+    },
+    {
+      "path": "tools/privacy-scan.mjs",
+      "bytes": 2234,
+      "sha256": "bcefd4ccc7407674f0b154175c3211f059284187f9d0f8a3c30177aefc86ad1e"
     },
     {
       "path": "tools/read-mirror.mjs",
@@ -800,8 +810,8 @@
     },
     {
       "path": "tools/sync-github.mjs",
-      "bytes": 14136,
-      "sha256": "000341404b8e0f342d746d767aab7fee179600913725fc6e294bfe6461653c42"
+      "bytes": 12452,
+      "sha256": "0f42c9d7e20124d11aaf002afe4bf622ca7a171ca711f58a7d60ecedf6381796"
     },
     {
       "path": "trace-checker/adapt-dsh-ad.mjs",

@@ -6,6 +6,8 @@ import { dirname, join, relative, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { spawnSync } from 'node:child_process';
 import https from 'node:https';
+import { API_IPS, pinnedRequest, publicGet } from './gh-net.mjs';
+import { scanDir } from './privacy-scan.mjs';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const out = join(root, 'publish');
@@ -15,7 +17,6 @@ const BRANCH = 'main';
 const PAGE_URL = `https://${OWNER.toLowerCase()}.github.io/${REPO}/`;
 const messageArg = process.argv.find((a) => a.startsWith('--message='));
 const COMMIT_MESSAGE = messageArg ? messageArg.slice('--message='.length) : 'mirror: update REL self-state and research page';
-const API_IP = process.env.GH_API_IP || '';
 
 function tokenFromGit() {
   const cred = spawnSync('git', ['credential', 'fill'], {
@@ -29,8 +30,8 @@ if (!token) {
   process.exit(1);
 }
 
-// Optional direct-IP fallback for networks whose resolver temporarily drops api.github.com DNS.
-function apiRequest(path, method, body) {
+// Per-process IP pinning (see gh-net.mjs): api.github.com hostname is kept for SNI/cert.
+async function apiRequest(path, method, body) {
   const payload = body === undefined ? undefined : JSON.stringify(body);
   const headers = {
     authorization: 'Bearer ' + token,
@@ -39,30 +40,10 @@ function apiRequest(path, method, body) {
     'x-github-api-version': '2022-11-28',
     'user-agent': 'rel-self-mirror',
   };
-  if (payload !== undefined) headers['content-length'] = Buffer.byteLength(payload);
-  if (!API_IP) {
-    return fetch('https://api.github.com' + path, {
-      method, headers, body: payload, signal: AbortSignal.timeout(45000),
-    }).then(async (res) => ({ status: res.status, text: await res.text() }));
-  }
-  return new Promise((resolvePromise, reject) => {
-    const req = https.request({
-      hostname: 'api.github.com', port: 443, path, method, headers,
-      lookup: (hostname, options, callback) => {
-        if (options && options.all) callback(null, [{ address: API_IP, family: 4 }]);
-        else callback(null, API_IP, 4);
-      },
-      timeout: 45000,
-    }, (res) => {
-      const chunks = [];
-      res.on('data', (d) => chunks.push(d));
-      res.on('end', () => resolvePromise({ status: res.statusCode || 0, text: Buffer.concat(chunks).toString('utf8') }));
-    });
-    req.on('timeout', () => req.destroy(new Error('api request timeout')));
-    req.on('error', reject);
-    if (payload !== undefined) req.write(payload);
-    req.end();
+  const r = await pinnedRequest({
+    hostname: 'api.github.com', ips: API_IPS, path, method, headers, payload, timeoutMs: 30000,
   });
+  return { status: r.status, text: r.body.toString('utf8') };
 }
 
 const api = async (path, method = 'GET', body, allow = []) => {
@@ -94,31 +75,11 @@ function apiRawRequest(path) {
     'x-github-api-version': '2022-11-28',
     'user-agent': 'rel-self-mirror',
   };
-  if (!API_IP) {
-    return fetch('https://api.github.com' + path, { headers, signal: AbortSignal.timeout(45000) })
-      .then(async (res) => {
-        if (!res.ok) throw new Error(`API raw ${path}: HTTP ${res.status}`);
-        return Buffer.from(await res.arrayBuffer());
-      });
-  }
-  return new Promise((resolvePromise, reject) => {
-    const req = https.request({
-      hostname: 'api.github.com', port: 443, path, method: 'GET', headers, timeout: 45000,
-      lookup: (hostname, options, callback) => {
-        if (options && options.all) callback(null, [{ address: API_IP, family: 4 }]);
-        else callback(null, API_IP, 4);
-      },
-    }, (res) => {
-      const chunks = [];
-      res.on('data', (d) => chunks.push(d));
-      res.on('end', () => {
-        if ((res.statusCode || 0) < 200 || (res.statusCode || 0) >= 300) reject(new Error(`API raw ${path}: HTTP ${res.statusCode}`));
-        else resolvePromise(Buffer.concat(chunks));
-      });
-    });
-    req.on('timeout', () => req.destroy(new Error('API raw request timeout')));
-    req.on('error', reject);
-    req.end();
+  return pinnedRequest({
+    hostname: 'api.github.com', ips: API_IPS, path, method: 'GET', headers, timeoutMs: 30000,
+  }).then((r) => {
+    if (r.status < 200 || r.status >= 300) throw new Error(`API raw ${path}: HTTP ${r.status}`);
+    return r.body;
   });
 }
 
@@ -144,6 +105,12 @@ if (!localFiles.some((f) => f.path === 'state.json') || !localFiles.some((f) => 
   console.error('publish directory must contain state.json and index.html');
   process.exit(1);
 }
+const privacy = scanDir(out);
+if (!privacy.ok) {
+  console.error('PRIVACY_SCAN_FAILED', JSON.stringify(privacy.hits.slice(0, 20)));
+  process.exit(3);
+}
+console.log(`privacy_scan ok (${privacy.scanned} text files)`);
 const localState = localFiles.find((f) => f.path === 'state.json');
 
 // 1) Ensure repo exists.
@@ -166,9 +133,9 @@ if (existing.status === 404) {
     console.error('create_repo_failed', created.status, created.message || created.error || '');
     process.exit(1);
   }
-  console.error(`created repo ${OWNER}/${REPO}`);
+  console.log(`created repo ${OWNER}/${REPO}`);
 } else {
-  console.error(`repo exists ${OWNER}/${REPO}`);
+  console.log(`repo exists ${OWNER}/${REPO}`);
 }
 
 // 2) Make sure the empty repo has a main ref. GitHub's Contents API bootstraps it.
@@ -268,19 +235,16 @@ let rawOk = false;
 let rawStateSha = '';
 let manifestOk = false;
 for (let attempt = 1; attempt <= 14; attempt++) {
-  const raw = await fetch(`https://raw.githubusercontent.com/${OWNER}/${REPO}/${BRANCH}/state.json?cache=${Date.now()}`, {
-    headers: { 'user-agent': 'rel-self-mirror' }, signal: AbortSignal.timeout(20000),
-  }).catch(() => null);
-  if (raw && raw.ok) {
-    const bytes = Buffer.from(await raw.arrayBuffer());
+  const raw = await publicGet('raw.githubusercontent.com', `/${OWNER}/${REPO}/${BRANCH}/state.json?cache=${Date.now()}`);
+  if (raw && raw.status === 200) {
+    const bytes = raw.body;
     rawStateSha = sha256(bytes);
     rawOk = rawStateSha === localState.sha;
     if (rawOk) {
-      const mf = await fetch(`https://raw.githubusercontent.com/${OWNER}/${REPO}/${BRANCH}/manifest.json?cache=${Date.now()}`, {
-        headers: { 'user-agent': 'rel-self-mirror' }, signal: AbortSignal.timeout(20000),
-      }).catch(() => null);
-      if (mf && mf.ok) {
-        const manifest = await mf.json().catch(() => null);
+      const mf = await publicGet('raw.githubusercontent.com', `/${OWNER}/${REPO}/${BRANCH}/manifest.json?cache=${Date.now()}`);
+      if (mf && mf.status === 200) {
+        let manifest = null;
+        try { manifest = JSON.parse(mf.body.toString('utf8')); } catch { /* keep null */ }
         const row = manifest?.files?.find((f) => f.path === 'state.json');
         manifestOk = !!row && row.sha256 === rawStateSha;
       }
@@ -320,12 +284,11 @@ while (Date.now() < deadline) {
     lastBuild = { status: build.json.status, commit: build.json.commit || null, error: build.json.error || null };
     if (lastBuild.status === 'built') {
       pagesStatus = 'built';
-      const url = `${PAGE_URL}?v=${commitSha.slice(0, 8)}`;
-      const pageRes = await fetch(url, { headers: { 'user-agent': 'rel-self-mirror' }, signal: AbortSignal.timeout(25000) }).catch(() => null);
+      const pageRes = await publicGet('dsm93721.github.io', `/${REPO}/?v=${commitSha.slice(0, 8)}`);
       if (pageRes) {
         pageHttp = pageRes.status;
-        if (pageRes.ok) {
-          const body = await pageRes.text();
+        if (pageHttp === 200) {
+          const body = pageRes.body.toString('utf8');
           pageHasRevision = body.includes(`rev ${JSON.parse(localState.data.toString('utf8')).revision}`);
         }
       }

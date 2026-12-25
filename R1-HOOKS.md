@@ -5,8 +5,8 @@
 - 标记：`RV` = 本会话运行时自省直接看到的契约/版本/条目；`S` = 仅安装内源码或文档；`NF` = 未找到。行为结论即使契约是 RV 也仍是 S。
 - 复核状态：**未独立复核**（单代理只读核对；长上下文结论在交付/写入账本前未由全新 subagent 重读原源）。主代理若要当决策依据，建议先做第 9 节的最小实验。
 - 路径前缀（下文绝对路径的缩写）：
-  `P = C:\Users\benin\AppData\Local\Programs\DeepSeek Harness\resources\app.asar\dsh\node_modules\@deepseek-ai`
-  `K = C:\Users\benin\AppData\Local\Programs\DeepSeek Harness\resources\app.asar\dsh\node_modules\@deepseek-ai\dsh-agent-preset\skills\dsh-doc\references`
+  `P = C:\Users\<user>\AppData\Local\Programs\DeepSeek Harness\resources\app.asar\dsh\node_modules\@deepseek-ai`
+  `K = C:\Users\<user>\AppData\Local\Programs\DeepSeek Harness\resources\app.asar\dsh\node_modules\@deepseek-ai\dsh-agent-preset\skills\dsh-doc\references`
 
 ## 0. 先给结论
 

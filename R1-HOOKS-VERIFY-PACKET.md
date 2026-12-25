@@ -1,6 +1,6 @@
 # R1-HOOKS 独立复核包
 待核报告：research-self-governance/R1-HOOKS.md（由 r1-hooks 单代理只读审计，标为未独立复核）。
-原源前缀：C:\Users\benin\AppData\Local\Programs\DeepSeek Harness\resources\app.asar\dsh\node_modules\@deepseek-ai
+原源前缀：C:\Users\<user>\AppData\Local\Programs\DeepSeek Harness\resources\app.asar\dsh\node_modules\@deepseek-ai
 1. 无最终自由文本的提交前硬拦截：assistant/message 先追加/流式发布，随后才 await agent/turn-stopping；后者只能 steer 重开，不能撤回已发文本。原源：dsh-agent-loop\src\agent.ts:556-565、378-384；runtime Event 目录 `agent/turn-stopping`。
 2. `tools/pre-execute` 可异步 allow/deny/cancel/ask，但不能改参数；`ctx.tools.guard` 同步拒绝；拒绝变 isError 且仍经 post-execute；`tools/post-execute` 可 accept/block 并注入 additionalContexts。原源：dsh-tools\src\events.ts:18-29、pipeline.ts:314-343,622-658、contracts.ts:376-388,481-490,517-524。
 3. 提交口可行方案：自定义 `rel_submit` 工具承载最终校验，未提交时用 turn-stopping steer；这是改道，不是拦截自由文本。原源同上，加 dsh-tools/src/pipeline.ts 与 runtime Event 契约。

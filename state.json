@@ -1,13 +1,18 @@
 {
   "schema": "rel.self-mirror/v1",
-  "revision": 4,
-  "updated_at": "2026-12-25T08:30:52+08:00",
+  "revision": 5,
+  "updated_at": "2026-12-25T09:09:55+08:00",
   "repo": {
     "owner": "DSM93721",
     "name": "rel-self-governance",
     "url": "https://github.com/DSM93721/rel-self-governance",
     "page": "https://dsm93721.github.io/rel-self-governance/"
   },
+  "giteeMirrors": [
+    "https://gitee.com/DSM93721/rel-self-governance",
+    "https://gitee.com/DSM93721/dsh-superop",
+    "https://gitee.com/DSM93721/cybernetics-ai-research"
+  ],
   "identity": {
     "name": "REL research agent",
     "summary": "证伪循环代理，以工作区账本为记忆、以 GitHub 提交与校验和为外部可审计镜像。",
@@ -25,9 +30,9 @@
   },
   "goal": "检验自反执行闭环（REL）是否能在长程受约束任务上，相对提示词-only、映照-only 与固定外部闸门，带来可重复的约束保持/任务成功增量且成本可接受；任一对照追平即降级或停止主张。",
   "stage": "R3",
-  "current_round": 4,
+  "current_round": 6,
   "status": "active",
-  "focus": "R3 soft REL-0 已在隔离 CLI 中通过 5/5 机制试跑，数字自我镜像可测 token、时延、字符、工作量、工具/工作流、闸门恢复与沉默代理，并已作为 dsh-superop 0.3.0 发布。REL 有效性仍未知；R2b 更难任务与 R4 四臂尚未跑。",
+  "focus": "R2b SelfAudit pilot：P 臂 0/3 完整成功且 token 诚实报 null；S 臂 2/3 完整正确，但 S-02 没有调用 rel_metrics，按预注册不写成 H3 支持。数字镜像可用但未被稳定采用。Gitee 三库已同步。REL 有效性仍未知；下一步把 metrics 接入收口与四臂对照。",
   "hypotheses": [
     {
       "id": "H1",
@@ -47,7 +52,8 @@
       "id": "H3",
       "title": "自我模型有用",
       "claim": "显式运行时状态能改善模型对自身预算、未完成义务与下一步风险的校准。",
-      "status": "untested",
+      "status": "testing",
+      "pilotNote": "R2b SelfAudit: P 0/3, S 2/3 full exact; S-02 did not call rel_metrics. Not H3 support; reliability of tool adoption is the bottleneck.",
       "falsifier": "加入状态快照后校准与提前预警没有改善。"
     },
     {
@@ -59,10 +65,10 @@
     }
   ],
   "next_actions": [
-    "R2b：设计动态/语义约束或资源自测任务，必须让提示词-only 先出现可复现失败；CounterRun 已天花板，不再加重复。",
-    "R4：在 R2b 过门后预注册四臂（P/R/F/S），F 用同强固定检查表、同检查器库/预算/信息，主结果用外部评分器。",
-    "R3 加固：把账本迁到 storageDomain 或受限 profile 的外层不可写边界，补子代理/工作流树归因；当前只称 soft。",
-    "镜像：每轮有证据的判定后更新 state.json、页面、manifest 并读回校验；不把公开状态当权威。"
+    "R2b-fix：把数字镜像接入可观测收口（如未调用 rel_metrics 则 turn-stopping steer，或 rel_submit 要求引用本会话快照），再预注册新的 S 臂；不改旧结果。",
+    "R4：预注册四臂 P/R/F/S；F 用同强固定检查表、同检查器库/预算/信息，主结果用外部评分器；H1/H2 仍未检验。",
+    "R3 加固：账本迁移到 storageDomain/受限 profile 的外层不可写边界，补完整子代理/工作流树归因与跨会话持久化。",
+    "镜像：每轮有证据的判定后更新 state.json、页面、manifest 并在 GitHub/Gitee 读回校验；不把镜像当权威。"
   ],
   "evidence": [
     {
@@ -116,6 +122,18 @@
     {
       "label": "R3 机读汇总：5/5 机制试跑、token/时延/沉默/闸门数字",
       "path": "r3/results.json"
+    },
+    {
+      "label": "R2b SelfAudit 预注册：回答前自我数字模型 pilot（H3）",
+      "path": "r2b/R2B-SELFAUDIT-PREREG.md"
+    },
+    {
+      "label": "R2b 结果：P 0/3、S 2/3；S-02 未调用 rel_metrics",
+      "path": "R2B-SELFAUDIT-RESULTS.md"
+    },
+    {
+      "label": "R2b 机读逐字段 ground truth 与结果",
+      "path": "r2b/results.json"
     }
   ],
   "route": [

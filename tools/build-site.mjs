@@ -52,6 +52,9 @@ for (const name of ['results.json', 'raw-grade.jsonl', 'RESULTS.md']) {
 for (const name of ['results.json', 'summarize-runs.mjs']) {
   putFile('r3/' + name, join(root, 'r3', name));
 }
+for (const name of ['results.json', 'run-selfaudit.mjs', 'grade-selfaudit.mjs', 'R2B-SELFAUDIT-PREREG.md']) {
+  putFile('r2b/' + name, join(root, 'r2b', name));
+}
 for (const [repoPath, localPath] of [
   ['r3/dsh-rel-0/README.md', 'r3/dsh-rel-0/README.md'],
   ['r3/dsh-rel-0/docs/DETAIL.md', 'r3/dsh-rel-0/docs/DETAIL.md'],

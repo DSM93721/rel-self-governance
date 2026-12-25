@@ -1,6 +1,6 @@
 {
   "schema": "rel.publish-manifest/v1",
-  "generated_at": "2026-12-25T00:31:29.723Z",
+  "generated_at": "2026-12-25T01:10:12.458Z",
   "repository": "DSM93721/rel-self-governance",
   "files": [
     {
@@ -15,13 +15,13 @@
     },
     {
       "path": "index.html",
-      "bytes": 20193,
-      "sha256": "5019be8d7138e24977cc7d29206997e01e511beacac36e05d89e0385ce0a03ca"
+      "bytes": 20826,
+      "sha256": "71c2f292d4acbc9d8bfca23cc699d1391672e5e50484d976b0ce12cacc3e51e0"
     },
     {
       "path": "LAB.md",
-      "bytes": 6256,
-      "sha256": "b8dd122cf8e6a2dd528b1ac945e83673da9dc3035322cfe14578fc734f36edd3"
+      "bytes": 8775,
+      "sha256": "e9ad0f1718e54f4f1b887e0f31be2a9241b39161a579ea9260f4b7ee9383e9fe"
     },
     {
       "path": "MIRROR-PROTOCOL.md",
@@ -99,6 +99,31 @@
       "sha256": "90b32a4b951829ac148508d4f452d46228d7220fd9f8dd6cf24b99ffb6692466"
     },
     {
+      "path": "R2B-SELFAUDIT-RESULTS.md",
+      "bytes": 4059,
+      "sha256": "9a6aba5f3a86152e7ed9530dc73c422432571de893a9cb95adbae23eb109098e"
+    },
+    {
+      "path": "r2b/grade-selfaudit.mjs",
+      "bytes": 4472,
+      "sha256": "75de19b01c98a8ba7bf8c3caea9e3c45747054fe71efb6ae1f09138a2e6940aa"
+    },
+    {
+      "path": "r2b/R2B-SELFAUDIT-PREREG.md",
+      "bytes": 3338,
+      "sha256": "73991e65b6d85dbb4e6d892d04e01af021103dc2fc741e7e6b8bbc1fe68f4f75"
+    },
+    {
+      "path": "r2b/results.json",
+      "bytes": 8948,
+      "sha256": "40a2645cb50b48c887cbda4dee1cd929ede3a16a79dd5c78f9256aa8a70034f1"
+    },
+    {
+      "path": "r2b/run-selfaudit.mjs",
+      "bytes": 3412,
+      "sha256": "02aca4ab3d6c9a2bd0b1a4d0dab970d89e1159c1f090b3e6da25ec07cabf818d"
+    },
+    {
       "path": "R3-RESULTS.md",
       "bytes": 8454,
       "sha256": "6dc8a41b9198a9d5b96c693b8e532da7fe347b603698bca70d296b5ca4ad14ff"
@@ -126,17 +151,17 @@
     {
       "path": "README.md",
       "bytes": 1066,
-      "sha256": "16d8d8a0f7e2ebd2f75b215115b8877724c0bc8b7e0e6351f5b77bb57fcaeadf"
+      "sha256": "71a8c81d0a33f879cf259149095d98921834747540fb5995b239b29080566585"
     },
     {
       "path": "state.json",
-      "bytes": 5732,
-      "sha256": "d747cdf00fdb3e13fe2d87ce877bb2dcc701134efab754a5a4f4aea96687e3d8"
+      "bytes": 6535,
+      "sha256": "1d6a58a9933d3b904155733a32c026ef451c40ca6e00a835335daad7ac13de6d"
     },
     {
       "path": "tools/build-site.mjs",
-      "bytes": 20551,
-      "sha256": "a0373bfd1edf74bfc863b6caca093af6df336c7990a0f7ddd08b3e1ea6af8a44"
+      "bytes": 20714,
+      "sha256": "5c7e2e8eb4f7ba5dc56ae001eb3fb5bdc635887d3832acb9fb3699d0a132284b"
     },
     {
       "path": "tools/read-mirror.mjs",

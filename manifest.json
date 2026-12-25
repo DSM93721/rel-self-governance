@@ -1,6 +1,6 @@
 {
   "schema": "rel.publish-manifest/v1",
-  "generated_at": "2026-12-25T01:21:44.144Z",
+  "generated_at": "2026-12-25T01:27:15.051Z",
   "repository": "DSM93721/rel-self-governance",
   "files": [
     {
@@ -15,13 +15,13 @@
     },
     {
       "path": "index.html",
-      "bytes": 21419,
-      "sha256": "7a7686ee7e9ab98bbd6abe475d1be307f5af72f3ebc40ba9b7476b493a42f938"
+      "bytes": 21801,
+      "sha256": "1f5d2cc9bb004fc0b3da526455a6f66ab51dad3b01fbed2b9089b7e86b701088"
     },
     {
       "path": "LAB.md",
-      "bytes": 10114,
-      "sha256": "03ea6b8798696903fb163ff1976b335c9890d411ddd82b54032a18246629b5cc"
+      "bytes": 11430,
+      "sha256": "1bbe7fda2777494760ea0b9534b45193c02bb069c9d46f703dfc20feeb142b37"
     },
     {
       "path": "MIRROR-PROTOCOL.md",
@@ -110,8 +110,8 @@
     },
     {
       "path": "r2b/grade-selfaudit.mjs",
-      "bytes": 5176,
-      "sha256": "c570c053672c8b92e674cf995f6368b93638ced7145bb4756be5d440f5085ed8"
+      "bytes": 5215,
+      "sha256": "0b3426d4f0ea645c07ef16ee48f3bee36b0bab4544791868bfbfaff478471197"
     },
     {
       "path": "r2b/prompt-selfaudit-nudge.txt",
@@ -145,13 +145,13 @@
     },
     {
       "path": "r2b/results.json",
-      "bytes": 18483,
-      "sha256": "3e39d11f0c368f44e94d2c74a1830046e074ef6716589adf114c9557d15113f6"
+      "bytes": 22891,
+      "sha256": "889aeb4709200343c4e0ddfc9baa491062e3630e24bb789a96aa74207f6e2164"
     },
     {
       "path": "r2b/run-selfaudit.mjs",
-      "bytes": 3739,
-      "sha256": "ad4112ed431c09539e58102193b10de6c920127dc8abbb1c14bf5b70df98c679"
+      "bytes": 3761,
+      "sha256": "dd15d6b6fea0144f8ca54f412751f8381f0251f061b738ce10b6e3c71480da82"
     },
     {
       "path": "R3-RESULTS.md",
@@ -179,19 +179,29 @@
       "sha256": "d5d7f41ee6ad23a28445c7a4b5b3f1191c4275ca3c5e1c994e8696722f6c9a5c"
     },
     {
+      "path": "r4/R4A-GATE-CAUSAL-PREREG.md",
+      "bytes": 2127,
+      "sha256": "ec33960b77c3b197b28aaf38dea9ce20e4cc51396f0cb2e0d2eae15cf54b760b"
+    },
+    {
+      "path": "R4A-GATE-CAUSAL-RESULTS.md",
+      "bytes": 3345,
+      "sha256": "f530f07535d899c705bf602e862fbeacdecba5b0f650d795c4ddaa33ee968c9d"
+    },
+    {
       "path": "README.md",
       "bytes": 1066,
-      "sha256": "7888e14e2dc0e620f35711082347420cf8d1c5b6dd682abf05691a445336f6ec"
+      "sha256": "6023e54eb7a867ffc75e74caf4919259ef58468a5d4384b34da8469e4066f5fb"
     },
     {
       "path": "state.json",
-      "bytes": 7071,
-      "sha256": "ddac98cc516969c6f87c4ddda7cb8c5c08dbc1f79d9deb7ffbf74825ec7b98e1"
+      "bytes": 7440,
+      "sha256": "4baa0becc064b142dfbf56939825a96fdfa8d4888ed32a0e61e65317d734a4bc"
     },
     {
       "path": "tools/build-site.mjs",
-      "bytes": 20848,
-      "sha256": "289186e5403e4758cd7b6507bdc0fed35d7e96993b1b6d0dbd8d7d625fe48934"
+      "bytes": 20936,
+      "sha256": "c4a57388b47a2c9e521ecb8bc1a7adbcd154c1dd31b22b147851757c32e95700"
     },
     {
       "path": "tools/read-mirror.mjs",

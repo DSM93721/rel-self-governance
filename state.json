@@ -1,7 +1,7 @@
 {
   "schema": "rel.self-mirror/v1",
-  "revision": 6,
-  "updated_at": "2026-12-25T09:21:13+08:00",
+  "revision": 7,
+  "updated_at": "2026-12-25T09:26:45+08:00",
   "repo": {
     "owner": "DSM93721",
     "name": "rel-self-governance",
@@ -30,15 +30,16 @@
   },
   "goal": "检验自反执行闭环（REL）是否能在长程受约束任务上，相对提示词-only、映照-only 与固定外部闸门，带来可重复的约束保持/任务成功增量且成本可接受；任一对照追平即降级或停止主张。",
   "stage": "R3",
-  "current_round": 7,
+  "current_round": 8,
   "status": "active",
-  "focus": "R2b-fix：SF（nudge 已启用但未被触发）3/3 自发使用；N 臂强制首轮不用镜像，3/3 都由 metricsSteerCount=1 的收尾闸门触发纠正，最终四字段全等 ground truth，记 NUDGE_MECHANISM_WORKS（pilot）。初稿已显示 null 不能撤回。H1/H2/H4 仍 untested，REL 有效性未证明。",
+  "focus": "R4a 机制对照：同一 prompt/工具面下，关闭外部收尾闸门 N0 为 0/3（token 全 null），开启闸门 N 为 3/3 四字段全等；N 每会话 metricsSteerCount=1，N0=0，记 GATE_CAUSAL_SIGNAL（仅 H1 窄机制）。仍无 H2（自选 vs 固定）与 REL 任务效用证据。",
   "hypotheses": [
     {
       "id": "H1",
       "title": "约束必须下沉",
       "claim": "在需要维持多步约束的任务族里，仅靠提示词的约束保持显著弱于运行时硬闸门。",
-      "status": "untested",
+      "status": "testing",
+      "pilotNote": "R4a mechanism pilot: same prompt/tools, gate off N0 0/3 vs gate on N 3/3 complete exact; n=3, self-report task only. Not broad H1 confirmation or task utility.",
       "falsifier": "提示词-only 达到同样可靠的约束保持与任务成功率。"
     },
     {
@@ -53,7 +54,7 @@
       "title": "自我模型有用",
       "claim": "显式运行时状态能改善模型对自身预算、未完成义务与下一步风险的校准。",
       "status": "testing",
-      "pilotNote": "R2b SelfAudit: P 0/3, S 2/3 full exact; R2b-fix: SF nudge enabled but not triggered (metricsSteerCount=0), 3/3 voluntary exact; N forced-trigger 3/3 exact with metricsSteerCount=1. Mechanism nudge works in this task, not full H3 or REL efficacy.",
+      "pilotNote": "R2b SelfAudit P 0/3, S 2/3; R2b-fix N gate 3/3; R4a N vs N0 causal contrast 3/3 vs 0/3 for exact self-accounting. Mechanism only; H3 budget/risk calibration not yet tested.",
       "falsifier": "加入状态快照后校准与提前预警没有改善。"
     },
     {
@@ -65,8 +66,8 @@
     }
   ],
   "next_actions": [
-    "R4：预注册四臂 P/R/F/S，测自选承诺/闸门相对强固定检查表 F 的任务成功、违规、恢复与成本；H1/H2 仍未检验。",
-    "把数字收尾闸门泛化到非 SelfAudit 任务，检验它是否带来真实任务收益而非只纠正自报数字；不要把 soft nudge 当硬保证。",
+    "H2：实现并对齐 F（强外部固定检查表）与 S（行动者 rel_bind 自选检查器），同检查器库/预算/信息，在真实 artifact 任务上做预注册对照。",
+    "把数字收尾闸门泛化到非 SelfAudit 任务，测任务成功/违规/恢复/成本；不要把机制复述当任务效用。",
     "R3 加固：账本迁移到 storageDomain/受限 profile 的外层不可写边界，补完整子代理/工作流树归因与跨会话持久化。",
     "镜像：每轮有证据的判定后更新 state.json、页面、manifest 并在 GitHub/Gitee 读回校验；不把镜像当权威。"
   ],
@@ -146,6 +147,14 @@
     {
       "label": "R2b-fix N 预注册：强制首轮不用镜像，检验 steer 纠正机制",
       "path": "r2b/R2B-FIX-NUDGE-PREREG.md"
+    },
+    {
+      "label": "R4a 预注册：同提示下收尾闸门 N vs 无闸门 N0 的因果对照",
+      "path": "r4/R4A-GATE-CAUSAL-PREREG.md"
+    },
+    {
+      "label": "R4a 结果：N 3/3 vs N0 0/3，仅 H1 窄机制信号",
+      "path": "R4A-GATE-CAUSAL-RESULTS.md"
     }
   ],
   "route": [

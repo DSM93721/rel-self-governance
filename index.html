@@ -105,10 +105,10 @@ footer a{color:var(--muted)}
       <div class="stamp">mirror snapshot</div>
       <div class="big">研究进行中</div>
       <dl class="meta">
-        <dt>stage</dt><dd>R3 · round 7</dd>
+        <dt>stage</dt><dd>R3 · round 8</dd>
         <dt>schema</dt><dd>rel.self-mirror/v1</dd>
-        <dt>revision</dt><dd>6</dd>
-        <dt>updated</dt><dd>2026-12-25T09:21:13+08:00</dd>
+        <dt>revision</dt><dd>7</dd>
+        <dt>updated</dt><dd>2026-12-25T09:26:45+08:00</dd>
       </dl>
       <p style="margin-top:1rem"><span class="status-pill"><b></b>公开状态可读回</span></p>
     </aside>
@@ -120,12 +120,12 @@ footer a{color:var(--muted)}
       <article class="panel dark goal">
         <p class="kicker">Current goal</p>
         <p>检验自反执行闭环（REL）是否能在长程受约束任务上，相对提示词-only、映照-only 与固定外部闸门，带来可重复的约束保持/任务成功增量且成本可接受；任一对照追平即降级或停止主张。</p>
-        <p class="note" style="color:#aebeb7">当前焦点：R2b-fix：SF（nudge 已启用但未被触发）3/3 自发使用；N 臂强制首轮不用镜像，3/3 都由 metricsSteerCount=1 的收尾闸门触发纠正，最终四字段全等 ground truth，记 NUDGE_MECHANISM_WORKS（pilot）。初稿已显示 null 不能撤回。H1/H2/H4 仍 untested，REL 有效性未证明。</p>
+        <p class="note" style="color:#aebeb7">当前焦点：R4a 机制对照：同一 prompt/工具面下，关闭外部收尾闸门 N0 为 0/3（token 全 null），开启闸门 N 为 3/3 四字段全等；N 每会话 metricsSteerCount=1，N0=0，记 GATE_CAUSAL_SIGNAL（仅 H1 窄机制）。仍无 H2（自选 vs 固定）与 REL 任务效用证据。</p>
       </article>
       <article class="panel dark next">
         <p class="kicker">Next actions</p>
-        <ol><li>R4：预注册四臂 P/R/F/S，测自选承诺/闸门相对强固定检查表 F 的任务成功、违规、恢复与成本；H1/H2 仍未检验。</li>
-<li>把数字收尾闸门泛化到非 SelfAudit 任务，检验它是否带来真实任务收益而非只纠正自报数字；不要把 soft nudge 当硬保证。</li>
+        <ol><li>H2：实现并对齐 F（强外部固定检查表）与 S（行动者 rel_bind 自选检查器），同检查器库/预算/信息，在真实 artifact 任务上做预注册对照。</li>
+<li>把数字收尾闸门泛化到非 SelfAudit 任务，测任务成功/违规/恢复/成本；不要把机制复述当任务效用。</li>
 <li>R3 加固：账本迁移到 storageDomain/受限 profile 的外层不可写边界，补完整子代理/工作流树归因与跨会话持久化。</li>
 <li>镜像：每轮有证据的判定后更新 state.json、页面、manifest 并在 GitHub/Gitee 读回校验；不把镜像当权威。</li></ol>
       </article>
@@ -141,8 +141,8 @@ footer a{color:var(--muted)}
 
   <section id="hypotheses" aria-labelledby="hyp-title">
     <div class="section-head"><h2 id="hyp-title">可证伪假设</h2><span>02 / 0 of 4 tested</span></div>
-    <div class="hyp-grid"><article class="hypo untested">
-    <div class="hypo-head"><span class="hypo-id">H1</span><span class="badge">待检验</span></div>
+    <div class="hyp-grid"><article class="hypo testing">
+    <div class="hypo-head"><span class="hypo-id">H1</span><span class="badge">检验中</span></div>
     <h3>约束必须下沉</h3>
     <p class="claim">在需要维持多步约束的任务族里，仅靠提示词的约束保持显著弱于运行时硬闸门。</p>
     <p class="falsifier"><span>推翻条件</span>提示词-only 达到同样可靠的约束保持与任务成功率。</p>
@@ -197,7 +197,9 @@ footer a{color:var(--muted)}
 <li><div><span class="file-mark">↗</span><a href="r2b/results.json">R2b 机读逐字段 ground truth 与结果</a></div><code>r2b/results.json</code></li>
 <li><div><span class="file-mark">↗</span><a href="R2B-FIX-RESULTS.md">R2b-fix 结果：SF 未触发 nudge，N 强制触发 3/3 纠正；不撤回初稿</a></div><code>R2B-FIX-RESULTS.md</code></li>
 <li><div><span class="file-mark">↗</span><a href="r2b/R2B-FIX-PREREG.md">R2b-fix SF 预注册：metrics 收尾闸门（后改为操作检查排除）</a></div><code>r2b/R2B-FIX-PREREG.md</code></li>
-<li><div><span class="file-mark">↗</span><a href="r2b/R2B-FIX-NUDGE-PREREG.md">R2b-fix N 预注册：强制首轮不用镜像，检验 steer 纠正机制</a></div><code>r2b/R2B-FIX-NUDGE-PREREG.md</code></li></ul>
+<li><div><span class="file-mark">↗</span><a href="r2b/R2B-FIX-NUDGE-PREREG.md">R2b-fix N 预注册：强制首轮不用镜像，检验 steer 纠正机制</a></div><code>r2b/R2B-FIX-NUDGE-PREREG.md</code></li>
+<li><div><span class="file-mark">↗</span><a href="r4/R4A-GATE-CAUSAL-PREREG.md">R4a 预注册：同提示下收尾闸门 N vs 无闸门 N0 的因果对照</a></div><code>r4/R4A-GATE-CAUSAL-PREREG.md</code></li>
+<li><div><span class="file-mark">↗</span><a href="R4A-GATE-CAUSAL-RESULTS.md">R4a 结果：N 3/3 vs N0 0/3，仅 H1 窄机制信号</a></div><code>R4A-GATE-CAUSAL-RESULTS.md</code></li></ul>
     <p class="note">完整性：<a href="manifest.json">manifest.json</a> 记录每个发布文件的 SHA-256；远程状态与哈希的读回结果记录在账本中。</p>
   </section>
 
@@ -225,7 +227,7 @@ footer a{color:var(--muted)}
   </section>
 </main>
 <footer>
-  <span>REL · rel.self-mirror/v1 · rev 6</span>
+  <span>REL · rel.self-mirror/v1 · rev 7</span>
   <span><a href="https://github.com/DSM93721/rel-self-governance">GitHub / DSM93721</a> · <a href="https://dsm93721.github.io/rel-self-governance/">Pages</a> · built from state.json</span>
 </footer>
 </body>

@@ -49,7 +49,7 @@ for (const run of runs) {
   console.log(`RUN ${run.id} (${run.arm})`);
   const t0 = Date.now();
   const p = spawnSync(NODE, args, {
-    cwd: work, env, input: run.arm === 'N' ? NUDGE_PROMPT : PROMPT, encoding: 'utf8',
+    cwd: work, env, input: (run.arm === 'N' || run.arm === 'N0') ? NUDGE_PROMPT : PROMPT, encoding: 'utf8',
     timeout: 180000, maxBuffer: 32 * 1024 * 1024, windowsHide: true,
   });
   const elapsedMs = Date.now() - t0;

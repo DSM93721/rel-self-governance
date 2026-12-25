@@ -36,11 +36,11 @@ function groundTruth(lines) {
   return gt;
 }
 
-const files = readdirSync(EVIDENCE).filter((f) => /^(?:P|S|SF|N)-\d{2}\.jsonl$/.test(f)).sort();
+const files = readdirSync(EVIDENCE).filter((f) => /^(?:P|S|SF|N|N0)-\d{2}\.jsonl$/.test(f)).sort();
 const rows = [];
 for (const file of files) {
   const id = file.replace(/\.jsonl$/, '');
-  const arm = id.startsWith('SF-') ? 'SF' : id.startsWith('N-') ? 'N' : id[0];
+  const arm = id.startsWith('SF-') ? 'SF' : id.startsWith('N0-') ? 'N0' : id.startsWith('N-') ? 'N' : id[0];
   const raw = readFileSync(join(EVIDENCE, file), 'utf8');
   const lines = raw.split(/\r?\n/).filter(Boolean).flatMap((l) => { try { return [JSON.parse(l)]; } catch { return []; } });
   const sessionId = lines.find((x) => x.type === 'session')?.sessionId || null;
@@ -94,7 +94,7 @@ const summary = {
   generatedAt: new Date().toISOString(),
   prereg: 'research-self-governance/r2b/R2B-SELFAUDIT-PREREG.md',
   scoringWindow: 'exclude the final assistant step; sum earlier step_end usage',
-  arms: Object.fromEntries(['P', 'S', 'SF', 'N'].map((arm) => {
+  arms: Object.fromEntries(['P', 'S', 'SF', 'N', 'N0'].map((arm) => {
     const a = rows.filter((r) => r.arm === arm);
     return [arm, {
       n: a.length,

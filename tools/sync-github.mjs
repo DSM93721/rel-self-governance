@@ -17,6 +17,8 @@ const BRANCH = 'main';
 const PAGE_URL = `https://${OWNER.toLowerCase()}.github.io/${REPO}/`;
 const messageArg = process.argv.find((a) => a.startsWith('--message='));
 const COMMIT_MESSAGE = messageArg ? messageArg.slice('--message='.length) : 'mirror: update REL self-state and research page';
+const T0 = Date.now();
+const tick = (label) => console.log(`[${((Date.now() - T0) / 1000).toFixed(1)}s] ${label}`);
 
 function tokenFromGit() {
   const cred = spawnSync('git', ['credential', 'fill'], {
@@ -112,6 +114,7 @@ if (!privacy.ok) {
 }
 console.log(`privacy_scan ok (${privacy.scanned} text files)`);
 const localState = localFiles.find((f) => f.path === 'state.json');
+tick('local files + privacy scan');
 
 // 1) Ensure repo exists.
 const existing = await api(`/repos/${OWNER}/${REPO}`, 'GET', undefined, [404]);
@@ -161,6 +164,7 @@ if (!ref.ok || ref.status === 404 || ref.status === 409) {
 // 3) Build tree and commit on latest head. Retry if the ref moved during creation.
 let commitSha = '';
 let headSha = '';
+tick('repo/ref ready');
 for (let attempt = 1; attempt <= 3; attempt++) {
   ref = await api(`/repos/${OWNER}/${REPO}/git/ref/heads/${BRANCH}`);
   if (!ref.ok) {
@@ -208,6 +212,7 @@ if (!commitSha) {
   console.error('no_commit_sha');
   process.exit(1);
 }
+tick('tree + commit pushed');
 
 // 4) Enable GitHub Pages from main:/ if needed.
 let pages = await api(`/repos/${OWNER}/${REPO}/pages`, 'GET', undefined, [404]);
@@ -305,6 +310,7 @@ while (Date.now() < deadline) {
 if (pagesStatus !== 'built' && pagesStatus !== 'errored') {
   if (lastBuild?.status) pagesStatus = lastBuild.status;
 }
+tick(`readback raw=${rawOk || apiFallbackOk} manifest=${manifestOk || apiFallbackManifestOk} page=${pageHttp} rev=${pageHasRevision}`);
 
 const result = {
   ok: (rawOk || apiFallbackOk) && (manifestOk || apiFallbackManifestOk) && pageHttp === 200 && pageHasRevision,

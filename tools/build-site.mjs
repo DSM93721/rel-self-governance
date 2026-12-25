@@ -80,6 +80,7 @@ for (const name of [
   'PREREG-PILOT-04.md', 'DIAGNOSIS-CONNECTION-STALL.md', 'PILOT04-RESULTS.md',
   'arc-subset.md', 'pilot04.json', 'pilot04-analysis.json', 'collect-arc.mjs', 'score-arc.mjs',
   'PREREG-PILOT-05.md',
+  'PREREG-PILOT-06.md', 'PILOT06-RESULTS.md', 'pilot06.json', 'pilot06-analysis.json', 'score-pilot06.mjs',
 ]) {
   putFile('behavioral-diversity/' + name, join(workspace, 'research-behavioral-diversity', name));
 }

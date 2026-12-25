@@ -1,0 +1,173 @@
+{
+  "truth": {
+    "Q1": "401",
+    "Q2": "952",
+    "Q3": "34650",
+    "Q4": "1/8",
+    "Q5": "6",
+    "Q6": "1/2",
+    "Q7": "55",
+    "Q8": "11/850",
+    "Q9": "21",
+    "Q10": "28"
+  },
+  "perAgent": [
+    {
+      "role": "p6-clone-1",
+      "arm": "clone",
+      "Q": 0.9,
+      "detail": {
+        "Q1": true,
+        "Q2": true,
+        "Q3": true,
+        "Q4": false,
+        "Q5": true,
+        "Q6": true,
+        "Q7": true,
+        "Q8": true,
+        "Q9": true,
+        "Q10": true
+      }
+    },
+    {
+      "role": "p6-clone-2",
+      "arm": "clone",
+      "Q": 1,
+      "detail": {
+        "Q1": true,
+        "Q2": true,
+        "Q3": true,
+        "Q4": true,
+        "Q5": true,
+        "Q6": true,
+        "Q7": true,
+        "Q8": true,
+        "Q9": true,
+        "Q10": true
+      }
+    },
+    {
+      "role": "p6-clone-3",
+      "arm": "clone",
+      "Q": 1,
+      "detail": {
+        "Q1": true,
+        "Q2": true,
+        "Q3": true,
+        "Q4": true,
+        "Q5": true,
+        "Q6": true,
+        "Q7": true,
+        "Q8": true,
+        "Q9": true,
+        "Q10": true
+      }
+    },
+    {
+      "role": "p6-clone-4",
+      "arm": "clone",
+      "Q": 1,
+      "detail": {
+        "Q1": true,
+        "Q2": true,
+        "Q3": true,
+        "Q4": true,
+        "Q5": true,
+        "Q6": true,
+        "Q7": true,
+        "Q8": true,
+        "Q9": true,
+        "Q10": true
+      }
+    },
+    {
+      "role": "p6-method-comb",
+      "arm": "method",
+      "Q": 1,
+      "detail": {
+        "Q1": true,
+        "Q2": true,
+        "Q3": true,
+        "Q4": true,
+        "Q5": true,
+        "Q6": true,
+        "Q7": true,
+        "Q8": true,
+        "Q9": true,
+        "Q10": true
+      }
+    },
+    {
+      "role": "p6-method-case",
+      "arm": "method",
+      "Q": 1,
+      "detail": {
+        "Q1": true,
+        "Q2": true,
+        "Q3": true,
+        "Q4": true,
+        "Q5": true,
+        "Q6": true,
+        "Q7": true,
+        "Q8": true,
+        "Q9": true,
+        "Q10": true
+      }
+    },
+    {
+      "role": "p6-method-prob",
+      "arm": "method",
+      "Q": 1,
+      "detail": {
+        "Q1": true,
+        "Q2": true,
+        "Q3": true,
+        "Q4": true,
+        "Q5": true,
+        "Q6": true,
+        "Q7": true,
+        "Q8": true,
+        "Q9": true,
+        "Q10": true
+      }
+    },
+    {
+      "role": "p6-method-skeptic",
+      "arm": "method",
+      "Q": 1,
+      "detail": {
+        "Q1": true,
+        "Q2": true,
+        "Q3": true,
+        "Q4": true,
+        "Q5": true,
+        "Q6": true,
+        "Q7": true,
+        "Q8": true,
+        "Q9": true,
+        "Q10": true
+      }
+    }
+  ],
+  "arms": {
+    "clone": {
+      "n": 4,
+      "meanQ": 0.975,
+      "pairwiseExactAgreement": 0.95,
+      "bothCorrect": 57,
+      "bothWrong": 0,
+      "discordant": 3
+    },
+    "method": {
+      "n": 4,
+      "meanQ": 1,
+      "pairwiseExactAgreement": 1,
+      "bothCorrect": 60,
+      "bothWrong": 0,
+      "discordant": 0
+    }
+  },
+  "deltaMeanQ": 0.025000000000000022,
+  "ceiling": true,
+  "qualitySignal": false
+}

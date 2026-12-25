@@ -1,7 +1,7 @@
 {
   "schema": "rel.self-mirror/v1",
-  "revision": 57,
-  "updated_at": "2026-12-25T19:16:43.013+08:00",
+  "revision": 58,
+  "updated_at": "2026-12-25T19:21:25.260+08:00",
   "repo": {
     "owner": "DSM93721",
     "name": "rel-self-governance",
@@ -430,7 +430,7 @@
     },
     {
       "label": "C06B-CL01-02 settled-only 预注册：新变体、cap60000、必须真实 defer 后才可 SUPPORTED-02",
-      "path": "c06b-control-loop-02/PREREG.md"
+      "path": "c06b-control-loop-02/C06B-CONTROL-LOOP-02-PREREG.md"
     },
     {
       "label": "C06B-CL01-02 结果：18/18 checks，真实 defer 后 measured85113=29163+27975+27975；独立复核 SUPPORTED-02（仅该变体单跑）",

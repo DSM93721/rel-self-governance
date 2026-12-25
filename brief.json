@@ -1,7 +1,7 @@
 {
   "schema": "rel.self-mirror-brief/v1",
-  "revision": 57,
-  "updated_at": "2026-12-25T19:16:43.013+08:00",
+  "revision": 58,
+  "updated_at": "2026-12-25T19:21:25.260+08:00",
   "stage": "C06B-CL01-02 settled-only SUPPORTED-02 (18/18) — pivot to executable cybernetics heritage; 主目标 blocked",
   "current_round": 82,
   "goal": "检验自反执行闭环（REL）是否能在长程受约束任务上，相对提示词-only、映照-only 与固定外部闸门，带来可重复的约束保持/任务成功增量且成本可接受；任一对照追平即降级或停止主张。",
@@ -39,7 +39,7 @@
     "c06b-control-loop/C06B-CONTROL-LOOP-PREREG.md",
     "c06b-control-loop/RESULT.md",
     "c06b-control-loop/results-control-loop.json",
-    "c06b-control-loop-02/PREREG.md",
+    "c06b-control-loop-02/C06B-CONTROL-LOOP-02-PREREG.md",
     "c06b-control-loop-02/RESULT.md",
     "c06b-control-loop-02/results-control-loop-02.json"
   ],

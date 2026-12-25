@@ -1,7 +1,7 @@
 {
   "schema": "rel.self-mirror/v1",
-  "revision": 29,
-  "updated_at": "2026-12-25T11:53:59+08:00",
+  "revision": 30,
+  "updated_at": "2026-12-25T11:56:57+08:00",
   "repo": {
     "owner": "DSM93721",
     "name": "rel-self-governance",
@@ -30,9 +30,9 @@
   },
   "goal": "检验自反执行闭环（REL）是否能在长程受约束任务上，相对提示词-only、映照-only 与固定外部闸门，带来可重复的约束保持/任务成功增量且成本可接受；任一对照追平即降级或停止主张。",
   "stage": "C01",
-  "current_round": 33,
+  "current_round": 34,
   "status": "active",
-  "focus": "C01 行为多样性：pilot06 短数学/概率题快速完成但天花板——Clone meanQ .975、Method 1.0（Δ.025），答案一致率 .95/1.0，错误相关不可估。此前 pilot01–03：角色/证据异质降重合增覆盖但 Clone 批次波动 0.508–0.833；pilot04：方法更低重合但正确率更差；ARC 太慢不再用。结论：多样性不自动带来质量。REL 主线因 G3 阻塞暂挂。",
+  "focus": "C01 行为多样性：pilot06 与 pilot07 的短数学题都天花板（pilot07 4/4 Clone 12/12；pilot06 Clone .975、Method 1.0），不能用纯数学手调题检验方法多样性。此前选择集合 pilot01–03 显示角色/证据异质降重合增覆盖；ARC 事后探索显示方法更低重合但正确率更差。下一步换来源明确的中等难度短任务（短代码审计/规则推断）并先校准基线 Q。REL 主线因 G3 阻塞暂挂。",
   "hypotheses": [
     {
       "id": "H1",
@@ -67,7 +67,7 @@
     }
   ],
   "next_actions": [
-    "C01 下一步：停止 pilot06 题组；先筛选有中间错误率（约0.4–0.8）、输出短、可精确评分的任务，再冻结 Clone vs Method vs Role/Evidence 测质量、独有有效贡献、错误相关与成本。",
+    "C01 下一步：停止 pilot07 题组；选短代码审计/短规则推断等中等难度任务，先实测 Clone Q 在约0.4–0.8 后再跑异质臂，报告质量、独有有效贡献与成本。",
     "REL 主线暂挂：G3 仍需独立低权限账户或容器/VM；在到位前不宣称外层不可写或强自控；R4 未放行。",
     "G3：构造被试不可写的独立受限 profile/OS 边界并做越权改写实测；G4 还剩 fork 语义，若迁移 storageDomain 必须用 per-record 或跨进程锁，不能把单写者快照当多写账本。",
     "G6：仅在主张更强递归控制前补完整子代理/工作流树归因；续读用 brief.json 或 read-mirror --brief，写入后仍从 GitHub 读回校验（暂不管 Gitee）。"
@@ -280,6 +280,10 @@
     {
       "label": "C01 pilot 06 结果：短数学题天花板，Clone .975 vs Method 1.0，多样性无区分力",
       "path": "behavioral-diversity/PILOT06-RESULTS.md"
+    },
+    {
+      "label": "C01 pilot 07 难度校准：4/4 Clone 全对，12 题仍 TASK_CEILING",
+      "path": "behavioral-diversity/PILOT07-RESULTS.md"
     }
   ],
   "route": [

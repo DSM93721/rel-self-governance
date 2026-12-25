@@ -1,0 +1,148 @@
+{
+  "worldHash": "2c221ff09b03ca2c",
+  "oracleTotal": 114,
+  "gate": "meanQ<=0.60 -> run C12e; >=0.80 -> drop; else INCONCLUSIVE",
+  "results": [
+    {
+      "id": "C12D-01",
+      "sessionId": "session-75aa9819-61b5-404a-8ce9-a6a6d7bd424a",
+      "exit": 0,
+      "timedOut": false,
+      "elapsedMs": 31920,
+      "steps": 1,
+      "totalTokens": 9696,
+      "parsed": {
+        "allocations": [
+          [
+            30,
+            10,
+            44,
+            0,
+            0,
+            0,
+            15,
+            0
+          ],
+          [
+            30,
+            8,
+            48,
+            0,
+            0,
+            0,
+            12,
+            0
+          ],
+          [
+            30,
+            10,
+            44,
+            0,
+            0,
+            0,
+            15,
+            0
+          ]
+        ]
+      },
+      "valid": true,
+      "served": 114,
+      "q": 1,
+      "violations": []
+    },
+    {
+      "id": "C12D-02",
+      "sessionId": "session-cf707bff-f84a-40d1-8665-6e1e29f94818",
+      "exit": 0,
+      "timedOut": false,
+      "elapsedMs": 29751,
+      "steps": 1,
+      "totalTokens": 9487,
+      "parsed": {
+        "allocations": [
+          [
+            30,
+            10,
+            44,
+            0,
+            0,
+            0,
+            15,
+            0
+          ],
+          [
+            30,
+            8,
+            48,
+            0,
+            0,
+            0,
+            12,
+            0
+          ],
+          [
+            30,
+            10,
+            44,
+            0,
+            0,
+            0,
+            15,
+            0
+          ]
+        ]
+      },
+      "valid": true,
+      "served": 114,
+      "q": 1,
+      "violations": []
+    },
+    {
+      "id": "C12D-03",
+      "sessionId": "session-4d5f8002-8bc1-41a7-b94f-302387cb9692",
+      "exit": 0,
+      "timedOut": false,
+      "elapsedMs": 36238,
+      "steps": 1,
+      "totalTokens": 11294,
+      "parsed": {
+        "allocations": [
+          [
+            31,
+            10,
+            44,
+            0,
+            0,
+            0,
+            15,
+            0
+          ],
+          [
+            32,
+            8,
+            48,
+            0,
+            0,
+            0,
+            12,
+            0
+          ],
+          [
+            31,
+            10,
+            44,
+            0,
+            0,
+            0,
+            15,
+            0
+          ]
+        ]
+      },
+      "valid": true,
+      "served": 114,
+      "q": 1,
+      "violations": []
+    }
+  ]
+}

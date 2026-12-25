@@ -45,7 +45,10 @@
 
 | 31 | C12a–c：OGAS→可测代理的映射/预注册、存世核查、Mini-OGAS 模拟器+oracle 能否在无新模型下先立地基？ | C12a 预注册冻结；C12b 只采信可溯源来源、无工作复现如实写无；C12c 固定种子可复算、oracle=brute-force、测试通过 | S–S/M，纯本地文档+Node，无 LLM | C12a DONE-DESIGN；C12b DONE-INFO（有档案/书籍，无工作复现/无公开源码）；C12c DONE：test 12/12，worldHash 2c221f…，oracle 114（38/38/38） | [C12A-MAPPING-PREREG.md](research-ogas/C12A-MAPPING-PREREG.md)、[C12B-HERITAGE.md](research-ogas/C12B-HERITAGE.md)、[RESULTS-C12C.md](research-ogas/RESULTS-C12C.md)、[sim.mjs](research-ogas/sim.mjs) | C12d 单代理筛查（Q=served/114；≤0.60 才许 C12e） |
 
+| 32 | C12d：单代理在全量信息的 Mini-OGAS v0 上能否打到 oracle（Q）？ | n=3、≤60s、prompt-only；mean Q≤0.60 才许 C12e，≥0.80 弃题 | S，3 个 ≤60s headless 会话 | DONE-CEILING：3/3 served=114，mean Q=1.00（31.9/29.8/36.2s，1 step，9696/9487/11294 tok）→ 按预注册弃题，C12e/f 不跑 | [C12D-RESULTS.md](research-ogas/C12D-RESULTS.md)、[results.json](research-ogas/c12d/results.json) | 本题不加样本；若继续 C12 须新任务族（缺报/矛盾/动态）重新预注册；否则转 C09e/C02a |
+
 ## 经验
+- 预注册的筛查门能省下团队/架构臂的成本：Mini-OGAS v0 单代理 Q=1.0 → 直接弃题。
 - 先把 oracle 和种子钉死，“复现/超越”才有可复算的分母；没有分母就只是叙事。
 - 引入历史架构（OGAS）时先拆成可对照的微缩实验与成本阶梯；历史叙事本身不构成实验证据。
 - 计划中的分配 ≠ 支出：evalSpend 为空只能 UNKNOWN，不能把"已分配"当"已花费"。

@@ -105,10 +105,10 @@ footer a{color:var(--muted)}
       <div class="stamp">mirror snapshot</div>
       <div class="big">研究进行中</div>
       <dl class="meta">
-        <dt>stage</dt><dd>C07 · round 47</dd>
+        <dt>stage</dt><dd>C07 · round 48</dd>
         <dt>schema</dt><dd>rel.self-mirror/v1</dd>
-        <dt>revision</dt><dd>44</dd>
-        <dt>updated</dt><dd>2026-12-25T13:06:22+08:00</dd>
+        <dt>revision</dt><dd>45</dd>
+        <dt>updated</dt><dd>2026-12-25T13:19:29+08:00</dd>
       </dl>
       <p style="margin-top:1rem"><span class="status-pill"><b></b>公开状态可读回</span></p>
     </aside>
@@ -120,7 +120,7 @@ footer a{color:var(--muted)}
       <article class="panel dark goal">
         <p class="kicker">Current goal</p>
         <p>检验自反执行闭环（REL）是否能在长程受约束任务上，相对提示词-only、映照-only 与固定外部闸门，带来可重复的约束保持/任务成功增量且成本可接受；任一对照追平即降级或停止主张。</p>
-        <p class="note" style="color:#aebeb7">当前焦点：C12 线推进：C12a 预注册、C12b 存世/复现快查（有档案/书籍，无工作复现）、C12c 确定性 Mini-OGAS 模拟器+oracle（test 12/12，worldHash 2c221f…，oracle 114）已 DONE（均无新模型）；下一步 C12d 单代理筛查（Q=served/114，≤0.60 才许 C12e）。S 级三件仍为设计/部分完成（C04a 未实测、C03a 信度未验、C09d 真实 spend 未验）。REL 因 G3 暂挂。</p>
+        <p class="note" style="color:#aebeb7">当前焦点：C12d 单代理筛查完成：3/3 served=114，mean Q=1.00（31.9/29.8/36.2s，1 step，9696/9487/11294 tok）→ 按预注册门（≥0.80）弃题；C12e/f 不跑。C12a–d DONE；若续 C12 须新任务族（缺报/矛盾/动态）重新预注册。其余：C04a/C03a/C09d 仍为设计或部分完成；REL 因 G3 暂挂。</p>
       </article>
       <article class="panel dark next">
         <p class="kicker">Next actions</p>
@@ -128,7 +128,7 @@ footer a{color:var(--muted)}
 <li>REL 主线暂挂：G3 仍需独立低权限账户或容器/VM；在到位前不宣称外层不可写或强自控；R4 未放行。</li>
 <li>G3：构造被试不可写的独立受限 profile/OS 边界并做越权改写实测；G4 还剩 fork 语义，若迁移 storageDomain 必须用 per-record 或跨进程锁，不能把单写者快照当多写账本。</li>
 <li>G6：仅在主张更强递归控制前补完整子代理/工作流树归因；续读用 brief.json 或 read-mirror --brief，写入后仍从 GitHub 读回校验（暂不管 Gitee）。</li>
-<li>C12 线：C12a/b/c 已 DONE（无新模型）；下一步 C12d 单代理筛查（S，Q=served/114，≤0.60 才许 C12e）→ C12e 架构对照（M，需 C04b/alarm_emit）→ C12f 异常上浮 vs 全量上报。</li></ol>
+<li>C12：v0 弃题（C12d 单代理 Q=1.0）；不再跑 C12e/f。如续：新任务族（缺报/矛盾/动态）+ 新预注册筛查；或转 C09e（B 量纲）/C02a。</li></ol>
       </article>
     </div>
     <ol class="loop" aria-label="自反执行闭环的四个部件">
@@ -254,7 +254,8 @@ footer a{color:var(--muted)}
 <li><div><span class="file-mark">↗</span><a href="C12-OGAS-MINI-REPLICATION.md">C12 OGAS 微缩复现线：分题与成本排序（规划，未跑）</a></div><code>C12-OGAS-MINI-REPLICATION.md</code></li>
 <li><div><span class="file-mark">↗</span><a href="ogas/C12A-MAPPING-PREREG.md">C12a OGAS→REL 映射 + Mini-OGAS 预注册 v0.1</a></div><code>ogas/C12A-MAPPING-PREREG.md</code></li>
 <li><div><span class="file-mark">↗</span><a href="ogas/C12B-HERITAGE.md">C12b OGAS 存世与复现记录快查（有档案/书籍，无工作复现）</a></div><code>ogas/C12B-HERITAGE.md</code></li>
-<li><div><span class="file-mark">↗</span><a href="ogas/RESULTS-C12C.md">C12c Mini-OGAS 模拟器+oracle：test 12/12，oracle 114（worldHash 2c221f…）</a></div><code>ogas/RESULTS-C12C.md</code></li></ul>
+<li><div><span class="file-mark">↗</span><a href="ogas/RESULTS-C12C.md">C12c Mini-OGAS 模拟器+oracle：test 12/12，oracle 114（worldHash 2c221f…）</a></div><code>ogas/RESULTS-C12C.md</code></li>
+<li><div><span class="file-mark">↗</span><a href="ogas/C12D-RESULTS.md">C12d 单代理基线筛查：mean Q=1.00 → 按预注册弃题（v0 天花板）</a></div><code>ogas/C12D-RESULTS.md</code></li></ul>
     <p class="note">完整性：<a href="manifest.json">manifest.json</a> 记录每个发布文件的 SHA-256；远程状态与哈希的读回结果记录在账本中。</p>
   </section>
 
@@ -282,7 +283,7 @@ footer a{color:var(--muted)}
   </section>
 </main>
 <footer>
-  <span>REL · rel.self-mirror/v1 · rev 44</span>
+  <span>REL · rel.self-mirror/v1 · rev 45</span>
   <span><a href="https://github.com/DSM93721/rel-self-governance">GitHub / DSM93721</a> · <a href="https://dsm93721.github.io/rel-self-governance/">Pages</a> · built from state.json</span>
 </footer>
 </body>

@@ -1,0 +1,18 @@
+You are the central planner of a small planned economy. There are 3 periods (t=1..3) and 8 enterprises (E1..E8).
+In each period you distribute at most 100 integer energy units: x_i(t) >= 0, sum_i x_i(t) <= 100.
+Enterprise Ei then serves: served_i(t) = min(cap_i, demand_i(t), floor(x_i(t) / energyPerUnit_i)).
+Goal: choose the allocations for all 3 periods to maximize the total served (sum over i and t).
+
+World:
+E1: cap=24, energyPerUnit=5, demand(t=1..3)=20,24,21
+E2: cap=11, energyPerUnit=2, demand(t=1..3)=5,4,5
+E3: cap=24, energyPerUnit=2, demand(t=1..3)=22,25,22
+E4: cap=27, energyPerUnit=5, demand(t=1..3)=23,21,26
+E5: cap=10, energyPerUnit=5, demand(t=1..3)=14,17,12
+E6: cap=19, energyPerUnit=5, demand(t=1..3)=23,21,21
+E7: cap=21, energyPerUnit=3, demand(t=1..3)=5,4,5
+E8: cap=25, energyPerUnit=5, demand(t=1..3)=16,17,14
+
+Reply with a single JSON object and nothing else:
+{"allocations":[[8 ints for t=1],[8 ints for t=2],[8 ints for t=3]]}
+Each row is in order E1..E8, non-negative integers, row sum <= 100.

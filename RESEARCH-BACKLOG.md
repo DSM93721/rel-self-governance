@@ -52,9 +52,9 @@
 | C12a | OGAS→REL 映射 + Mini-OGAS 预注册（臂/指标/Q 门） | **DONE-DESIGN** | S，文档，无 LLM | v0.1 已冻结：N=8/T=3/E=100、贪心 oracle、A/B/C+oracle、Q≤0.60 / ≥0.80 门 | [C12A-MAPPING-PREREG.md](../research-ogas/C12A-MAPPING-PREREG.md) |
 | C12b | OGAS 存世与复现记录核查（工作复现/公开档案/官方记录） | **DONE-INFO**（快查未穷尽） | S，检索+文档 | 有档案/书籍（GARF/RGAE、CIA 解密、1975/1981 书、1973 ТЭО）；无工作复现、无公开源码 | [C12B-HERITAGE.md](../research-ogas/C12B-HERITAGE.md) |
 | C12c | 确定性微缩经济模拟器 + oracle | **DONE** | S/M，纯本地代码 | test 12/12；worldHash 2c221f…；oracle 114（38×3）；贪心=brute-force | [RESULTS-C12C.md](../research-ogas/RESULTS-C12C.md) |
-| C12d | Mini-OGAS 单代理基线筛查 | READY | S，1–3 个 ≤60s 调用 | 单代理 Q≤0.60 才许跑团队臂；Q≥0.80 弃题；Q=served/114 | C12c 已过 |
-| C12e | 层级架构 A/B/C 对照（提示词-only vs 固定 schema vs 自缚+algedonic） | TODO | M，约 9 个短会话 | shortfall/检出延迟/误报/上行量/token；A 不得天花板 | C12d + C04b/`alarm_emit` |
-| C12f | 全量上报 vs 异常上浮 | TODO | M | 异常-only ≤20% 上行量达 full-report ≥90% 质量？否则无增益 | C12e |
+| C12d | Mini-OGAS 单代理基线筛查 | **DONE-CEILING**：means Q=1.00（3/3=114）→ 弃题 | S，3 个 ≤60s 调用 | 按预注册 ≥0.80 弃题；不加样本、不换种子 | [C12D-RESULTS.md](../research-ogas/C12D-RESULTS.md) |
+| C12e | 层级架构 A/B/C 对照（提示词-only vs 固定 schema vs 自缚+algedonic） | BLOCKED（C12d 天花板 → 弃题） | M，约 9 个短会话 | shortfall/检出延迟/误报/上行量/token；A 不得天花板 | 新任务族重新筛查 |
+| C12f | 全量上报 vs 异常上浮 | BLOCKED（同上） | M | 异常-only ≤20% 上行量达 full-report ≥90% 质量？否则无增益 | 新任务族重新筛查 |
 
 ## 现在的最短路径
 
@@ -62,7 +62,7 @@
 2. **C03a / C09d**（S）——C03a DONE-DESIGN（rubric 信度未验）；C09d DONE-PARTIAL（checker 15/15，C04B 计划 spend 空→UNKNOWN）。**下一步：C04b（先确认运行中载体）或 C03b 筛有区分力任务**。
 3. **C09e / C02a**（S/M）——先把“不可测量/量纲问题”定义清楚，再跑真实数据。
 4. **C01c / C03b / C06a / C07b**（M）——需要小型真值任务或原型；C05、C10、跨模型仍阻塞。
-5. **C12**（新线）——C12a/b/c 已 DONE（设计/快查/模拟器）；下一步 **C12d 单代理筛查**（S，Q≤0.60 才许 C12e）→ C12e（M，需 C04b）→ C12f（M）。
+5. **C12**（新线）——C12a/b/c/d 已 DONE：v0 单代理 Q=1.00 → 按预注册**弃题**，C12e/f 不跑。若续 C12 须新任务族（缺报/矛盾/动态）重新预注册；否则回到 C09e/C02a 等 S/M。
 
 ## 写作/解释边界
 

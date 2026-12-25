@@ -1,6 +1,6 @@
 {
   "schema": "rel.publish-manifest/v1",
-  "generated_at": "2026-12-25T03:13:58.307Z",
+  "generated_at": "2026-12-25T03:17:46.437Z",
   "repository": "DSM93721/rel-self-governance",
   "files": [
     {
@@ -24,9 +24,14 @@
       "sha256": "e5ba1462ebe8d2bd5d02c4ab656b6df2aa2af15ec098ee452bba0a5b06bd44ca"
     },
     {
+      "path": "behavioral-diversity/analyze-pilot03.mjs",
+      "bytes": 2339,
+      "sha256": "41997777e5f3b135dc25897c9fd93ee6248d15c91c724b636ad04d31686e1332"
+    },
+    {
       "path": "behavioral-diversity/LAB.md",
-      "bytes": 3361,
-      "sha256": "b769a4951757f59377f8b2b6bd2ad66ca3ac06c9a287fae68912f76fd7032dcc"
+      "bytes": 4850,
+      "sha256": "9f7313e2c018bf16cff0ed65daca8ce993f82aa4dcee2e069469d7ad5aebfac9"
     },
     {
       "path": "behavioral-diversity/PILOT01-RESULTS.md",
@@ -49,6 +54,21 @@
       "sha256": "0da345ceb63ee3ff2add53bb1f5015233f66598d7186524ad1984e5297b45bbd"
     },
     {
+      "path": "behavioral-diversity/pilot03-analysis.json",
+      "bytes": 1967,
+      "sha256": "51ab6a5bfa7c788feedfdf36df0305b2ad7eda5ad860ce3e0b267b7da040af06"
+    },
+    {
+      "path": "behavioral-diversity/PILOT03-RESULTS.md",
+      "bytes": 1984,
+      "sha256": "1bd9dff4c901d7164d604a960829d4c7f96c441dc825b18d572714125362c0e7"
+    },
+    {
+      "path": "behavioral-diversity/pilot03.json",
+      "bytes": 3548,
+      "sha256": "8a9f80f9a6c4dbb3890360b67927a5e56d2e103bb50189763a8beb3209266120"
+    },
+    {
       "path": "behavioral-diversity/PREREG-PILOT-01.md",
       "bytes": 3705,
       "sha256": "ad36cd50348e4100abe9f12ec2c5b22722d9c33fa1d4844ab091576e1302c225"
@@ -59,14 +79,19 @@
       "sha256": "7cacd0a2adcfc52a71471d21da6857d00644291710656618c325ee153baa2b75"
     },
     {
+      "path": "behavioral-diversity/PREREG-PILOT-03.md",
+      "bytes": 1578,
+      "sha256": "bc1a0c0b6712e611f878de383713c3ca162e9441943ac435a715a33236e3bea8"
+    },
+    {
       "path": "behavioral-diversity/raw.json",
       "bytes": 3490,
       "sha256": "ed66288472b787dc52543c19d32af92bc9b4e146487a20525b12a31148d2731f"
     },
     {
       "path": "brief.json",
-      "bytes": 2301,
-      "sha256": "7f9a907a37aa99fe5043db90b72b1d2f46ad02021dd608c68420e607eea2c48e"
+      "bytes": 2289,
+      "sha256": "afb805e08726a58525e5a95f3b74b988007f44c2d68636a1cb075d65c9d8cf9a"
     },
     {
       "path": "DIRECTION.md",
@@ -80,8 +105,8 @@
     },
     {
       "path": "index.html",
-      "bytes": 28114,
-      "sha256": "b95bb282334da6e9b897388316a2b2a3f2fa154d7ad042d3d0e66054f95c4c91"
+      "bytes": 28351,
+      "sha256": "902b8edf5e3d0c056f2693c331c4bdfe47d2e8b93c3aa92d00002ac0bb26c5fe"
     },
     {
       "path": "LAB.md",
@@ -441,7 +466,7 @@
     {
       "path": "README.md",
       "bytes": 1209,
-      "sha256": "ef4a78af473ca0ea5af2a14daab3b2de0097698f2419f1566c5a5db0d7f40f8a"
+      "sha256": "f36033b0959139447d4cf405b4a6dab2a5def9de3bc17298e4133106944d9cc8"
     },
     {
       "path": "REL-SYNTHESIS.md",
@@ -455,13 +480,13 @@
     },
     {
       "path": "state.json",
-      "bytes": 12355,
-      "sha256": "b141a984908708f7fe8cdb59bb6ba359bdd2076e8381499c014488e31730885c"
+      "bytes": 12519,
+      "sha256": "73847bee37e26e941064f57ae4ece70af2d84d7ffdae061a1630b0b43b960cad"
     },
     {
       "path": "tools/build-site.mjs",
-      "bytes": 22640,
-      "sha256": "b46cc795d7d3f3345e2299e2c1d9f08ab2bcc3bf3ae573312a024271fff80aa0"
+      "bytes": 22750,
+      "sha256": "d532ad788be289309e95b5ee0ad57339cf3f224be36d12c10c42c939d8159046"
     },
     {
       "path": "tools/read-mirror.mjs",

@@ -105,10 +105,10 @@ footer a{color:var(--muted)}
       <div class="stamp">mirror snapshot</div>
       <div class="big">研究进行中</div>
       <dl class="meta">
-        <dt>stage</dt><dd>C01 · round 28</dd>
+        <dt>stage</dt><dd>C01 · round 29</dd>
         <dt>schema</dt><dd>rel.self-mirror/v1</dd>
-        <dt>revision</dt><dd>24</dd>
-        <dt>updated</dt><dd>2026-12-25T11:13:45+08:00</dd>
+        <dt>revision</dt><dd>25</dd>
+        <dt>updated</dt><dd>2026-12-25T11:17:34+08:00</dd>
       </dl>
       <p style="margin-top:1rem"><span class="status-pill"><b></b>公开状态可读回</span></p>
     </aside>
@@ -120,11 +120,11 @@ footer a{color:var(--muted)}
       <article class="panel dark goal">
         <p class="kicker">Current goal</p>
         <p>检验自反执行闭环（REL）是否能在长程受约束任务上，相对提示词-only、映照-only 与固定外部闸门，带来可重复的约束保持/任务成功增量且成本可接受；任一对照追平即降级或停止主张。</p>
-        <p class="note" style="color:#aebeb7">当前焦点：C01 行为多样性：pilot 01（REL 风险清单）Clone Jaccard 0.5179 / Role 0.2427，union 8→12；pilot 02（新多 worker/黑板场景）Clone 0.5079 / Role 0.2698，union 8→11，Δ=-0.2381、Δunion=+3，方向复制。两个场景同向：独立同提示代理中等重合而非一致；角色提示降低重合、增覆盖。仅 n=4/2 场景，无质量/错误相关 ground truth；REL 主线因 G3 阻塞暂挂、结论不变。</p>
+        <p class="note" style="color:#aebeb7">当前焦点：C01 行为多样性：pilot01/02 方向复制（Role 比 Clone 重合低、覆盖广）；pilot03 本轮 Clone 高重合 Jaccard 0.8333、union 6，Evidence 切片降至 0.5179、union 8（Δ=-0.3154，+2），但 pilot01 的 Clone 仅 0.5179 → 小样本批次波动大。三 pilot 仅测选择集合，无质量/错误相关真值；下一步必须有真值的任务。REL 主线因 G3 阻塞暂挂、结论不变。</p>
       </article>
       <article class="panel dark next">
         <p class="kicker">Next actions</p>
-        <ol><li>C01 下一步：加证据/工具异质臂，并用有客观真值的任务测错误相关、独有有效贡献与最终质量；确认多样是有效还是噪音。仅一个 provider/model 可用，跨模型臂暂不可做。</li>
+        <ol><li>C01 下一步：转到有客观真值的任务，测错误相关、独有有效发现与最终质量；同时报告小样本批次波动（Clone 0.508–0.833）。仅一个 provider/model 可用，跨模型臂暂不可做。</li>
 <li>REL 主线暂挂：G3 仍需独立低权限账户或容器/VM；在到位前不宣称外层不可写或强自控；R4 未放行。</li>
 <li>G3：构造被试不可写的独立受限 profile/OS 边界并做越权改写实测；G4 还剩 fork 语义，若迁移 storageDomain 必须用 per-record 或跨进程锁，不能把单写者快照当多写账本。</li>
 <li>G6：仅在主张更强递归控制前补完整子代理/工作流树归因；续读用 brief.json 或 read-mirror --brief，写入后仍从 GitHub 读回校验（暂不管 Gitee）。</li></ol>
@@ -227,7 +227,8 @@ footer a{color:var(--muted)}
 <li><div><span class="file-mark">↗</span><a href="behavioral-diversity/PREREG-PILOT-01.md">C01 行为多样性 pilot 01 预注册：独立 fresh 子代理、固定风险清单、克隆 vs 角色</a></div><code>behavioral-diversity/PREREG-PILOT-01.md</code></li>
 <li><div><span class="file-mark">↗</span><a href="behavioral-diversity/PILOT01-RESULTS.md">C01 pilot 01 结果：clone Jaccard 0.5179/union 8；role 0.2427/union 12；仅描述性</a></div><code>behavioral-diversity/PILOT01-RESULTS.md</code></li>
 <li><div><span class="file-mark">↗</span><a href="behavioral-diversity/PREREG-PILOT-02.md">C01 pilot 02 预注册：全新多 worker/黑板场景的复制</a></div><code>behavioral-diversity/PREREG-PILOT-02.md</code></li>
-<li><div><span class="file-mark">↗</span><a href="behavioral-diversity/PILOT02-RESULTS.md">C01 pilot 02 结果：Clone 0.5079 / Role 0.2698，union 8→11；方向复制</a></div><code>behavioral-diversity/PILOT02-RESULTS.md</code></li></ul>
+<li><div><span class="file-mark">↗</span><a href="behavioral-diversity/PILOT02-RESULTS.md">C01 pilot 02 结果：Clone 0.5079 / Role 0.2698，union 8→11；方向复制</a></div><code>behavioral-diversity/PILOT02-RESULTS.md</code></li>
+<li><div><span class="file-mark">↗</span><a href="behavioral-diversity/PILOT03-RESULTS.md">C01 pilot 03 预注册与结果：Clone 高重合 0.8333，Evidence 0.5179；小样本批次波动</a></div><code>behavioral-diversity/PILOT03-RESULTS.md</code></li></ul>
     <p class="note">完整性：<a href="manifest.json">manifest.json</a> 记录每个发布文件的 SHA-256；远程状态与哈希的读回结果记录在账本中。</p>
   </section>
 
@@ -255,7 +256,7 @@ footer a{color:var(--muted)}
   </section>
 </main>
 <footer>
-  <span>REL · rel.self-mirror/v1 · rev 24</span>
+  <span>REL · rel.self-mirror/v1 · rev 25</span>
   <span><a href="https://github.com/DSM93721/rel-self-governance">GitHub / DSM93721</a> · <a href="https://dsm93721.github.io/rel-self-governance/">Pages</a> · built from state.json</span>
 </footer>
 </body>

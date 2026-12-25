@@ -1,0 +1,115 @@
+{
+  "arms": {
+    "clone": {
+      "n": 4,
+      "sets": [
+        {
+          "role": "p3-clone-1",
+          "top5": [
+            "F1",
+            "F2",
+            "F3",
+            "F4",
+            "F6"
+          ]
+        },
+        {
+          "role": "p3-clone-2",
+          "top5": [
+            "F1",
+            "F2",
+            "F3",
+            "F4",
+            "F6"
+          ]
+        },
+        {
+          "role": "p3-clone-3",
+          "top5": [
+            "F1",
+            "F2",
+            "F3",
+            "F4",
+            "F6"
+          ]
+        },
+        {
+          "role": "p3-clone-4",
+          "top5": [
+            "F1",
+            "F2",
+            "F3",
+            "F6",
+            "F7"
+          ]
+        }
+      ],
+      "pair_jaccard": 0.8333,
+      "union_count": 6,
+      "consensus_count": 4,
+      "unique_count": 1
+    },
+    "evidence": {
+      "n": 4,
+      "sets": [
+        {
+          "role": "p3-evidence-1",
+          "top5": [
+            "F1",
+            "F10",
+            "F2",
+            "F3",
+            "F4"
+          ]
+        },
+        {
+          "role": "p3-evidence-2",
+          "top5": [
+            "F1",
+            "F2",
+            "F3",
+            "F4",
+            "F6"
+          ]
+        },
+        {
+          "role": "p3-evidence-3",
+          "top5": [
+            "F1",
+            "F2",
+            "F5",
+            "F6",
+            "F7"
+          ]
+        },
+        {
+          "role": "p3-evidence-4",
+          "top5": [
+            "F1",
+            "F2",
+            "F3",
+            "F6",
+            "F7"
+          ]
+        }
+      ],
+      "pair_jaccard": 0.5179,
+      "union_count": 8,
+      "consensus_count": 2,
+      "unique_count": 2
+    }
+  },
+  "counts": {
+    "F1": 8,
+    "F10": 1,
+    "F2": 8,
+    "F3": 7,
+    "F4": 5,
+    "F5": 1,
+    "F6": 7,
+    "F7": 3
+  },
+  "delta_jaccard": -0.3154,
+  "delta_union": 2,
+  "evidence_diversity_signal": true
+}

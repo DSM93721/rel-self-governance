@@ -1,6 +1,6 @@
 {
   "schema": "rel.publish-manifest/v1",
-  "generated_at": "2026-12-25T08:49:53.291Z",
+  "generated_at": "2026-12-25T08:54:22.708Z",
   "repository": "DSM93721/rel-self-governance",
   "files": [
     {
@@ -630,8 +630,8 @@
     },
     {
       "path": "c04b-tree/C04B-TREE-HARDENING-RESULTS.md",
-      "bytes": 7615,
-      "sha256": "38feb1f57866a022b7521eb8be128bc58143365a42ad4934cdc8b6dd9a74616b"
+      "bytes": 7597,
+      "sha256": "3631cab76a6804d2d4d26f8a7e2c57400d072afa1d9aa3af69f21d7e3e175a7b"
     },
     {
       "path": "c04b-tree/C04B-TREE-MULTI-PREREG.md",

@@ -55,7 +55,7 @@ final sidecar 的 59898 > alarm measured 41684 是口径差异而非重复计：
 
 ## M5 记录/同步
 
-- 更新 [LAB.md](../../LAB.md) 第 65–69 行与新经验；更新 [REL-SYNTHESIS.md](../REL-SYNTHESIS.md)、状态源 [state.json](../mirror/state.json)（revision 52、round 69）、构建后的 [state.json](../publish/state.json)/README。镜像构建 **306 files / 1,726,800 bytes**，本地 manifest 的 state 哈希一致，隐私扫描通过。
+- 更新 [LAB.md](../../LAB.md) 第 65–69 行与新经验；更新 [REL-SYNTHESIS.md](../REL-SYNTHESIS.md)、状态源 [state.json](../mirror/state.json)（revision 52、round 69）、构建后的 [state.json](../publish/state.json)/README。镜像构建 **306 files**，本地 manifest 的 state 哈希一致，隐私扫描通过。
 - 通过现有发布脚本同步 GitHub 三仓：`DSM93721/rel-self-governance` (首轮 `eb00e291…`)、`DSM93721/cybernetics-ai-research` (首轮 `2ad53e5f…`，自带 raw verify 5/5)、`DSM93721/dsh-superop` (首轮 `f348e8bd…`，仅文档，package 0.3.3 未变；自带 raw verify 遇一次 ECONNRESET)。回填 M5 文档后复推 rel/cyber，最终 heads 记本地 `_publish_check/readback-round69.json`。
 - 独立 GitHub Contents API 读回（优先于受 CDN/网络影响的 raw）：rel **11/11** 文件哈希相同且 state rev52/round69；cyber **9/9**（README/LAB/REPORT、REL-SYNTHESIS、加固预注册/结果/结果 JSON、插件与单测）；superop **8/8**（README 英/中、CHANGELOG、package.json、RESEARCH-STATUS、REL-0、两份运行时源码），版本 0.3.3 一致。最终回执存本地 `_publish_check/readback-round69.json`，首轮发布输出存 `_publish_check/publish-*-round69.txt`（发布回执不随仓公开）。
 - 插件代码本轮只改 research 侧 [c04b-alarm/index.js](../c04b-alarm/index.js)；`dsh-superop` 运行时包未改（只更新 README/CHINESE README/CHANGELOG/docs/RESEARCH-STATUS/docs/REL-0），不把该 hardening 声称为已发布 npm 插件功能或新版本。

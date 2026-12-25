@@ -1,7 +1,7 @@
 {
   "schema": "rel.self-mirror-brief/v1",
-  "revision": 38,
-  "updated_at": "2026-12-25T12:39:33+08:00",
+  "revision": 39,
+  "updated_at": "2026-12-25T12:44:43+08:00",
   "stage": "C07",
   "current_round": 42,
   "goal": "检验自反执行闭环（REL）是否能在长程受约束任务上，相对提示词-only、映照-only 与固定外部闸门，带来可重复的约束保持/任务成功增量且成本可接受；任一对照追平即降级或停止主张。",
@@ -31,14 +31,14 @@
     "G6：仅在主张更强递归控制前补完整子代理/工作流树归因；续读用 brief.json 或 read-mirror --brief，写入后仍从 GitHub 读回校验（暂不管 Gitee）。"
   ],
   "evidence": [
-    "behavioral-diversity/PILOT09-RESULTS.md",
     "observer-effect/PILOT01-RESULTS.md",
     "observer-effect/PILOT02-RESULTS.md",
     "trace-checker/PILOT01-RESULTS.md",
     "trace-checker/PILOT02-DSH-C-RESULTS.md",
     "observer-effect/PILOT03-RESULTS.md",
     "trace-checker/PILOT03-DSH-AD-RESULTS.md",
-    "auditor-value/RETROSPECTIVE-01.md"
+    "auditor-value/RETROSPECTIVE-01.md",
+    "HANDOFF-NEXT-SESSION.md"
   ],
   "full_state": "state.json"
 }

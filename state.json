@@ -1,7 +1,7 @@
 {
   "schema": "rel.self-mirror/v1",
-  "revision": 38,
-  "updated_at": "2026-12-25T12:39:33+08:00",
+  "revision": 39,
+  "updated_at": "2026-12-25T12:44:43+08:00",
   "repo": {
     "owner": "DSM93721",
     "name": "rel-self-governance",
@@ -320,6 +320,10 @@
     {
       "label": "C07a 回顾：3/3 既有 verifier/S3* 报告发现实质问题并改变结论（非受控）",
       "path": "auditor-value/RETROSPECTIVE-01.md"
+    },
+    {
+      "label": "下一会话交接：当前结论、成本化 backlog、路径与坑",
+      "path": "HANDOFF-NEXT-SESSION.md"
     }
   ],
   "route": [

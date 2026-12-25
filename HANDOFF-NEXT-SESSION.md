@@ -1,0 +1,37 @@
+# Handoff — 下一会话续读（2026-12-25）
+
+## 先读这四份
+
+1. [research-readme.md](../research-readme.md)（全仓入口与最新摘要）
+2. [RESEARCH-BACKLOG.md](RESEARCH-BACKLOG.md)（按成本/速度拆分的小实验、已完成判定、下一步）
+3. [mirror/state.json](mirror/state.json)（公开自我状态；当前 stage、revision、证据索引）
+4. 各研究线的 LAB：`research-self-governance/LAB.md`、`../research-behavioral-diversity/LAB.md`、`../research-observer-effect/LAB.md`、`../research-trace-checker/LAB.md`、`../research-auditor-value/LAB.md`
+
+## 当前结论（可带走）
+
+- **REL 机制成立、任务效能未确认**：soft guard、typed failure、`rel_submit`、turn-stopping steer、数字镜像、`storageDomain` 读写/崩溃/重开均测过；但 CounterRun/PolicyShift 天花板、H2 pilot 双 3/3。BudgetReply pilot：P 1/3 → R 2/3 → 固定外部 gate 3/3 → 自选绑定 S 3/3；**S 未优于 F**，不是确认性 R4。
+- **强自控不能主张**：G3 外层不可写 profile/OS 边界被环境阻塞（`msi\msi` 标准令牌，无管理员/WSL/Docker）。插件仍是 soft JSON sidecar；`storageDomain` 默认 single layout 跨进程并发写会丢更新，`per-record` 只证明不同 key 的缓解；fork 子会话不自动继承父账本键。
+- **C01 行为多样性**：克隆风险选择 Jaccard .5179/.5079/.8333 批次波动大；Role/Evidence 降重合、增覆盖，但 GPQA clone meanQ=.875、Q08 四人全错且答案分裂 A/D → **答案不一致 ≠ 错误独立**；ARC 方法更不重合但正确率更差；短数学/代码题全天花板。
+- **C08**：作者标签、角色框架、边界模糊提案三次最小 pilot 均未检出观察者效应（n=4/组、主观 rubric）；停止同一材料加评审。
+- **C09**：A–G checker 21/21 通过；C 在真实 DSH trace 结构 PASS、篡改 callId 检出；A 依赖 observer 分区（coarse 下 PS-03 翻 VIOLATION）；D 原始 trace 无风险尺度预算字段 → UNKNOWN。R/G/B 未映射。
+- **C07a**：3/3 既有 verifier/S3* 审计发现执行者遗漏并改变结论（回顾性，不是受控）。
+
+## 下一步（按成本/速度）
+
+最快且无新模型调用：**C04a 异常通道契约**、**C03a GRT 登记卡+盲评 rubric**、**C09d 外部 eval-plan**（三者皆 S 级，约 10 分钟量级，另写小 prereg）。
+然后：C01c 小型有真值质量任务、C03b、C06a、C07b 受控 ±S3*；C05/C10 需外部环境/真正困难任务；C11 文献线独立。
+
+## 工作方式与坑
+
+- 子代理用 `reasoning_effort=low`、短任务、每次最多 2 个并发；不要为 12 题 ARC 网格一次发 8 个 high 子代理（实测单步 227–444s、46k–98k output tokens）。极端任务直接停止，不把 post-stop 结果当确认性。
+- 只可用 provider/model：`deepseek-official/deepseek-flash`；跨模型臂暂不可做。
+- 所有 subagent 只读授权文件，不共享目录；需要读文件时给绝对路径、明确只读该文件。
+- 研究文件改动后同步 `rel-self-governance`（`tools/build-site.mjs` + GitHub upload）；`dsh-superop` 插件仓库单独同步。**Gitee 暂不处理。**
+- `dsh-superop` 最新文档已声明：REL 仍是 soft、无任务效能确认、storageDomain 未接账本、BudgetReply 是 pilot。插件代码未加新的 gate 功能（避免把未验收机制写成产品能力）。
+
+## 快捷入口
+
+- 状态/页面：https://github.com/DSM93721/rel-self-governance
+- 插件的 REL 研究状态：`dsh-superop/docs/RESEARCH-STATUS.md`（GitHub `DSM93721/dsh-superop`）
+- 成本化 backlog：`research-self-governance/RESEARCH-BACKLOG.md`
+- 最近校验：`node research-trace-checker/test.mjs` → 21/21。

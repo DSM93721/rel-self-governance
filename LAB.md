@@ -41,7 +41,10 @@
 
 | 29 | C09d：D 的"多尺度 eval 预算"能否只靠外部 eval-plan 记录检查（零支出→VIOLATION、缺失→UNKNOWN），而不从 trace 猜字段？ | 外部 schema + checker；5 fixtures + 1 真实计划；纯本地 Node | S/M，确定性脚本 | DONE-PARTIAL：`test.mjs` 15/15；pass→PASS、zero-spend→VIOLATION（cost=0）、missing/nonnumeric→UNKNOWN、over→VIOLATION；C04B 计划已冻结（权重 5/3/3/2，预算 60），evalSpend 空→UNKNOWN（未跑） | [C09D-RESULTS.md](research-trace-checker/c09d/C09D-RESULTS.md)、[evalplan-d.mjs](research-trace-checker/c09d/evalplan-d.mjs)、[test.mjs](research-trace-checker/c09d/test.mjs) | C04b 跑后回填 evalSpend；真实支出上的 PASS/VIOLATION 未验 |
 
+| 30 | C12 立项：OGAS 与现行 REL/控制论线的交集能否拆成按成本/速度排序、可证伪的小实验？ | 新线登记：C12a–f 分题表各带成本/判据/依赖；主线 C12e 预注册骨架与停止规则；不改写既有结论 | S（纯文档/登记，无模型调用） | DONE-DESIGN（立项）：C12 入 BACKLOG；C12a/b/c/d 起步 S–S/M，C12e/f 主线 M；依赖链 C12a→C12c→C12d→C12e→C12f，C12b 独立；C04b 为 C12e 前置 | [C12-OGAS-MINI-REPLICATION.md](research-self-governance/C12-OGAS-MINI-REPLICATION.md) | 先 C12a/C12b（S，无模型），再 C12c（S/M 本地模拟器）→ C12d 筛查 |
+
 ## 经验
+- 引入历史架构（OGAS）时先拆成可对照的微缩实验与成本阶梯；历史叙事本身不构成实验证据。
 - 计划中的分配 ≠ 支出：evalSpend 为空只能 UNKNOWN，不能把"已分配"当"已花费"。
 - 评分规则里把「材料不足/不适用」写成 UNKNOWN 且不折算 0，才不会把"未报告"误算成"失败"。
 - 异常通道类主张先钉死可测口径：把"轮"定义为 lead 的 1 个模型步，给 τ→a 的步差阈值；只写"及时/立即"无法验收。

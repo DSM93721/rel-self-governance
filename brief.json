@@ -1,11 +1,11 @@
 {
   "schema": "rel.self-mirror-brief/v1",
-  "revision": 42,
-  "updated_at": "2026-12-25T12:56:16+08:00",
+  "revision": 43,
+  "updated_at": "2026-12-25T13:02:57+08:00",
   "stage": "C07",
-  "current_round": 45,
+  "current_round": 46,
   "goal": "检验自反执行闭环（REL）是否能在长程受约束任务上，相对提示词-only、映照-only 与固定外部闸门，带来可重复的约束保持/任务成功增量且成本可接受；任一对照追平即降级或停止主张。",
-  "focus": "S 级三件已落盘：C04a（algedonic 契约，未实测）、C03a（GRT 登记卡+盲评 rubric，信度未验）、C09d（D 外部 eval-plan schema+checker 15/15；C04B 计划 evalSpend 空→UNKNOWN，未跑真实支出）。下一步：C04b（先确认运行中载体/补 alarm_emit；跑后回填 evalSpend）、C03b（先筛有区分力任务）、rubric 信度。REL 因 G3 暂挂。",
+  "focus": "新增 C12「OGAS 微缩复现线（Mini-OGAS）」：把层级上报→中央计划→反馈微缩成确定性小任务，拆 C12a–f 按成本排序（C12a/b S 文档；C12c 模拟器 S/M；C12d 单代理筛查 Q≤0.60 才跑；C12e 架构对照 M 需 C04b；C12f 全量 vs 异常上浮）。S 级三件仍为设计/部分完成（C04a 未实测、C03a 信度未验、C09d 真实 spend 未验）。REL 因 G3 暂挂。",
   "hypotheses": [
     {
       "id": "H1",
@@ -28,17 +28,18 @@
     "按一页一实验执行：C04a、C03a 已 DONE-DESIGN（未实测/信度未验），C09d 已 DONE-PARTIAL（checker 15/15，真实 spend 未验）；下一步 C04b（先确认运行中载体或补 alarm_emit，跑后回填 evalSpend）或 C03b（先筛有区分力任务）/rubric 信度；C07b 才做受控 ±S3*。",
     "REL 主线暂挂：G3 仍需独立低权限账户或容器/VM；在到位前不宣称外层不可写或强自控；R4 未放行。",
     "G3：构造被试不可写的独立受限 profile/OS 边界并做越权改写实测；G4 还剩 fork 语义，若迁移 storageDomain 必须用 per-record 或跨进程锁，不能把单写者快照当多写账本。",
-    "G6：仅在主张更强递归控制前补完整子代理/工作流树归因；续读用 brief.json 或 read-mirror --brief，写入后仍从 GitHub 读回校验（暂不管 Gitee）。"
+    "G6：仅在主张更强递归控制前补完整子代理/工作流树归因；续读用 brief.json 或 read-mirror --brief，写入后仍从 GitHub 读回校验（暂不管 Gitee）。",
+    "C12 线：先 C12a（映射+Mini-OGAS 预注册）与 C12b（存世/复现核查）均 S 无模型；再 C12c 模拟器（S/M 本地）→ C12d 单代理筛查（Q≤0.60 才许跑团队臂）→ C12e 架构对照（M，需 C04b/alarm_emit）→ C12f 异常上浮 vs 全量上报。"
   ],
   "evidence": [
-    "trace-checker/PILOT02-DSH-C-RESULTS.md",
     "observer-effect/PILOT03-RESULTS.md",
     "trace-checker/PILOT03-DSH-AD-RESULTS.md",
     "auditor-value/RETROSPECTIVE-01.md",
     "HANDOFF-NEXT-SESSION.md",
     "C04A-ALGEDONIC-CONTRACT.md",
     "C03A-GRT-CARD-RUBRIC.md",
-    "trace-checker/c09d/C09D-RESULTS.md"
+    "trace-checker/c09d/C09D-RESULTS.md",
+    "C12-OGAS-MINI-REPLICATION.md"
   ],
   "full_state": "state.json"
 }

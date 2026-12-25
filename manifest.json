@@ -1,6 +1,6 @@
 {
   "schema": "rel.publish-manifest/v1",
-  "generated_at": "2026-12-25T04:56:32.557Z",
+  "generated_at": "2026-12-25T05:03:18.113Z",
   "repository": "DSM93721/rel-self-governance",
   "files": [
     {
@@ -230,8 +230,8 @@
     },
     {
       "path": "brief.json",
-      "bytes": 2331,
-      "sha256": "93fe2c1dd4343f044ddb33202feb7f96310f53ed31b49116b2581e67b1f112b8"
+      "bytes": 2641,
+      "sha256": "7e7b343e965ad530b65fed65cefc42ea5a302b5a7dd529749638714c08687f97"
     },
     {
       "path": "C03A-GRT-CARD-RUBRIC.md",
@@ -242,6 +242,11 @@
       "path": "C04A-ALGEDONIC-CONTRACT.md",
       "bytes": 5383,
       "sha256": "a7d93bfa0f8befa7117ac311f89f9d20665ff0d772212d021f4d2a1a5fcc048b"
+    },
+    {
+      "path": "C12-OGAS-MINI-REPLICATION.md",
+      "bytes": 5212,
+      "sha256": "eae7a35ed75d8bee8b7f37dd86cc04fd42f645c15f148f94d0f16d7d2444f409"
     },
     {
       "path": "DIRECTION.md",
@@ -255,18 +260,18 @@
     },
     {
       "path": "HANDOFF-NEXT-SESSION.md",
-      "bytes": 4788,
-      "sha256": "49437ba3b31604dabb34b9a3bbab598fad45576a0af809b3a639e8bd71e0f490"
+      "bytes": 5074,
+      "sha256": "63e8783a54fee917b09893fd7a94ca237549605d4712538aa0202d1d98934f13"
     },
     {
       "path": "index.html",
-      "bytes": 33242,
-      "sha256": "a9b8a0bb63306db1b9fa3a806d0c5bb542e86bfd752d6d471a748a19c6a3db71"
+      "bytes": 34094,
+      "sha256": "0eaa5e91199b5f82a33e72ccebff0c7e86edb03d36afd2c675fc11ddc916ed39"
     },
     {
       "path": "LAB.md",
-      "bytes": 34078,
-      "sha256": "374808c91e81544448e67bc966a7458f7f67ccd25d7957c40fee9c1007695ddd"
+      "bytes": 34851,
+      "sha256": "7d2b606d5dbc05f45836a3c5fad5d1b2e80a60f002e7e205510a5be489192553"
     },
     {
       "path": "MIRROR-PROTOCOL.md",
@@ -711,7 +716,7 @@
     {
       "path": "README.md",
       "bytes": 1209,
-      "sha256": "3dbd4d55289af73f3e08e4111d7f98dfe879dd550d1cd9433b27cbea573a1901"
+      "sha256": "2fd548e67c38adb351b62b7f30ab3a3da6e8bea534534365af1d26dfa90441e7"
     },
     {
       "path": "REL-SYNTHESIS.md",
@@ -720,13 +725,13 @@
     },
     {
       "path": "RESEARCH-BACKLOG.md",
-      "bytes": 8370,
-      "sha256": "65b56fc9fff418271f1037612ecc2481e13b8b2c9115a41388b94ba63735ae31"
+      "bytes": 9759,
+      "sha256": "981e929f818b4fc072f4278e4bd26b4273fe177191222c8f28f69e4d779d21a1"
     },
     {
       "path": "state.json",
-      "bytes": 15964,
-      "sha256": "c911586ee3d9b8f867ae909a92cf77a245ffa72c651b1ea11196cb64ebdab3d4"
+      "bytes": 16667,
+      "sha256": "2cac67ed33c6a06a2ea011e76b8427ff84b9c4cd4b9ff7cde44e1d0672f2b828"
     },
     {
       "path": "tools/build-site.mjs",

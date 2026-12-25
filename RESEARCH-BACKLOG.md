@@ -24,6 +24,8 @@
 
 ## 余下小实验（按成本/速度拆分）
 
+> 新增 **C12「OGAS 微缩复现线（Mini-OGAS）」**：见 [C12-OGAS-MINI-REPLICATION.md](C12-OGAS-MINI-REPLICATION.md)。起点 S，主线 M；只做功能性微缩对照，不改写 REL 结论。
+
 | ID | 小实验 | 状态 | 成本/速度 | 判据/下一步 | 依赖 |
 |---|---|---|---|---|---|
 | C07a | 回顾现有 S3*/verifier 报告：提取“执行者遗漏且可复核、改变接受/结论”的案例 | **DONE-INFO**：3/3 案例发现实质问题并改写结论（vsm 预算不合规、S-lite 成本/盲评 caveat、ARC 超预算/提前截停）；只是回顾性信号 | **S**，无新 LLM | 受控 C07b 才测独有贡献；不要从 3 例外推发生率 | [RETROSPECTIVE-01.md](../research-auditor-value/RETROSPECTIVE-01.md) |
@@ -47,6 +49,12 @@
 | C10a | 父承诺显式传给 fork/spawn；全树账本/成本归因 | BLOCKED（G3 外层边界未解） | L | 父承诺继承、子拒绝记录、全树无孤儿；否则只报 soft | G3 外部隔离环境 |
 | C11a | 历史层随机抽样框：2023–26 LLM-agent 论文 ≥50 篇 | TODO（独立文献线） | S/M | 冻结抽样框与随机种子；固定编码规则 | 无 |
 | C11b | 全量参考文献双编码与 κ | TODO | L | 编码“自称学科祖先 vs 结构祖先”，报告 κ | C11a |
+| C12a | OGAS→REL 映射 + Mini-OGAS 预注册（臂/指标/Q 门） | TODO | S，文档，无 LLM | 四类映射列齐；A/B/C 臂与停止规则写死 | 无 |
+| C12b | OGAS 存世与复现记录核查（工作复现/公开档案/官方记录） | TODO | S，检索+文档 | 只采信可溯源来源；无证据写无；不把二手当原文 | 无 |
+| C12c | 确定性微缩经济模拟器 + oracle | TODO | S/M，纯本地代码 | 固定种子可复现；给最优/上界；输出 plan+shortfall | 无 |
+| C12d | Mini-OGAS 单代理基线筛查 | TODO | S，1–3 个 ≤60s 调用 | 单代理 Q≤0.60 才许跑团队臂；Q≥0.80 弃题 | C12c |
+| C12e | 层级架构 A/B/C 对照（提示词-only vs 固定 schema vs 自缚+algedonic） | TODO | M，约 9 个短会话 | shortfall/检出延迟/误报/上行量/token；A 不得天花板 | C12d + C04b/`alarm_emit` |
+| C12f | 全量上报 vs 异常上浮 | TODO | M | 异常-only ≤20% 上行量达 full-report ≥90% 质量？否则无增益 | C12e |
 
 ## 现在的最短路径
 
@@ -54,6 +62,7 @@
 2. **C03a / C09d**（S）——C03a DONE-DESIGN（rubric 信度未验）；C09d DONE-PARTIAL（checker 15/15，C04B 计划 spend 空→UNKNOWN）。**下一步：C04b（先确认运行中载体）或 C03b 筛有区分力任务**。
 3. **C09e / C02a**（S/M）——先把“不可测量/量纲问题”定义清楚，再跑真实数据。
 4. **C01c / C03b / C06a / C07b**（M）——需要小型真值任务或原型；C05、C10、跨模型仍阻塞。
+5. **C12**（新线）——C12a/C12b（S，无模型）→ C12c（S/M 本地模拟器）→ C12d（S 单代理筛查）→ 过关才 C12e（M，需 C04b）→ C12f（M）。
 
 ## 写作/解释边界
 

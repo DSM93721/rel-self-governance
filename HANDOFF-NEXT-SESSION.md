@@ -23,6 +23,7 @@
 
 已补 S 级三件：**C04a 异常通道契约**（[C04A-ALGEDONIC-CONTRACT.md](C04A-ALGEDONIC-CONTRACT.md)）、**C03a GRT 登记卡+盲评 rubric**（[C03A-GRT-CARD-RUBRIC.md](C03A-GRT-CARD-RUBRIC.md)）、**C09d 外部 eval-plan**（[C09D-RESULTS.md](../research-trace-checker/c09d/C09D-RESULTS.md)），均无新模型调用（C09d 仅本地脚本）。
 下一步按成本：C04b（先确认运行中载体或补 `alarm_emit`；跑后回填 evalSpend）、C03b（先筛有区分力任务）、rubric 信度检验（≥10 份×2 评审）。
+新增 **C12「OGAS 微缩复现线」**（[C12-OGAS-MINI-REPLICATION.md](C12-OGAS-MINI-REPLICATION.md)）：C12a/C12b（S，无模型）→ C12c 模拟器（S/M 本地）→ C12d 单代理筛查 → 过门才 C12e 架构对照（M，需 C04b）→ C12f 异常上浮 vs 全量上报。
 然后：C01c 小型有真值质量任务、C06a、C07b 受控 ±S3*；C05/C10 需外部环境/真正困难任务；C11 文献线独立。
 
 ## 工作方式与坑

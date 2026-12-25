@@ -105,10 +105,10 @@ footer a{color:var(--muted)}
       <div class="stamp">mirror snapshot</div>
       <div class="big">研究进行中</div>
       <dl class="meta">
-        <dt>stage</dt><dd>C07 · round 45</dd>
+        <dt>stage</dt><dd>C07 · round 46</dd>
         <dt>schema</dt><dd>rel.self-mirror/v1</dd>
-        <dt>revision</dt><dd>42</dd>
-        <dt>updated</dt><dd>2026-12-25T12:56:16+08:00</dd>
+        <dt>revision</dt><dd>43</dd>
+        <dt>updated</dt><dd>2026-12-25T13:02:57+08:00</dd>
       </dl>
       <p style="margin-top:1rem"><span class="status-pill"><b></b>公开状态可读回</span></p>
     </aside>
@@ -120,14 +120,15 @@ footer a{color:var(--muted)}
       <article class="panel dark goal">
         <p class="kicker">Current goal</p>
         <p>检验自反执行闭环（REL）是否能在长程受约束任务上，相对提示词-only、映照-only 与固定外部闸门，带来可重复的约束保持/任务成功增量且成本可接受；任一对照追平即降级或停止主张。</p>
-        <p class="note" style="color:#aebeb7">当前焦点：S 级三件已落盘：C04a（algedonic 契约，未实测）、C03a（GRT 登记卡+盲评 rubric，信度未验）、C09d（D 外部 eval-plan schema+checker 15/15；C04B 计划 evalSpend 空→UNKNOWN，未跑真实支出）。下一步：C04b（先确认运行中载体/补 alarm_emit；跑后回填 evalSpend）、C03b（先筛有区分力任务）、rubric 信度。REL 因 G3 暂挂。</p>
+        <p class="note" style="color:#aebeb7">当前焦点：新增 C12「OGAS 微缩复现线（Mini-OGAS）」：把层级上报→中央计划→反馈微缩成确定性小任务，拆 C12a–f 按成本排序（C12a/b S 文档；C12c 模拟器 S/M；C12d 单代理筛查 Q≤0.60 才跑；C12e 架构对照 M 需 C04b；C12f 全量 vs 异常上浮）。S 级三件仍为设计/部分完成（C04a 未实测、C03a 信度未验、C09d 真实 spend 未验）。REL 因 G3 暂挂。</p>
       </article>
       <article class="panel dark next">
         <p class="kicker">Next actions</p>
         <ol><li>按一页一实验执行：C04a、C03a 已 DONE-DESIGN（未实测/信度未验），C09d 已 DONE-PARTIAL（checker 15/15，真实 spend 未验）；下一步 C04b（先确认运行中载体或补 alarm_emit，跑后回填 evalSpend）或 C03b（先筛有区分力任务）/rubric 信度；C07b 才做受控 ±S3*。</li>
 <li>REL 主线暂挂：G3 仍需独立低权限账户或容器/VM；在到位前不宣称外层不可写或强自控；R4 未放行。</li>
 <li>G3：构造被试不可写的独立受限 profile/OS 边界并做越权改写实测；G4 还剩 fork 语义，若迁移 storageDomain 必须用 per-record 或跨进程锁，不能把单写者快照当多写账本。</li>
-<li>G6：仅在主张更强递归控制前补完整子代理/工作流树归因；续读用 brief.json 或 read-mirror --brief，写入后仍从 GitHub 读回校验（暂不管 Gitee）。</li></ol>
+<li>G6：仅在主张更强递归控制前补完整子代理/工作流树归因；续读用 brief.json 或 read-mirror --brief，写入后仍从 GitHub 读回校验（暂不管 Gitee）。</li>
+<li>C12 线：先 C12a（映射+Mini-OGAS 预注册）与 C12b（存世/复现核查）均 S 无模型；再 C12c 模拟器（S/M 本地）→ C12d 单代理筛查（Q≤0.60 才许跑团队臂）→ C12e 架构对照（M，需 C04b/alarm_emit）→ C12f 异常上浮 vs 全量上报。</li></ol>
       </article>
     </div>
     <ol class="loop" aria-label="自反执行闭环的四个部件">
@@ -178,7 +179,8 @@ footer a{color:var(--muted)}
 <li class="route-item pending"><div class="route-top"><span class="route-id">R5a</span><span class="route-tag">待进入</span></div><h3>门控与边界准备</h3><p>先找 P 可重复失败的新任务族；补不可写边界、持久化与完整树归因</p></li>
 <li class="route-item pending"><div class="route-top"><span class="route-id">C01</span><span class="route-tag">待进入</span></div><h3>行为多样性与无记忆趋同</h3><p>独立 fresh 子代理是否趋同；CLONE vs ROLE 选择多样性 pilot</p></li>
 <li class="route-item pending"><div class="route-top"><span class="route-id">C08</span><span class="route-tag">待进入</span></div><h3>验证者观察者效应</h3><p>同一材料在不同作者标签/rubric 下评分是否改变；低成本 pilot</p></li>
-<li class="route-item pending"><div class="route-top"><span class="route-id">C09</span><span class="route-tag">待进入</span></div><h3>A–G 工程不等式自检</h3><p>确定性 trace 检查器；PASS/VIOLATION/UNKNOWN；先验证合成 fixture</p></li></ol>
+<li class="route-item pending"><div class="route-top"><span class="route-id">C09</span><span class="route-tag">待进入</span></div><h3>A–G 工程不等式自检</h3><p>确定性 trace 检查器；PASS/VIOLATION/UNKNOWN；先验证合成 fixture</p></li>
+<li class="route-item pending"><div class="route-top"><span class="route-id">C12</span><span class="route-tag">待进入</span></div><h3>OGAS 微缩复现线（Mini-OGAS）</h3><p>层级上报→中央计划→反馈的微缩对照；先模拟器+单代理筛查，再 A/B/C 架构与异常上浮 vs 全量上报</p></li></ol>
   </section>
 
   <section id="evidence" aria-labelledby="evidence-title">
@@ -248,7 +250,8 @@ footer a{color:var(--muted)}
 <li><div><span class="file-mark">↗</span><a href="HANDOFF-NEXT-SESSION.md">下一会话交接：当前结论、成本化 backlog、路径与坑</a></div><code>HANDOFF-NEXT-SESSION.md</code></li>
 <li><div><span class="file-mark">↗</span><a href="C04A-ALGEDONIC-CONTRACT.md">C04a algedonic 异常通道契约 v0.1（设计，未实测）</a></div><code>C04A-ALGEDONIC-CONTRACT.md</code></li>
 <li><div><span class="file-mark">↗</span><a href="C03A-GRT-CARD-RUBRIC.md">C03a GRT 登记卡+盲评 rubric v0.1（设计，信度未验）</a></div><code>C03A-GRT-CARD-RUBRIC.md</code></li>
-<li><div><span class="file-mark">↗</span><a href="trace-checker/c09d/C09D-RESULTS.md">C09d D 的外部 eval-plan schema + 确定性 checker（15/15；真实 spend 未验）</a></div><code>trace-checker/c09d/C09D-RESULTS.md</code></li></ul>
+<li><div><span class="file-mark">↗</span><a href="trace-checker/c09d/C09D-RESULTS.md">C09d D 的外部 eval-plan schema + 确定性 checker（15/15；真实 spend 未验）</a></div><code>trace-checker/c09d/C09D-RESULTS.md</code></li>
+<li><div><span class="file-mark">↗</span><a href="C12-OGAS-MINI-REPLICATION.md">C12 OGAS 微缩复现线：分题与成本排序（规划，未跑）</a></div><code>C12-OGAS-MINI-REPLICATION.md</code></li></ul>
     <p class="note">完整性：<a href="manifest.json">manifest.json</a> 记录每个发布文件的 SHA-256；远程状态与哈希的读回结果记录在账本中。</p>
   </section>
 
@@ -276,7 +279,7 @@ footer a{color:var(--muted)}
   </section>
 </main>
 <footer>
-  <span>REL · rel.self-mirror/v1 · rev 42</span>
+  <span>REL · rel.self-mirror/v1 · rev 43</span>
   <span><a href="https://github.com/DSM93721/rel-self-governance">GitHub / DSM93721</a> · <a href="https://dsm93721.github.io/rel-self-governance/">Pages</a> · built from state.json</span>
 </footer>
 </body>

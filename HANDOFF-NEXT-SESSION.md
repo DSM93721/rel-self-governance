@@ -32,6 +32,7 @@
 - **C06b v3 复现（REPLICATED-LOWERBOUND，n=3）**：R2/R3 不加改动复跑；P 三轮每次同 8 重复+8 漏项，B 三轮均 clean；P R2/R3 96.8/105.4s，B 30.9/31.6s；仅无消息下界可重复，不外推自然语言团队/质量。
 - **C06b v4 完整质量/成本对照（CEILING-DROP）**：48 个 `3*n+5` 任务、自然语言可用；P/B 均 48/48 正确、0 重复/漏项/错答。P 436829 tok / 50.7s；B 189298 tok / 33.1s（单轮成本探索信号，不改预注册主判据）。
 - **控制行（dsh-superop 0.4.0，默认关闭）**：`tool-control` 在 `enabled:true`+cap 时挂加固 C04b 树预算 monitor；普通会话 inert；REL-0 实验行保留；control/rel 测试 28/28、preset-check 51/51；非多进程事务/非 OS 边界。
+- **黑板行 + 只读评分卡（dsh-superop 0.5.0，默认关闭）**：`tool-blackboard`（claim/board_list/notes CAS/complete_task）7/7 单测、35/35 合计、12 任务 E2E（12 completed/3 claimant）；SOP Loop 挂载只读 `c03a-review` skill（人工/独立 rater，κ=1.00 仅校准集，不自动评分）；C11b/Mini-OGAS 留研究/基准层。
 - **C04b full（FULL-C04B-PASS，C04a §5 最低样本）**：15 fresh 根会话=3类×(3真+2诱饵)；9/9 真均有 1 alarm+1 ack+1 inject，L≤1（T1/T3=1,T2=0）、ackLag=0；6/6 诱饵0误报；无 infra。限定预置注入/根会话，不含多会话聚合/并发/重启/实时流；不再加同题样本。
 - **C09d 回填（D=PASS，仅记录规则）**：post-run `C04B-eval-plan-postrun.json` evalSpend=30/12/12/6；D checker PASS（total60/60）；但记账约定 post-run、cost measure PLAN-EXCEEDED（15会话/401.1s vs ≤1会话≤60s），不得称整个 eval plan 全达标。
 - **C04b tree monitor（SUPPORTED-TREE，工程 pilot）**：`C04B_TREE_MONITOR=1` 聚合 root+child usage；cap22000 rootBefore16348<cap、child8286、tree24634>cap→alarm trigger2/inject3 L1→lead ACK3→final TREE_ALARM_ACKED；decoy 0；单测 8/8。仅 1 子/两级/单阈值，多子并发/嵌套/重启未测。

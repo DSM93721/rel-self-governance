@@ -51,6 +51,8 @@
 
 - soft REL-0 当前 0.1.2，已集成进 `dsh-superop`：`rel_bind`/`rel_verify`/`rel_status`/`rel_submit`/`rel_metrics`，支持文件检查、`metric_min`、固定检查表模式、数字收尾闸门。0.3.3 依据 C06a/C06b 观察到的 Windows 瞬态 EPERM/EBUSY 与临时文件名共享风险，把 `SessionLedger.save()` 改为唯一临时文件名 + 仅对瞬态 fs 错误重试（6 次），失败清理 temp；**不是跨进程事务，不合并多写者内存账本，不改变 REL 效能**；REL 单测 8/8。0.4.0 新增**默认关闭**的 `tool-control` 行，把加固的 tree monitor 作为受控运行流程挂进 Host；普通会话不注册新工具/监听器。
 - `research-self-governance/c04b-alarm` 的 tree monitor 已加固并单独测试（M1–M4）：孙级按 parentSession 链归 root 且持久化 parent links；child 先/后 root、两子相继越限、`==cap` 不触发、emit 后不重发；sidecar 保存 tree usage/firstCross/emitted/pending 与 alarmId，新实例只恢复 pending 交付；**单写者状态，不是多进程事务**。0.4.0 起该代码随 `dsh-superop` 以 opt-in 控制行发布（18/18 monitor 单测 + 2 row smoke tests）；仍不是 OS/安全边界，不证明 H4/REL 任务效能。
+- 0.5.0 新增**默认关闭**的 `tool-blackboard` 行：`claim_task`、`board_list`、`board_note_read`、`board_note_write`（CAS）、`complete_task`（仅 claimant 且只记一次）；7 个黑板单测、35/35 合计单测、1 次 12 任务 E2E（12 completed、3 个不同 claimant）通过。它是本地共享文件协调原型，不是租约/安全/质量/思考效能承诺；C06b v4 自然语言质量臂双方 48/48。
+- 0.5.0 新增只读 skill `skills/c03a-review/SKILL.md`，挂载于 SOP Loop 的 `skill-filesystem`，供人工/独立 rater 使用（S/D/G/R/M/O_obs/T，1/0/UNKNOWN+证据），不自动评分、不作 gate；κ=1.00 仅校准集（10 份构造稿），不能外推。C11b（无全文 codebook/κ）与 Mini-OGAS（v0 天花板）继续留在研究/基准层，不进插件默认功能。
 - 仍为 soft：同 profile 有写权限的模型可改 ledger/plugin/env；`storageDomain` 持久化、外层不可写 profile/OS 边界、跨会话恢复均未在确认性实验中验证。
 - 镜像：GitHub Pages 与 Gitee 三个仓库可读回同一版本；日常续读用 `brief.json`/`read-mirror --brief`（约 1.95KB，完整 state 约 8.5KB），原始会话 JSONL/thinking/stderr 只留本地。
 

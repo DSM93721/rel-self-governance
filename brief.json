@@ -1,11 +1,11 @@
 {
   "schema": "rel.self-mirror-brief/v1",
-  "revision": 54,
-  "updated_at": "2026-12-25T17:26:45.865+08:00",
-  "stage": "C04b hardening + default-off control row — 主目标 blocked",
-  "current_round": 72,
+  "revision": 55,
+  "updated_at": "2026-12-25T17:53:20.037+08:00",
+  "stage": "Blackboard row + read-only review skill — 主目标 blocked",
+  "current_round": 74,
   "goal": "检验自反执行闭环（REL）是否能在长程受约束任务上，相对提示词-only、映照-only 与固定外部闸门，带来可重复的约束保持/任务成功增量且成本可接受；任一对照追平即降级或停止主张。",
-  "focus": "H72：C06b v4 完整质量/成本对照（48 个 3*n+5 任务，自然语言允许）→ 质量天花板：P/B 均 48/48 正确、0 重复/漏项/错答；P 436829 tok/50.7s vs B 189298 tok/33.1s 是单轮成本探索信号，不改预注册 CEILING-DROP。另有 dsh-superop 0.4.0 默认关闭 tool-control 行（加固 C04b 树预算 monitor），REL-0 实验行保留；C06b v3 无消息下界 n=3 REPLICATED-LOWERBOUND。主目标仍 blocked（C03b/C07b/C01c 缺区分力任务；C11b 缺全文 codebook）。",
+  "focus": "H73/H74：dsh-superop 0.5.0 新增默认关闭 tool-blackboard 行（claim_task/board_list/board_note_read/board_note_write CAS/complete_task），7 黑板单测、35/35 合计、12 任务 E2E 12 completed/3 distinct claimant；SOP Loop 挂载只读 c03a-review skill（人工/独立 rater，不自动评分，κ=1.00 仅校准集）；C11b/Mini-OGAS 仍留研究/基准层。黑板书是本地共享文件原型，无租约/安全/质量/思考增益承诺。主目标仍 blocked。",
   "hypotheses": [
     {
       "id": "H1",

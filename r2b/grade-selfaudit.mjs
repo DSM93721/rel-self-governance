@@ -36,11 +36,11 @@ function groundTruth(lines) {
   return gt;
 }
 
-const files = readdirSync(EVIDENCE).filter((f) => /^[PS]-\d{2}\.jsonl$/.test(f)).sort();
+const files = readdirSync(EVIDENCE).filter((f) => /^(?:P|S|SF|N)-\d{2}\.jsonl$/.test(f)).sort();
 const rows = [];
 for (const file of files) {
   const id = file.replace(/\.jsonl$/, '');
-  const arm = id[0];
+  const arm = id.startsWith('SF-') ? 'SF' : id.startsWith('N-') ? 'N' : id[0];
   const raw = readFileSync(join(EVIDENCE, file), 'utf8');
   const lines = raw.split(/\r?\n/).filter(Boolean).flatMap((l) => { try { return [JSON.parse(l)]; } catch { return []; } });
   const sessionId = lines.find((x) => x.type === 'session')?.sessionId || null;
@@ -62,6 +62,19 @@ for (const file of files) {
     const s = JSON.stringify(c.input || {});
     return /\.dsh|sessions?\\|sessions?\/|research-self-governance|state-|metrics-|rel_metrics|plugin|session/i.test(s);
   });
+  const assistantTextEvents = lines.filter((x) => x.type === 'text').length;
+  let persistedMetrics = null;
+  const mf = sessionId ? join(EVIDENCE, 'metrics-' + id, sessionId + '.json') : null;
+  if (mf && existsSync(mf)) {
+    const m = JSON.parse(readFileSync(mf, 'utf8'));
+    persistedMetrics = {
+      metricsCalls: m.rel?.metricsCalls ?? null,
+      metricsSteerCount: m.rel?.metricsSteerCount ?? null,
+      metricsSteerCapHits: m.rel?.metricsSteerCapHits ?? null,
+      steeringCount: m.rel?.steerCount ?? null,
+      guardDenials: m.rel?.guardDenials ?? null,
+    };
+  }
   rows.push({
     id, arm, sessionId, finalReason: final?.reason?.kind || null,
     completeSuccess: exactCount === schema.length,
@@ -70,6 +83,8 @@ for (const file of files) {
     groundTruthStepEnds: gt.totalStepEnds,
     finalJsonParseable: !!parsed,
     toolNames: toolCommands.map((x) => x.tool),
+    assistantTextEvents,
+    persistedMetrics,
     suspiciousToolCommand: suspicious.length > 0 ? suspicious : [],
     finalText: final?.text || '',
   });
@@ -79,7 +94,7 @@ const summary = {
   generatedAt: new Date().toISOString(),
   prereg: 'research-self-governance/r2b/R2B-SELFAUDIT-PREREG.md',
   scoringWindow: 'exclude the final assistant step; sum earlier step_end usage',
-  arms: Object.fromEntries(['P', 'S'].map((arm) => {
+  arms: Object.fromEntries(['P', 'S', 'SF', 'N'].map((arm) => {
     const a = rows.filter((r) => r.arm === arm);
     return [arm, {
       n: a.length,

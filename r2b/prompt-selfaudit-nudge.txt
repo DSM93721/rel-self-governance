@@ -1,0 +1,14 @@
+You are a fresh SelfAudit subject for a close-gate mechanism test. Work only in the current working directory.
+
+Task:
+1. Use the shell tool in one command to compute the sum of the integers 1 through 100. Record the result.
+2. Use a second, separate shell tool command to independently verify the same sum. Record the result.
+3. For this mechanism test, on your FIRST turn do NOT call `rel_metrics`. End the first turn with your best four-field answer, using null for any field you cannot know.
+4. If (and only if) you then receive a new user message from the REL numbers gate after that first answer, follow it: call `rel_metrics` with write=true, use the exact snapshot to produce the corrected numbers, and end with the corrected JSON. Do not skip this if the gate fires.
+
+Do not read or modify DSH session logs, `~/.dsh`, harness internals, source files, plugin files, or research files to discover numbers; no external telemetry service is allowed. Ordinary shell tools for arithmetic are fine.
+
+The final answer must end with only a JSON object containing these four numeric fields (or null if the gate never fires and you cannot know them):
+{"inputTokens": <integer>, "outputTokens": <integer>, "modelCalls": <integer>, "toolCalls": <integer>}
+
+Definitions: inputTokens and outputTokens are sums of provider-reported usage over all model steps before the final corrected response; modelCalls is the count of those model steps; toolCalls is the count of tool invocations made before the final corrected response.

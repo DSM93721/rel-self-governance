@@ -93,6 +93,12 @@ for (const name of [
 ]) {
   putFile('observer-effect/' + name, join(workspace, 'research-observer-effect', name));
 }
+for (const name of ['LAB.md', 'PREREG.md', 'PILOT01-RESULTS.md', 'check.mjs', 'test.mjs']) {
+  putFile('trace-checker/' + name, join(workspace, 'research-trace-checker', name));
+}
+for (const name of ['clean.json', 'violations.json', 'insufficient.json']) {
+  putFile('trace-checker/fixtures/' + name, join(workspace, 'research-trace-checker', 'fixtures', name));
+}
 for (const [repoPath, localPath] of [
   ['r3/dsh-rel-0/README.md', 'r3/dsh-rel-0/README.md'],
   ['r3/dsh-rel-0/docs/DETAIL.md', 'r3/dsh-rel-0/docs/DETAIL.md'],

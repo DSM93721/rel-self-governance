@@ -1,7 +1,7 @@
 {
   "schema": "rel.self-mirror/v1",
-  "revision": 33,
-  "updated_at": "2026-12-25T12:20:48+08:00",
+  "revision": 34,
+  "updated_at": "2026-12-25T12:24:42+08:00",
   "repo": {
     "owner": "DSM93721",
     "name": "rel-self-governance",
@@ -29,10 +29,10 @@
     ]
   },
   "goal": "检验自反执行闭环（REL）是否能在长程受约束任务上，相对提示词-only、映照-only 与固定外部闸门，带来可重复的约束保持/任务成功增量且成本可接受；任一对照追平即降级或停止主张。",
-  "stage": "C08",
-  "current_round": 37,
+  "stage": "C09",
+  "current_round": 38,
   "status": "active",
-  "focus": "C08 两次最小 pilot 均 null：作者标签组每项均分 Blind 2.25/Senior 2.1875/Junior 2.125；角色框架组 Safety 2.1875/Ship 2.25；均远低于0.5阈值且 verdict全同（P1 ACCEPT，P2–P4 REVISE）。提案文本质量差异太大，框架无介入空间；不再加评审人数，若要续做需模糊边界与真值rubric。C01/REL 暂挂。",
+  "focus": "C09 最小 A–G trace 检查器已完成：纯本地 Node，无 LLM/网络；clean 7 PASS、violations 6 VIOLATION + E UNKNOWN、insufficient 7 UNKNOWN，21/21 断言通过，重复输出 SHA256 相同。仅验证给定字段一致性，不是定理证明或真实系统安全；真实 DSH trace 的类别粒度、观察者、typing/relation 与 MI 真值仍待映射。C08 两次 null，C01/REL 暂挂。",
   "hypotheses": [
     {
       "id": "H1",
@@ -67,7 +67,7 @@
     }
   ],
   "next_actions": [
-    "C08 该组提案已止步；按 BACKLOG 转下一低成本课题（C04 异常直通或 C09 trace 检查器）。不要再推荐同一明显提案加评审。",
+    "C09 checker 已验证工程面；下一步选 1–2 条规则映射到真实 DSH trace（先 A/B 或 D），定义观察者/类别粒度；不能测量就输出 UNKNOWN。随后才考虑接入插件或做真实误报率测试。",
     "REL 主线暂挂：G3 仍需独立低权限账户或容器/VM；在到位前不宣称外层不可写或强自控；R4 未放行。",
     "G3：构造被试不可写的独立受限 profile/OS 边界并做越权改写实测；G4 还剩 fork 语义，若迁移 storageDomain 必须用 per-record 或跨进程锁，不能把单写者快照当多写账本。",
     "G6：仅在主张更强递归控制前补完整子代理/工作流树归因；续读用 brief.json 或 read-mirror --brief，写入后仍从 GitHub 读回校验（暂不管 Gitee）。"
@@ -300,6 +300,10 @@
     {
       "label": "C08 pilot 02 结果：安全/上线角色框架也未改变评分/verdict（n=4/组）",
       "path": "observer-effect/PILOT02-RESULTS.md"
+    },
+    {
+      "label": "C09 A–G trace 检查器：21/21 断言，PASS/VIOLATION/UNKNOWN 与缺数据不误报",
+      "path": "trace-checker/PILOT01-RESULTS.md"
     }
   ],
   "route": [
@@ -347,6 +351,11 @@
       "id": "C08",
       "title": "验证者观察者效应",
       "detail": "同一材料在不同作者标签/rubric 下评分是否改变；低成本 pilot"
+    },
+    {
+      "id": "C09",
+      "title": "A–G 工程不等式自检",
+      "detail": "确定性 trace 检查器；PASS/VIOLATION/UNKNOWN；先验证合成 fixture"
     }
   ]
 }

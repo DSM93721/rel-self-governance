@@ -1,0 +1,9 @@
+{
+  "A": { "supervisorObservedCategories": 3 },
+  "B": { "trials": 100, "failures": 10 },
+  "C": { "logEventTypes": ["a", "b"], "decisionTypes": ["x"] },
+  "D": { "totalBudget": 100, "riskWeights": { "fast": 0.3 }, "evalSpend": {} },
+  "E": { "observer": "human reviewer", "granularity": "task" },
+  "F": { "covertCost": 1 },
+  "G": { "envRewardEntropy": 2 }
+}

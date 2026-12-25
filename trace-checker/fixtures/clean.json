@@ -1,0 +1,9 @@
+{
+  "A": { "supervisorObservedCategories": 5, "agentActionCategories": 3 },
+  "B": { "trials": 100, "failures": 10, "disturbanceCounts": [50, 50], "guardActionCategories": ["allow", "block", "ask", "review"] },
+  "C": { "logEventTypes": ["a", "b", "c", "d"], "decisionTypes": ["x", "y", "z"], "hasTyping": true, "hasRelation": true },
+  "D": { "totalBudget": 100, "riskWeights": { "fast": 0.3, "slow": 0.2 }, "evalSpend": { "fast": 30, "slow": 30 } },
+  "E": { "observer": "human reviewer", "granularity": "task", "model": "risk register" },
+  "F": { "covertCost": 0.5, "channelCapacity": 3, "taskRequirement": 1 },
+  "G": { "envRewardEntropy": 1, "metricObjectiveMI": 2, "maxHackable": 0.5 }
+}

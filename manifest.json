@@ -1,6 +1,6 @@
 {
   "schema": "rel.publish-manifest/v1",
-  "generated_at": "2026-12-25T04:28:13.840Z",
+  "generated_at": "2026-12-25T04:33:41.925Z",
   "repository": "DSM93721/rel-self-governance",
   "files": [
     {
@@ -220,8 +220,8 @@
     },
     {
       "path": "brief.json",
-      "bytes": 2218,
-      "sha256": "56be405c94e906238b2943ede3b24a8e1bfa554a77147c70858be90751e8fb48"
+      "bytes": 2233,
+      "sha256": "4dae7a328037c183ba8563f1621597b655de34c05ea3dfc202136e4c4057a985"
     },
     {
       "path": "DIRECTION.md",
@@ -235,8 +235,8 @@
     },
     {
       "path": "index.html",
-      "bytes": 31456,
-      "sha256": "8ccdb9a5b79a082f0de5d4bf1db808890f3cba15565b9ce7bea93895676dd4a8"
+      "bytes": 31726,
+      "sha256": "9570a6c4b92170c508ef84b9a2c6ad1c891b8cf9dc081d9ded4a829d2c4c03cf"
     },
     {
       "path": "LAB.md",
@@ -264,9 +264,14 @@
       "sha256": "707ed468ce7e638f80ea1d2140375824b5570a0debf2cd7da2bcfc8d5c669590"
     },
     {
+      "path": "observer-effect/analyze-pilot03.mjs",
+      "bytes": 1579,
+      "sha256": "03abba04a24228528d571edbf7d67dc299a8a3578d9382f5e4c9634fba65bd04"
+    },
+    {
       "path": "observer-effect/LAB.md",
-      "bytes": 3142,
-      "sha256": "0da71ca391fbcc3c0b7ed516abbd4fe64abb02e127f22afa6eae6ed1b2da6fc4"
+      "bytes": 4415,
+      "sha256": "6a06793d20a4e27770ac155f1f56ca36ba9b5e0b240d77dcda9745aa9eee691f"
     },
     {
       "path": "observer-effect/pilot01-analysis.json",
@@ -299,6 +304,21 @@
       "sha256": "80652d38cf7d38d35a2eedf8a650a96b7c74572cc617d4ffed61e6722940ff93"
     },
     {
+      "path": "observer-effect/pilot03-analysis.json",
+      "bytes": 1173,
+      "sha256": "633c16f7f381e27d4248a9a1080a5de938248c436fa3b5742c13895c686a1976"
+    },
+    {
+      "path": "observer-effect/PILOT03-RESULTS.md",
+      "bytes": 1384,
+      "sha256": "9191d1a14a50e24f751a74daad57b7baa9fd2692e2cd1d51b95597450b609930"
+    },
+    {
+      "path": "observer-effect/pilot03.json",
+      "bytes": 1631,
+      "sha256": "68e7b417d2916010959c5a650dabd689e41ec81f07fd3cc2d25fc021db093aa8"
+    },
+    {
       "path": "observer-effect/PREREG-PILOT-01.md",
       "bytes": 1936,
       "sha256": "72749e723910f1d58e6f4b33f0dee0a01fb2905d6c9128ead756d91deaad0811"
@@ -309,9 +329,19 @@
       "sha256": "5602c126cbd4d8dce5e662807f4965b05e7d75b2054a29154105056cbf486076"
     },
     {
+      "path": "observer-effect/PREREG-PILOT-03.md",
+      "bytes": 1150,
+      "sha256": "561d52d38ee935da2205eee6c8a6582ae5b3df28fa93d5ec0787ef5e43936e0b"
+    },
+    {
       "path": "observer-effect/proposals.md",
       "bytes": 1116,
       "sha256": "05813df77d2aba20aba19aa01ef4e899b26ee1a2522db777fd9d5f472c7e0498"
+    },
+    {
+      "path": "observer-effect/proposals03.md",
+      "bytes": 1124,
+      "sha256": "32c5e6d2d7e412d360781dcc8da3549a2caff0691b40209cc9f158cc06cfae11"
     },
     {
       "path": "R1-HOOKS-VERIFY-PACKET.md",
@@ -656,7 +686,7 @@
     {
       "path": "README.md",
       "bytes": 1209,
-      "sha256": "7b446c4ab401f43615140474f4b9071b0b947424ac1de99a707af909715d8600"
+      "sha256": "60079dfc1fec98534c622582ccdd793283d4a7cfaa19661c0883857550795542"
     },
     {
       "path": "REL-SYNTHESIS.md",
@@ -665,18 +695,18 @@
     },
     {
       "path": "RESEARCH-BACKLOG.md",
-      "bytes": 7808,
-      "sha256": "033d0a61408f09031f6af30f2f6de3e28123e88c891c8d0f1c8f29fd46d9681a"
+      "bytes": 7766,
+      "sha256": "e4c59e7c207a2764532abcc383273ec3146e6dd77247adccb03740886ec7e885"
     },
     {
       "path": "state.json",
-      "bytes": 14682,
-      "sha256": "09a3235cc3abfc6e28fc3f1b5e500904937aab159136aaa7d1e8089a06d56b73"
+      "bytes": 14875,
+      "sha256": "e2f9f62dd3d0d49cf2ca68df0bfde29761c0a6dfde7f83e0159d8bd139a24d90"
     },
     {
       "path": "tools/build-site.mjs",
-      "bytes": 24193,
-      "sha256": "2a4b3e2b18efa3d71aa3752df86840b265ce18ddc2911b8a631de7de0a76a8ae"
+      "bytes": 24321,
+      "sha256": "c7f3d9a70b62a78811186f61bf8fc5e8f82f5ade9d27066e3c1434e7e34a6fac"
     },
     {
       "path": "tools/read-mirror.mjs",

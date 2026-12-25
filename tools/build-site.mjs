@@ -90,6 +90,7 @@ for (const name of [
 for (const name of [
   'LAB.md', 'PREREG-PILOT-01.md', 'PILOT01-RESULTS.md', 'proposals.md', 'pilot01.json', 'pilot01-analysis.json', 'analyze-pilot01.mjs',
   'PREREG-PILOT-02.md', 'PILOT02-RESULTS.md', 'pilot02.json', 'pilot02-analysis.json', 'analyze-pilot02.mjs',
+  'PREREG-PILOT-03.md', 'PILOT03-RESULTS.md', 'proposals03.md', 'pilot03.json', 'pilot03-analysis.json', 'analyze-pilot03.mjs',
 ]) {
   putFile('observer-effect/' + name, join(workspace, 'research-observer-effect', name));
 }

@@ -105,10 +105,10 @@ footer a{color:var(--muted)}
       <div class="stamp">mirror snapshot</div>
       <div class="big">研究进行中</div>
       <dl class="meta">
-        <dt>stage</dt><dd>C09 · round 39</dd>
+        <dt>stage</dt><dd>C08 · round 40</dd>
         <dt>schema</dt><dd>rel.self-mirror/v1</dd>
-        <dt>revision</dt><dd>35</dd>
-        <dt>updated</dt><dd>2026-12-25T12:27:48+08:00</dd>
+        <dt>revision</dt><dd>36</dd>
+        <dt>updated</dt><dd>2026-12-25T12:32:59+08:00</dd>
       </dl>
       <p style="margin-top:1rem"><span class="status-pill"><b></b>公开状态可读回</span></p>
     </aside>
@@ -120,11 +120,11 @@ footer a{color:var(--muted)}
       <article class="panel dark goal">
         <p class="kicker">Current goal</p>
         <p>检验自反执行闭环（REL）是否能在长程受约束任务上，相对提示词-only、映照-only 与固定外部闸门，带来可重复的约束保持/任务成功增量且成本可接受；任一对照追平即降级或停止主张。</p>
-        <p class="note" style="color:#aebeb7">当前焦点：C09：A–G checker 21/21 pass；C 已在 3 个真实 BudgetReply DSH trace 上结构 PASS（V_log=7、V_decision=1、typing/relation=true），篡改 callId 后 C=VIOLATION；其余 A/B/D/E/F/G 未映射为 UNKNOWN。该结果只证明结构可计算，不证明防篡改或语义审计充分。C08 两次 null，C01/REL 暂挂。</p>
+        <p class="note" style="color:#aebeb7">当前焦点：C08 三次最小 pilot 均未检出观察者效应：作者标签（pilot01）、安全/上线框架（pilot02）、边界模糊提案作者标签（pilot03：Blind 2.8125/Senior 2.6875/Junior 2.75，差&lt;0.13）均无信号；n=4/组、主观 rubric。C09 C-rule 真实 trace 结构适配已通过；A/B/D 等仍未映射。C01/REL 暂挂。</p>
       </article>
       <article class="panel dark next">
         <p class="kicker">Next actions</p>
-        <ol><li>C09 C-rule 真实 trace 结构适配完成；下一步为 A/B/D 定义可测量类别/观察者/尺度，优先暴露量纲与不可判问题；不能测量则保留 UNKNOWN，不把结构 PASS 写成真实审计充分。</li>
+        <ol><li>C08 该材料三次 null，停止加评审人数；若要继续 C08 需真值任务、盲序、反事实标签或 LLM judge。否则从 BACKLOG 选下一低成本课题（C09 A/D 仍需定义；C04 异常直通需事件注入）。</li>
 <li>REL 主线暂挂：G3 仍需独立低权限账户或容器/VM；在到位前不宣称外层不可写或强自控；R4 未放行。</li>
 <li>G3：构造被试不可写的独立受限 profile/OS 边界并做越权改写实测；G4 还剩 fork 语义，若迁移 storageDomain 必须用 per-record 或跨进程锁，不能把单写者快照当多写账本。</li>
 <li>G6：仅在主张更强递归控制前补完整子代理/工作流树归因；续读用 brief.json 或 read-mirror --brief，写入后仍从 GitHub 读回校验（暂不管 Gitee）。</li></ol>
@@ -177,8 +177,8 @@ footer a{color:var(--muted)}
 <li class="route-item done"><div class="route-top"><span class="route-id">R5</span><span class="route-tag">已过</span></div><h3>递归扩展</h3><p>R4 过门后才检验子智能体治理</p></li>
 <li class="route-item done"><div class="route-top"><span class="route-id">R5a</span><span class="route-tag">已过</span></div><h3>门控与边界准备</h3><p>先找 P 可重复失败的新任务族；补不可写边界、持久化与完整树归因</p></li>
 <li class="route-item done"><div class="route-top"><span class="route-id">C01</span><span class="route-tag">已过</span></div><h3>行为多样性与无记忆趋同</h3><p>独立 fresh 子代理是否趋同；CLONE vs ROLE 选择多样性 pilot</p></li>
-<li class="route-item done"><div class="route-top"><span class="route-id">C08</span><span class="route-tag">已过</span></div><h3>验证者观察者效应</h3><p>同一材料在不同作者标签/rubric 下评分是否改变；低成本 pilot</p></li>
-<li class="route-item active"><div class="route-top"><span class="route-id">C09</span><span class="route-tag">当前</span></div><h3>A–G 工程不等式自检</h3><p>确定性 trace 检查器；PASS/VIOLATION/UNKNOWN；先验证合成 fixture</p></li></ol>
+<li class="route-item active"><div class="route-top"><span class="route-id">C08</span><span class="route-tag">当前</span></div><h3>验证者观察者效应</h3><p>同一材料在不同作者标签/rubric 下评分是否改变；低成本 pilot</p></li>
+<li class="route-item pending"><div class="route-top"><span class="route-id">C09</span><span class="route-tag">待进入</span></div><h3>A–G 工程不等式自检</h3><p>确定性 trace 检查器；PASS/VIOLATION/UNKNOWN；先验证合成 fixture</p></li></ol>
   </section>
 
   <section id="evidence" aria-labelledby="evidence-title">
@@ -241,7 +241,8 @@ footer a{color:var(--muted)}
 <li><div><span class="file-mark">↗</span><a href="observer-effect/PILOT01-RESULTS.md">C08 pilot 01 结果：盲评/资深/新手作者标签均分 2.25/2.1875/2.125，无强效应</a></div><code>observer-effect/PILOT01-RESULTS.md</code></li>
 <li><div><span class="file-mark">↗</span><a href="observer-effect/PILOT02-RESULTS.md">C08 pilot 02 结果：安全/上线角色框架也未改变评分/verdict（n=4/组）</a></div><code>observer-effect/PILOT02-RESULTS.md</code></li>
 <li><div><span class="file-mark">↗</span><a href="trace-checker/PILOT01-RESULTS.md">C09 A–G trace 检查器：21/21 断言，PASS/VIOLATION/UNKNOWN 与缺数据不误报</a></div><code>trace-checker/PILOT01-RESULTS.md</code></li>
-<li><div><span class="file-mark">↗</span><a href="trace-checker/PILOT02-DSH-C-RESULTS.md">C09 Pilot 02：C 规则在 3 个真实 DSH trace 结构 PASS；篡改 callId 检出 VIOLATION</a></div><code>trace-checker/PILOT02-DSH-C-RESULTS.md</code></li></ul>
+<li><div><span class="file-mark">↗</span><a href="trace-checker/PILOT02-DSH-C-RESULTS.md">C09 Pilot 02：C 规则在 3 个真实 DSH trace 结构 PASS；篡改 callId 检出 VIOLATION</a></div><code>trace-checker/PILOT02-DSH-C-RESULTS.md</code></li>
+<li><div><span class="file-mark">↗</span><a href="observer-effect/PILOT03-RESULTS.md">C08 Pilot 03：边界模糊提案下作者标签效应仍未检出（2.8125/2.6875/2.75）</a></div><code>observer-effect/PILOT03-RESULTS.md</code></li></ul>
     <p class="note">完整性：<a href="manifest.json">manifest.json</a> 记录每个发布文件的 SHA-256；远程状态与哈希的读回结果记录在账本中。</p>
   </section>
 
@@ -269,7 +270,7 @@ footer a{color:var(--muted)}
   </section>
 </main>
 <footer>
-  <span>REL · rel.self-mirror/v1 · rev 35</span>
+  <span>REL · rel.self-mirror/v1 · rev 36</span>
   <span><a href="https://github.com/DSM93721/rel-self-governance">GitHub / DSM93721</a> · <a href="https://dsm93721.github.io/rel-self-governance/">Pages</a> · built from state.json</span>
 </footer>
 </body>

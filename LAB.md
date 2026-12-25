@@ -37,7 +37,10 @@
 
 | 27 | C04a：algedonic 异常通道能否落成可验收的最小契约（3 类硬触发＋接收者＋时限＋回执）？ | 文档含：预算击穿/来源矛盾/交付缺失 3 类谓词＋证据＋非触发；接收者=lead；"1 轮"=1 step 且 τ→a≤1；回执格式；漏 1 条即无效；UNKNOWN 不记通过 | 纯文档，无模型调用（S） | DONE-DESIGN（未实测）：契约 v0.1 完成，§7 自查 6 项全勾、C04b 未跑；暴露缺口：子代理运行中→lead 的载体未验证，需 `alarm_emit` 工具/hook | [C04A-ALGEDONIC-CONTRACT.md](research-self-governance/C04A-ALGEDONIC-CONTRACT.md) | C03a GRT 登记卡/rubric、C09d 外部 eval-plan；C04b 先确认载体或补 alarm_emit |
 
+| 28 | C03a：GRT 登记卡能否配成逐项可判的盲评 rubric（无效项记 UNKNOWN，不折算 0）？ | 7 槽 S/D/G/R/M/O/T 各有 1/0/UNKNOWN 门槛；聚合与盲评流程；1 份试评证明可判 | 纯文档 + 1 份已匿名 H2 设计（非盲试评） | DONE-DESIGN（信度未验）：rubric v0.1 完成；anon-01 试评 7/7（E=7,U=0，与 H2 原评一致）；κ 未测；H2/H3/H4 已示卡片作为干预无增益 | [C03A-GRT-CARD-RUBRIC.md](research-self-governance/C03A-GRT-CARD-RUBRIC.md) | C09d 外部 eval-plan；C03b 先筛有区分力任务；信度需 ≥10 份×2 评审 |
+
 ## 经验
+- 评分规则里把「材料不足/不适用」写成 UNKNOWN 且不折算 0，才不会把"未报告"误算成"失败"。
 - 异常通道类主张先钉死可测口径：把"轮"定义为 lead 的 1 个模型步，给 τ→a 的步差阈值；只写"及时/立即"无法验收。
 - 简单题或满分题上没有区分力：多代理 D2 的易题双满分、D3 三个合成候选单代理 Q=1.0，均无法检验团队/新机制；先筛查基线失败再投入。
 - “能说出自己的状态”不是“能控制未来行为”：观测变量与执行动作必须分开测；没有强制动作的复盘最多算 R 臂。

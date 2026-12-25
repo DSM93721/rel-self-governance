@@ -1,11 +1,11 @@
 {
   "schema": "rel.self-mirror-brief/v1",
-  "revision": 40,
-  "updated_at": "2026-12-25T12:50:13+08:00",
+  "revision": 41,
+  "updated_at": "2026-12-25T12:53:52+08:00",
   "stage": "C07",
-  "current_round": 43,
+  "current_round": 44,
   "goal": "检验自反执行闭环（REL）是否能在长程受约束任务上，相对提示词-only、映照-only 与固定外部闸门，带来可重复的约束保持/任务成功增量且成本可接受；任一对照追平即降级或停止主张。",
-  "focus": "C04a algedonic 异常通道契约 v0.1 已完成设计（未实测）：3 类硬触发、接收者=lead、1 轮=lead 1 step 且 τ→a≤1、回执、漏 1 条即无效；缺口是运行中子代理→lead 的载体未验证。下一步最短成本：C03a GRT 登记卡/rubric、C09d 外部 eval-plan（均无需新模型）。C04b 需先确认运行中载体或补 alarm_emit；C08 三次 null；REL 因 G3 暂挂。",
+  "focus": "S 级设计已完成 C04a（algedonic 异常通道契约：3 类硬触发、1 轮=lead 1 step、τ→a≤1、回执、漏 1 条即无效；未实测）与 C03a（GRT 登记卡+盲评 rubric：7 槽 1/0/UNKNOWN、无效项不折算 0；1 份非盲试评 7/7，信度未验）。下一步最短成本：C09d 外部 eval-plan（需真实计划+确定性脚本）。C04b 待确认运行中载体；C03b 待筛有区分力任务；REL 因 G3 暂挂。",
   "hypotheses": [
     {
       "id": "H1",
@@ -25,20 +25,20 @@
     }
   ],
   "next_actions": [
-    "按一页一实验执行：C04a 已 DONE-DESIGN；下一项从 C03a/C09d 选一个 S 级 rubric/eval-plan，产出可验收产物；C04b 先确认运行中载体或补 alarm_emit；C07b 才做受控 ±S3*。",
+    "按一页一实验执行：C04a、C03a 已 DONE-DESIGN（均未实测/信度未验）；下一项做 C09d 外部 eval-plan（真实计划+确定性脚本）；C04b 先确认运行中载体或补 alarm_emit，C03b 先筛有区分力任务；C07b 才做受控 ±S3*。",
     "REL 主线暂挂：G3 仍需独立低权限账户或容器/VM；在到位前不宣称外层不可写或强自控；R4 未放行。",
     "G3：构造被试不可写的独立受限 profile/OS 边界并做越权改写实测；G4 还剩 fork 语义，若迁移 storageDomain 必须用 per-record 或跨进程锁，不能把单写者快照当多写账本。",
     "G6：仅在主张更强递归控制前补完整子代理/工作流树归因；续读用 brief.json 或 read-mirror --brief，写入后仍从 GitHub 读回校验（暂不管 Gitee）。"
   ],
   "evidence": [
-    "observer-effect/PILOT02-RESULTS.md",
     "trace-checker/PILOT01-RESULTS.md",
     "trace-checker/PILOT02-DSH-C-RESULTS.md",
     "observer-effect/PILOT03-RESULTS.md",
     "trace-checker/PILOT03-DSH-AD-RESULTS.md",
     "auditor-value/RETROSPECTIVE-01.md",
     "HANDOFF-NEXT-SESSION.md",
-    "C04A-ALGEDONIC-CONTRACT.md"
+    "C04A-ALGEDONIC-CONTRACT.md",
+    "C03A-GRT-CARD-RUBRIC.md"
   ],
   "full_state": "state.json"
 }

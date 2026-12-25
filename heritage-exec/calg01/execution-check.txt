@@ -1,0 +1,15 @@
+﻿== sim.test.mjs ==
+PASS same seed reproduces the same world; another seed differs
+PASS world has N/T/B/L/K/theta frozen and 4 drops + 4 spikes of length 3
+PASS demand differs from base only inside each unit shock interval
+PASS F is the ideal upper bound: per-period served == min(B, total actual demand)
+PASS D estimate is exactly the delayed full vector, and D sends no alerts
+PASS A sends at most K alerts per period, uses delayed estimate elsewhere, and replaces sent units with actual
+PASS all arms use the same world, capacity is conserved, served is non-negative and <= actual and <= F
+PASS zero reporting delay makes D equal the ideal F baseline (constructor sanity check)
+PASS a shock-free world yields zero loss and zero alerts
+{"passed":9,"total":9}
+
+== replica-calg01.mjs ==
+{"pass":true,"mismatches":0,"aggregate":{"nSeeds":30,"meanLossD":30.229014393789694,"meanLossA":5.298727285050093,"meanLossDelta":24.9302871087396,"relativeReduction":0.824713858810472,"wins":30,"meanRecoveryLagD":1.6166666666666667,"meanRecoveryLagA":0.225,"meanSentAlertsA":25.233333333333334,"meanDroppedAlertsA":6.5,"meanLossFractionCapacityD":0.0196803479126235,"capped":false,"conditions":{"positiveMeanDelta":true,"relativeReductionAtLeast10Percent":true,"winsAtLeast20of30":true,"recoveryFaster":true},"verdict":"GO-CALG-01"}}
+

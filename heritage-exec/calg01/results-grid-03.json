@@ -1,0 +1,1257 @@
+{
+  "schema": "calg03.grid/v1",
+  "prereg": "CALG03-GRID-PREREG.md",
+  "seeds": [
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    40,
+    41,
+    42,
+    43,
+    44,
+    45,
+    46,
+    47,
+    48,
+    49,
+    50,
+    51,
+    52,
+    53,
+    54,
+    55,
+    56,
+    57,
+    58,
+    59,
+    60
+  ],
+  "grid": {
+    "L": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "K": [
+      1,
+      2,
+      4
+    ],
+    "theta": [
+      4,
+      6,
+      8
+    ],
+    "cells": [
+      {
+        "params": {
+          "L": 0,
+          "K": 1,
+          "theta": 4
+        },
+        "verdict": "CAPPED",
+        "capped": true,
+        "conditions": {
+          "positiveMeanDelta": false,
+          "relativeReductionAtLeast10Percent": false,
+          "winsAtLeast20of30": false,
+          "recoveryFaster": false
+        },
+        "aggregate": {
+          "nSeeds": 30,
+          "meanLossD": 0,
+          "meanLossA": 0,
+          "meanLossDelta": 0,
+          "relativeReduction": 0,
+          "wins": 0,
+          "meanRecoveryLagD": 0,
+          "meanRecoveryLagA": 0,
+          "meanTotalServedD": 1536,
+          "meanTotalServedA": 1536,
+          "meanTotalServedF": 1536,
+          "meanSentAlertsA": 0,
+          "meanDroppedAlertsA": 0,
+          "meanAlertPeriodsA": 0,
+          "maxSentInPeriod": 0,
+          "meanLossFractionCapacityD": 0
+        }
+      },
+      {
+        "params": {
+          "L": 0,
+          "K": 1,
+          "theta": 6
+        },
+        "verdict": "CAPPED",
+        "capped": true,
+        "conditions": {
+          "positiveMeanDelta": false,
+          "relativeReductionAtLeast10Percent": false,
+          "winsAtLeast20of30": false,
+          "recoveryFaster": false
+        },
+        "aggregate": {
+          "nSeeds": 30,
+          "meanLossD": 0,
+          "meanLossA": 0,
+          "meanLossDelta": 0,
+          "relativeReduction": 0,
+          "wins": 0,
+          "meanRecoveryLagD": 0,
+          "meanRecoveryLagA": 0,
+          "meanTotalServedD": 1536,
+          "meanTotalServedA": 1536,
+          "meanTotalServedF": 1536,
+          "meanSentAlertsA": 0,
+          "meanDroppedAlertsA": 0,
+          "meanAlertPeriodsA": 0,
+          "maxSentInPeriod": 0,
+          "meanLossFractionCapacityD": 0
+        }
+      },
+      {
+        "params": {
+          "L": 0,
+          "K": 1,
+          "theta": 8
+        },
+        "verdict": "CAPPED",
+        "capped": true,
+        "conditions": {
+          "positiveMeanDelta": false,
+          "relativeReductionAtLeast10Percent": false,
+          "winsAtLeast20of30": false,
+          "recoveryFaster": false
+        },
+        "aggregate": {
+          "nSeeds": 30,
+          "meanLossD": 0,
+          "meanLossA": 0,
+          "meanLossDelta": 0,
+          "relativeReduction": 0,
+          "wins": 0,
+          "meanRecoveryLagD": 0,
+          "meanRecoveryLagA": 0,
+          "meanTotalServedD": 1536,
+          "meanTotalServedA": 1536,
+          "meanTotalServedF": 1536,
+          "meanSentAlertsA": 0,
+          "meanDroppedAlertsA": 0,
+          "meanAlertPeriodsA": 0,
+          "maxSentInPeriod": 0,
+          "meanLossFractionCapacityD": 0
+        }
+      },
+      {
+        "params": {
+          "L": 0,
+          "K": 2,
+          "theta": 4
+        },
+        "verdict": "CAPPED",
+        "capped": true,
+        "conditions": {
+          "positiveMeanDelta": false,
+          "relativeReductionAtLeast10Percent": false,
+          "winsAtLeast20of30": false,
+          "recoveryFaster": false
+        },
+        "aggregate": {
+          "nSeeds": 30,
+          "meanLossD": 0,
+          "meanLossA": 0,
+          "meanLossDelta": 0,
+          "relativeReduction": 0,
+          "wins": 0,
+          "meanRecoveryLagD": 0,
+          "meanRecoveryLagA": 0,
+          "meanTotalServedD": 1536,
+          "meanTotalServedA": 1536,
+          "meanTotalServedF": 1536,
+          "meanSentAlertsA": 0,
+          "meanDroppedAlertsA": 0,
+          "meanAlertPeriodsA": 0,
+          "maxSentInPeriod": 0,
+          "meanLossFractionCapacityD": 0
+        }
+      },
+      {
+        "params": {
+          "L": 0,
+          "K": 2,
+          "theta": 6
+        },
+        "verdict": "CAPPED",
+        "capped": true,
+        "conditions": {
+          "positiveMeanDelta": false,
+          "relativeReductionAtLeast10Percent": false,
+          "winsAtLeast20of30": false,
+          "recoveryFaster": false
+        },
+        "aggregate": {
+          "nSeeds": 30,
+          "meanLossD": 0,
+          "meanLossA": 0,
+          "meanLossDelta": 0,
+          "relativeReduction": 0,
+          "wins": 0,
+          "meanRecoveryLagD": 0,
+          "meanRecoveryLagA": 0,
+          "meanTotalServedD": 1536,
+          "meanTotalServedA": 1536,
+          "meanTotalServedF": 1536,
+          "meanSentAlertsA": 0,
+          "meanDroppedAlertsA": 0,
+          "meanAlertPeriodsA": 0,
+          "maxSentInPeriod": 0,
+          "meanLossFractionCapacityD": 0
+        }
+      },
+      {
+        "params": {
+          "L": 0,
+          "K": 2,
+          "theta": 8
+        },
+        "verdict": "CAPPED",
+        "capped": true,
+        "conditions": {
+          "positiveMeanDelta": false,
+          "relativeReductionAtLeast10Percent": false,
+          "winsAtLeast20of30": false,
+          "recoveryFaster": false
+        },
+        "aggregate": {
+          "nSeeds": 30,
+          "meanLossD": 0,
+          "meanLossA": 0,
+          "meanLossDelta": 0,
+          "relativeReduction": 0,
+          "wins": 0,
+          "meanRecoveryLagD": 0,
+          "meanRecoveryLagA": 0,
+          "meanTotalServedD": 1536,
+          "meanTotalServedA": 1536,
+          "meanTotalServedF": 1536,
+          "meanSentAlertsA": 0,
+          "meanDroppedAlertsA": 0,
+          "meanAlertPeriodsA": 0,
+          "maxSentInPeriod": 0,
+          "meanLossFractionCapacityD": 0
+        }
+      },
+      {
+        "params": {
+          "L": 0,
+          "K": 4,
+          "theta": 4
+        },
+        "verdict": "CAPPED",
+        "capped": true,
+        "conditions": {
+          "positiveMeanDelta": false,
+          "relativeReductionAtLeast10Percent": false,
+          "winsAtLeast20of30": false,
+          "recoveryFaster": false
+        },
+        "aggregate": {
+          "nSeeds": 30,
+          "meanLossD": 0,
+          "meanLossA": 0,
+          "meanLossDelta": 0,
+          "relativeReduction": 0,
+          "wins": 0,
+          "meanRecoveryLagD": 0,
+          "meanRecoveryLagA": 0,
+          "meanTotalServedD": 1536,
+          "meanTotalServedA": 1536,
+          "meanTotalServedF": 1536,
+          "meanSentAlertsA": 0,
+          "meanDroppedAlertsA": 0,
+          "meanAlertPeriodsA": 0,
+          "maxSentInPeriod": 0,
+          "meanLossFractionCapacityD": 0
+        }
+      },
+      {
+        "params": {
+          "L": 0,
+          "K": 4,
+          "theta": 6
+        },
+        "verdict": "CAPPED",
+        "capped": true,
+        "conditions": {
+          "positiveMeanDelta": false,
+          "relativeReductionAtLeast10Percent": false,
+          "winsAtLeast20of30": false,
+          "recoveryFaster": false
+        },
+        "aggregate": {
+          "nSeeds": 30,
+          "meanLossD": 0,
+          "meanLossA": 0,
+          "meanLossDelta": 0,
+          "relativeReduction": 0,
+          "wins": 0,
+          "meanRecoveryLagD": 0,
+          "meanRecoveryLagA": 0,
+          "meanTotalServedD": 1536,
+          "meanTotalServedA": 1536,
+          "meanTotalServedF": 1536,
+          "meanSentAlertsA": 0,
+          "meanDroppedAlertsA": 0,
+          "meanAlertPeriodsA": 0,
+          "maxSentInPeriod": 0,
+          "meanLossFractionCapacityD": 0
+        }
+      },
+      {
+        "params": {
+          "L": 0,
+          "K": 4,
+          "theta": 8
+        },
+        "verdict": "CAPPED",
+        "capped": true,
+        "conditions": {
+          "positiveMeanDelta": false,
+          "relativeReductionAtLeast10Percent": false,
+          "winsAtLeast20of30": false,
+          "recoveryFaster": false
+        },
+        "aggregate": {
+          "nSeeds": 30,
+          "meanLossD": 0,
+          "meanLossA": 0,
+          "meanLossDelta": 0,
+          "relativeReduction": 0,
+          "wins": 0,
+          "meanRecoveryLagD": 0,
+          "meanRecoveryLagA": 0,
+          "meanTotalServedD": 1536,
+          "meanTotalServedA": 1536,
+          "meanTotalServedF": 1536,
+          "meanSentAlertsA": 0,
+          "meanDroppedAlertsA": 0,
+          "meanAlertPeriodsA": 0,
+          "maxSentInPeriod": 0,
+          "meanLossFractionCapacityD": 0
+        }
+      },
+      {
+        "params": {
+          "L": 1,
+          "K": 1,
+          "theta": 4
+        },
+        "verdict": "CAPPED",
+        "capped": true,
+        "conditions": {
+          "positiveMeanDelta": true,
+          "relativeReductionAtLeast10Percent": true,
+          "winsAtLeast20of30": true,
+          "recoveryFaster": true
+        },
+        "aggregate": {
+          "nSeeds": 30,
+          "meanLossD": 15.023981867646095,
+          "meanLossA": 3.7764224200623784,
+          "meanLossDelta": 11.247559447583717,
+          "relativeReduction": 0.7486403768767291,
+          "wins": 30,
+          "meanRecoveryLagD": 0.4166666666666667,
+          "meanRecoveryLagA": 0.125,
+          "meanTotalServedD": 1520.976018132354,
+          "meanTotalServedA": 1532.223577579938,
+          "meanTotalServedF": 1536,
+          "meanSentAlertsA": 11.566666666666666,
+          "meanDroppedAlertsA": 4.433333333333334,
+          "meanAlertPeriodsA": 11.566666666666666,
+          "maxSentInPeriod": 1,
+          "meanLossFractionCapacityD": 0.009781238195082092
+        }
+      },
+      {
+        "params": {
+          "L": 1,
+          "K": 1,
+          "theta": 6
+        },
+        "verdict": "CAPPED",
+        "capped": true,
+        "conditions": {
+          "positiveMeanDelta": true,
+          "relativeReductionAtLeast10Percent": true,
+          "winsAtLeast20of30": true,
+          "recoveryFaster": true
+        },
+        "aggregate": {
+          "nSeeds": 30,
+          "meanLossD": 15.023981867646095,
+          "meanLossA": 8.343666978102343,
+          "meanLossDelta": 6.680314889543752,
+          "relativeReduction": 0.4446434339707041,
+          "wins": 30,
+          "meanRecoveryLagD": 0.4166666666666667,
+          "meanRecoveryLagA": 0.2,
+          "meanTotalServedD": 1520.976018132354,
+          "meanTotalServedA": 1527.6563330218976,
+          "meanTotalServedF": 1536,
+          "meanSentAlertsA": 6.866666666666666,
+          "meanDroppedAlertsA": 1.1333333333333333,
+          "meanAlertPeriodsA": 6.866666666666666,
+          "maxSentInPeriod": 1,
+          "meanLossFractionCapacityD": 0.009781238195082092
+        }
+      },
+      {
+        "params": {
+          "L": 1,
+          "K": 1,
+          "theta": 8
+        },
+        "verdict": "CAPPED",
+        "capped": true,
+        "conditions": {
+          "positiveMeanDelta": false,
+          "relativeReductionAtLeast10Percent": false,
+          "winsAtLeast20of30": false,
+          "recoveryFaster": false
+        },
+        "aggregate": {
+          "nSeeds": 30,
+          "meanLossD": 15.023981867646095,
+          "meanLossA": 15.023981867646095,
+          "meanLossDelta": 0,
+          "relativeReduction": 0,
+          "wins": 0,
+          "meanRecoveryLagD": 0.4166666666666667,
+          "meanRecoveryLagA": 0.4166666666666667,
+          "meanTotalServedD": 1520.976018132354,
+          "meanTotalServedA": 1520.976018132354,
+          "meanTotalServedF": 1536,
+          "meanSentAlertsA": 0,
+          "meanDroppedAlertsA": 0,
+          "meanAlertPeriodsA": 0,
+          "maxSentInPeriod": 0,
+          "meanLossFractionCapacityD": 0.009781238195082092
+        }
+      },
+      {
+        "params": {
+          "L": 1,
+          "K": 2,
+          "theta": 4
+        },
+        "verdict": "CAPPED",
+        "capped": true,
+        "conditions": {
+          "positiveMeanDelta": true,
+          "relativeReductionAtLeast10Percent": true,
+          "winsAtLeast20of30": true,
+          "recoveryFaster": true
+        },
+        "aggregate": {
+          "nSeeds": 30,
+          "meanLossD": 15.023981867646095,
+          "meanLossA": 0.9799282534900992,
+          "meanLossDelta": 14.044053614155995,
+          "relativeReduction": 0.9347757297550818,
+          "wins": 30,
+          "meanRecoveryLagD": 0.4166666666666667,
+          "meanRecoveryLagA": 0.075,
+          "meanTotalServedD": 1520.976018132354,
+          "meanTotalServedA": 1535.0200717465098,
+          "meanTotalServedF": 1536,
+          "meanSentAlertsA": 15.066666666666666,
+          "meanDroppedAlertsA": 0.9333333333333333,
+          "meanAlertPeriodsA": 11.566666666666666,
+          "maxSentInPeriod": 2,
+          "meanLossFractionCapacityD": 0.009781238195082092
+        }
+      },
+      {
+        "params": {
+          "L": 1,
+          "K": 2,
+          "theta": 6
+        },
+        "verdict": "CAPPED",
+        "capped": true,
+        "conditions": {
+          "positiveMeanDelta": true,
+          "relativeReductionAtLeast10Percent": true,
+          "winsAtLeast20of30": true,
+          "recoveryFaster": true
+        },
+        "aggregate": {
+          "nSeeds": 30,
+          "meanLossD": 15.023981867646095,
+          "meanLossA": 7.615630475696784,
+          "meanLossDelta": 7.408351391949312,
+          "relativeReduction": 0.4931017261078488,
+          "wins": 30,
+          "meanRecoveryLagD": 0.4166666666666667,
+          "meanRecoveryLagA": 0.18333333333333332,
+          "meanTotalServedD": 1520.976018132354,
+          "meanTotalServedA": 1528.3843695243036,
+          "meanTotalServedF": 1536,
+          "meanSentAlertsA": 7.9,
+          "meanDroppedAlertsA": 0.1,
+          "meanAlertPeriodsA": 6.866666666666666,
+          "maxSentInPeriod": 2,
+          "meanLossFractionCapacityD": 0.009781238195082092
+        }
+      },
+      {
+        "params": {
+          "L": 1,
+          "K": 2,
+          "theta": 8
+        },
+        "verdict": "CAPPED",
+        "capped": true,
+        "conditions": {
+          "positiveMeanDelta": false,
+          "relativeReductionAtLeast10Percent": false,
+          "winsAtLeast20of30": false,
+          "recoveryFaster": false
+        },
+        "aggregate": {
+          "nSeeds": 30,
+          "meanLossD": 15.023981867646095,
+          "meanLossA": 15.023981867646095,
+          "meanLossDelta": 0,
+          "relativeReduction": 0,
+          "wins": 0,
+          "meanRecoveryLagD": 0.4166666666666667,
+          "meanRecoveryLagA": 0.4166666666666667,
+          "meanTotalServedD": 1520.976018132354,
+          "meanTotalServedA": 1520.976018132354,
+          "meanTotalServedF": 1536,
+          "meanSentAlertsA": 0,
+          "meanDroppedAlertsA": 0,
+          "meanAlertPeriodsA": 0,
+          "maxSentInPeriod": 0,
+          "meanLossFractionCapacityD": 0.009781238195082092
+        }
+      },
+      {
+        "params": {
+          "L": 1,
+          "K": 4,
+          "theta": 4
+        },
+        "verdict": "CAPPED",
+        "capped": true,
+        "conditions": {
+          "positiveMeanDelta": true,
+          "relativeReductionAtLeast10Percent": true,
+          "winsAtLeast20of30": true,
+          "recoveryFaster": true
+        },
+        "aggregate": {
+          "nSeeds": 30,
+          "meanLossD": 15.023981867646095,
+          "meanLossA": 0,
+          "meanLossDelta": 15.023981867646095,
+          "relativeReduction": 1,
+          "wins": 30,
+          "meanRecoveryLagD": 0.4166666666666667,
+          "meanRecoveryLagA": 0,
+          "meanTotalServedD": 1520.976018132354,
+          "meanTotalServedA": 1536,
+          "meanTotalServedF": 1536,
+          "meanSentAlertsA": 16,
+          "meanDroppedAlertsA": 0,
+          "meanAlertPeriodsA": 11.566666666666666,
+          "maxSentInPeriod": 4,
+          "meanLossFractionCapacityD": 0.009781238195082092
+        }
+      },
+      {
+        "params": {
+          "L": 1,
+          "K": 4,
+          "theta": 6
+        },
+        "verdict": "CAPPED",
+        "capped": true,
+        "conditions": {
+          "positiveMeanDelta": true,
+          "relativeReductionAtLeast10Percent": true,
+          "winsAtLeast20of30": true,
+          "recoveryFaster": true
+        },
+        "aggregate": {
+          "nSeeds": 30,
+          "meanLossD": 15.023981867646095,
+          "meanLossA": 7.511189590116676,
+          "meanLossDelta": 7.512792277529418,
+          "relativeReduction": 0.5000533376380131,
+          "wins": 30,
+          "meanRecoveryLagD": 0.4166666666666667,
+          "meanRecoveryLagA": 0.175,
+          "meanTotalServedD": 1520.976018132354,
+          "meanTotalServedA": 1528.4888104098834,
+          "meanTotalServedF": 1536,
+          "meanSentAlertsA": 8,
+          "meanDroppedAlertsA": 0,
+          "meanAlertPeriodsA": 6.866666666666666,
+          "maxSentInPeriod": 3,
+          "meanLossFractionCapacityD": 0.009781238195082092
+        }
+      },
+      {
+        "params": {
+          "L": 1,
+          "K": 4,
+          "theta": 8
+        },
+        "verdict": "CAPPED",
+        "capped": true,
+        "conditions": {
+          "positiveMeanDelta": false,
+          "relativeReductionAtLeast10Percent": false,
+          "winsAtLeast20of30": false,
+          "recoveryFaster": false
+        },
+        "aggregate": {
+          "nSeeds": 30,
+          "meanLossD": 15.023981867646095,
+          "meanLossA": 15.023981867646095,
+          "meanLossDelta": 0,
+          "relativeReduction": 0,
+          "wins": 0,
+          "meanRecoveryLagD": 0.4166666666666667,
+          "meanRecoveryLagA": 0.4166666666666667,
+          "meanTotalServedD": 1520.976018132354,
+          "meanTotalServedA": 1520.976018132354,
+          "meanTotalServedF": 1536,
+          "meanSentAlertsA": 0,
+          "meanDroppedAlertsA": 0,
+          "meanAlertPeriodsA": 0,
+          "maxSentInPeriod": 0,
+          "meanLossFractionCapacityD": 0.009781238195082092
+        }
+      },
+      {
+        "params": {
+          "L": 2,
+          "K": 1,
+          "theta": 4
+        },
+        "verdict": "GO-CELL",
+        "capped": false,
+        "conditions": {
+          "positiveMeanDelta": true,
+          "relativeReductionAtLeast10Percent": true,
+          "winsAtLeast20of30": true,
+          "recoveryFaster": true
+        },
+        "aggregate": {
+          "nSeeds": 30,
+          "meanLossD": 30.137332264994196,
+          "meanLossA": 13.12542436581225,
+          "meanLossDelta": 17.011907899181946,
+          "relativeReduction": 0.5644795547793726,
+          "wins": 30,
+          "meanRecoveryLagD": 1.4833333333333334,
+          "meanRecoveryLagA": 0.5416666666666666,
+          "meanTotalServedD": 1505.862667735006,
+          "meanTotalServedA": 1522.8745756341882,
+          "meanTotalServedF": 1536,
+          "meanSentAlertsA": 16.733333333333334,
+          "meanDroppedAlertsA": 15.033333333333333,
+          "meanAlertPeriodsA": 16.733333333333334,
+          "maxSentInPeriod": 1,
+          "meanLossFractionCapacityD": 0.01962065902668893
+        }
+      },
+      {
+        "params": {
+          "L": 2,
+          "K": 1,
+          "theta": 6
+        },
+        "verdict": "GO-CELL",
+        "capped": false,
+        "conditions": {
+          "positiveMeanDelta": true,
+          "relativeReductionAtLeast10Percent": true,
+          "winsAtLeast20of30": true,
+          "recoveryFaster": true
+        },
+        "aggregate": {
+          "nSeeds": 30,
+          "meanLossD": 30.137332264994196,
+          "meanLossA": 18.372350849234962,
+          "meanLossDelta": 11.764981415759234,
+          "relativeReduction": 0.3903789928156569,
+          "wins": 30,
+          "meanRecoveryLagD": 1.4833333333333334,
+          "meanRecoveryLagA": 0.7583333333333333,
+          "meanTotalServedD": 1505.862667735006,
+          "meanTotalServedA": 1517.6276491507647,
+          "meanTotalServedF": 1536,
+          "meanSentAlertsA": 11.7,
+          "meanDroppedAlertsA": 4.133333333333334,
+          "meanAlertPeriodsA": 11.7,
+          "maxSentInPeriod": 1,
+          "meanLossFractionCapacityD": 0.01962065902668893
+        }
+      },
+      {
+        "params": {
+          "L": 2,
+          "K": 1,
+          "theta": 8
+        },
+        "verdict": "NO-ADVANTAGE",
+        "capped": false,
+        "conditions": {
+          "positiveMeanDelta": false,
+          "relativeReductionAtLeast10Percent": false,
+          "winsAtLeast20of30": false,
+          "recoveryFaster": false
+        },
+        "aggregate": {
+          "nSeeds": 30,
+          "meanLossD": 30.137332264994196,
+          "meanLossA": 30.137332264994196,
+          "meanLossDelta": 0,
+          "relativeReduction": 0,
+          "wins": 0,
+          "meanRecoveryLagD": 1.4833333333333334,
+          "meanRecoveryLagA": 1.4833333333333334,
+          "meanTotalServedD": 1505.862667735006,
+          "meanTotalServedA": 1505.862667735006,
+          "meanTotalServedF": 1536,
+          "meanSentAlertsA": 0,
+          "meanDroppedAlertsA": 0,
+          "meanAlertPeriodsA": 0,
+          "maxSentInPeriod": 0,
+          "meanLossFractionCapacityD": 0.01962065902668893
+        }
+      },
+      {
+        "params": {
+          "L": 2,
+          "K": 2,
+          "theta": 4
+        },
+        "verdict": "GO-CELL",
+        "capped": false,
+        "conditions": {
+          "positiveMeanDelta": true,
+          "relativeReductionAtLeast10Percent": true,
+          "winsAtLeast20of30": true,
+          "recoveryFaster": true
+        },
+        "aggregate": {
+          "nSeeds": 30,
+          "meanLossD": 30.137332264994196,
+          "meanLossA": 4.5875630367201214,
+          "meanLossDelta": 25.549769228274076,
+          "relativeReduction": 0.8477780648803884,
+          "wins": 30,
+          "meanRecoveryLagD": 1.4833333333333334,
+          "meanRecoveryLagA": 0.2833333333333333,
+          "meanTotalServedD": 1505.862667735006,
+          "meanTotalServedA": 1531.41243696328,
+          "meanTotalServedF": 1536,
+          "meanSentAlertsA": 26.366666666666667,
+          "meanDroppedAlertsA": 5.4,
+          "meanAlertPeriodsA": 16.733333333333334,
+          "maxSentInPeriod": 2,
+          "meanLossFractionCapacityD": 0.01962065902668893
+        }
+      },
+      {
+        "params": {
+          "L": 2,
+          "K": 2,
+          "theta": 6
+        },
+        "verdict": "GO-CELL",
+        "capped": false,
+        "conditions": {
+          "positiveMeanDelta": true,
+          "relativeReductionAtLeast10Percent": true,
+          "winsAtLeast20of30": true,
+          "recoveryFaster": true
+        },
+        "aggregate": {
+          "nSeeds": 30,
+          "meanLossD": 30.137332264994196,
+          "meanLossA": 15.391279483577865,
+          "meanLossDelta": 14.746052781416331,
+          "relativeReduction": 0.48929522532903497,
+          "wins": 30,
+          "meanRecoveryLagD": 1.4833333333333334,
+          "meanRecoveryLagA": 0.6666666666666666,
+          "meanTotalServedD": 1505.862667735006,
+          "meanTotalServedA": 1520.6087205164224,
+          "meanTotalServedF": 1536,
+          "meanSentAlertsA": 15.033333333333333,
+          "meanDroppedAlertsA": 0.8,
+          "meanAlertPeriodsA": 11.7,
+          "maxSentInPeriod": 2,
+          "meanLossFractionCapacityD": 0.01962065902668893
+        }
+      },
+      {
+        "params": {
+          "L": 2,
+          "K": 2,
+          "theta": 8
+        },
+        "verdict": "NO-ADVANTAGE",
+        "capped": false,
+        "conditions": {
+          "positiveMeanDelta": false,
+          "relativeReductionAtLeast10Percent": false,
+          "winsAtLeast20of30": false,
+          "recoveryFaster": false
+        },
+        "aggregate": {
+          "nSeeds": 30,
+          "meanLossD": 30.137332264994196,
+          "meanLossA": 30.137332264994196,
+          "meanLossDelta": 0,
+          "relativeReduction": 0,
+          "wins": 0,
+          "meanRecoveryLagD": 1.4833333333333334,
+          "meanRecoveryLagA": 1.4833333333333334,
+          "meanTotalServedD": 1505.862667735006,
+          "meanTotalServedA": 1505.862667735006,
+          "meanTotalServedF": 1536,
+          "meanSentAlertsA": 0,
+          "meanDroppedAlertsA": 0,
+          "meanAlertPeriodsA": 0,
+          "maxSentInPeriod": 0,
+          "meanLossFractionCapacityD": 0.01962065902668893
+        }
+      },
+      {
+        "params": {
+          "L": 2,
+          "K": 4,
+          "theta": 4
+        },
+        "verdict": "GO-CELL",
+        "capped": false,
+        "conditions": {
+          "positiveMeanDelta": true,
+          "relativeReductionAtLeast10Percent": true,
+          "winsAtLeast20of30": true,
+          "recoveryFaster": true
+        },
+        "aggregate": {
+          "nSeeds": 30,
+          "meanLossD": 30.137332264994196,
+          "meanLossA": 0.23383516801110696,
+          "meanLossDelta": 29.903497096983088,
+          "relativeReduction": 0.9922410130413992,
+          "wins": 30,
+          "meanRecoveryLagD": 1.4833333333333334,
+          "meanRecoveryLagA": 0.03333333333333333,
+          "meanTotalServedD": 1505.862667735006,
+          "meanTotalServedA": 1535.7661648319888,
+          "meanTotalServedF": 1536,
+          "meanSentAlertsA": 31.466666666666665,
+          "meanDroppedAlertsA": 0.3,
+          "meanAlertPeriodsA": 16.733333333333334,
+          "maxSentInPeriod": 4,
+          "meanLossFractionCapacityD": 0.01962065902668893
+        }
+      },
+      {
+        "params": {
+          "L": 2,
+          "K": 4,
+          "theta": 6
+        },
+        "verdict": "GO-CELL",
+        "capped": false,
+        "conditions": {
+          "positiveMeanDelta": true,
+          "relativeReductionAtLeast10Percent": true,
+          "winsAtLeast20of30": true,
+          "recoveryFaster": true
+        },
+        "aggregate": {
+          "nSeeds": 30,
+          "meanLossD": 30.137332264994196,
+          "meanLossA": 14.783345687913258,
+          "meanLossDelta": 15.353986577080939,
+          "relativeReduction": 0.5094673424334659,
+          "wins": 30,
+          "meanRecoveryLagD": 1.4833333333333334,
+          "meanRecoveryLagA": 0.65,
+          "meanTotalServedD": 1505.862667735006,
+          "meanTotalServedA": 1521.216654312087,
+          "meanTotalServedF": 1536,
+          "meanSentAlertsA": 15.833333333333334,
+          "meanDroppedAlertsA": 0,
+          "meanAlertPeriodsA": 11.7,
+          "maxSentInPeriod": 4,
+          "meanLossFractionCapacityD": 0.01962065902668893
+        }
+      },
+      {
+        "params": {
+          "L": 2,
+          "K": 4,
+          "theta": 8
+        },
+        "verdict": "NO-ADVANTAGE",
+        "capped": false,
+        "conditions": {
+          "positiveMeanDelta": false,
+          "relativeReductionAtLeast10Percent": false,
+          "winsAtLeast20of30": false,
+          "recoveryFaster": false
+        },
+        "aggregate": {
+          "nSeeds": 30,
+          "meanLossD": 30.137332264994196,
+          "meanLossA": 30.137332264994196,
+          "meanLossDelta": 0,
+          "relativeReduction": 0,
+          "wins": 0,
+          "meanRecoveryLagD": 1.4833333333333334,
+          "meanRecoveryLagA": 1.4833333333333334,
+          "meanTotalServedD": 1505.862667735006,
+          "meanTotalServedA": 1505.862667735006,
+          "meanTotalServedF": 1536,
+          "meanSentAlertsA": 0,
+          "meanDroppedAlertsA": 0,
+          "meanAlertPeriodsA": 0,
+          "maxSentInPeriod": 0,
+          "meanLossFractionCapacityD": 0.01962065902668893
+        }
+      },
+      {
+        "params": {
+          "L": 3,
+          "K": 1,
+          "theta": 4
+        },
+        "verdict": "GO-CELL",
+        "capped": false,
+        "conditions": {
+          "positiveMeanDelta": true,
+          "relativeReductionAtLeast10Percent": true,
+          "winsAtLeast20of30": true,
+          "recoveryFaster": true
+        },
+        "aggregate": {
+          "nSeeds": 30,
+          "meanLossD": 44.856384838474206,
+          "meanLossA": 25.18310288883344,
+          "meanLossDelta": 19.673281949640764,
+          "relativeReduction": 0.4385837606058392,
+          "wins": 30,
+          "meanRecoveryLagD": 2.925,
+          "meanRecoveryLagA": 1.4333333333333333,
+          "meanTotalServedD": 1491.143615161526,
+          "meanTotalServedA": 1510.8168971111666,
+          "meanTotalServedF": 1536,
+          "meanSentAlertsA": 18.8,
+          "meanDroppedAlertsA": 28.466666666666665,
+          "meanAlertPeriodsA": 18.8,
+          "maxSentInPeriod": 1,
+          "meanLossFractionCapacityD": 0.029203375545881646
+        }
+      },
+      {
+        "params": {
+          "L": 3,
+          "K": 1,
+          "theta": 6
+        },
+        "verdict": "GO-CELL",
+        "capped": false,
+        "conditions": {
+          "positiveMeanDelta": true,
+          "relativeReductionAtLeast10Percent": true,
+          "winsAtLeast20of30": true,
+          "recoveryFaster": true
+        },
+        "aggregate": {
+          "nSeeds": 30,
+          "meanLossD": 44.856384838474206,
+          "meanLossA": 29.732693532108307,
+          "meanLossDelta": 15.123691306365897,
+          "relativeReduction": 0.3371580514307076,
+          "wins": 30,
+          "meanRecoveryLagD": 2.925,
+          "meanRecoveryLagA": 1.6583333333333334,
+          "meanTotalServedD": 1491.143615161526,
+          "meanTotalServedA": 1506.2673064678918,
+          "meanTotalServedF": 1536,
+          "meanSentAlertsA": 14.733333333333333,
+          "meanDroppedAlertsA": 8.7,
+          "meanAlertPeriodsA": 14.733333333333333,
+          "maxSentInPeriod": 1,
+          "meanLossFractionCapacityD": 0.029203375545881646
+        }
+      },
+      {
+        "params": {
+          "L": 3,
+          "K": 1,
+          "theta": 8
+        },
+        "verdict": "NO-ADVANTAGE",
+        "capped": false,
+        "conditions": {
+          "positiveMeanDelta": false,
+          "relativeReductionAtLeast10Percent": false,
+          "winsAtLeast20of30": false,
+          "recoveryFaster": false
+        },
+        "aggregate": {
+          "nSeeds": 30,
+          "meanLossD": 44.856384838474206,
+          "meanLossA": 44.856384838474206,
+          "meanLossDelta": 0,
+          "relativeReduction": 0,
+          "wins": 0,
+          "meanRecoveryLagD": 2.925,
+          "meanRecoveryLagA": 2.925,
+          "meanTotalServedD": 1491.143615161526,
+          "meanTotalServedA": 1491.143615161526,
+          "meanTotalServedF": 1536,
+          "meanSentAlertsA": 0,
+          "meanDroppedAlertsA": 0,
+          "meanAlertPeriodsA": 0,
+          "maxSentInPeriod": 0,
+          "meanLossFractionCapacityD": 0.029203375545881646
+        }
+      },
+      {
+        "params": {
+          "L": 3,
+          "K": 2,
+          "theta": 4
+        },
+        "verdict": "GO-CELL",
+        "capped": false,
+        "conditions": {
+          "positiveMeanDelta": true,
+          "relativeReductionAtLeast10Percent": true,
+          "winsAtLeast20of30": true,
+          "recoveryFaster": true
+        },
+        "aggregate": {
+          "nSeeds": 30,
+          "meanLossD": 44.856384838474206,
+          "meanLossA": 11.490374575781205,
+          "meanLossDelta": 33.366010262692996,
+          "relativeReduction": 0.7438408240620032,
+          "wins": 30,
+          "meanRecoveryLagD": 2.925,
+          "meanRecoveryLagA": 0.85,
+          "meanTotalServedD": 1491.143615161526,
+          "meanTotalServedA": 1524.5096254242187,
+          "meanTotalServedF": 1536,
+          "meanSentAlertsA": 33.4,
+          "meanDroppedAlertsA": 13.866666666666667,
+          "meanAlertPeriodsA": 18.8,
+          "maxSentInPeriod": 2,
+          "meanLossFractionCapacityD": 0.029203375545881646
+        }
+      },
+      {
+        "params": {
+          "L": 3,
+          "K": 2,
+          "theta": 6
+        },
+        "verdict": "GO-CELL",
+        "capped": false,
+        "conditions": {
+          "positiveMeanDelta": true,
+          "relativeReductionAtLeast10Percent": true,
+          "winsAtLeast20of30": true,
+          "recoveryFaster": true
+        },
+        "aggregate": {
+          "nSeeds": 30,
+          "meanLossD": 44.856384838474206,
+          "meanLossA": 23.64895961214156,
+          "meanLossDelta": 21.207425226332642,
+          "relativeReduction": 0.472784984851089,
+          "wins": 30,
+          "meanRecoveryLagD": 2.925,
+          "meanRecoveryLagA": 1.3833333333333333,
+          "meanTotalServedD": 1491.143615161526,
+          "meanTotalServedA": 1512.3510403878581,
+          "meanTotalServedF": 1536,
+          "meanSentAlertsA": 21.266666666666666,
+          "meanDroppedAlertsA": 2.1666666666666665,
+          "meanAlertPeriodsA": 14.733333333333333,
+          "maxSentInPeriod": 2,
+          "meanLossFractionCapacityD": 0.029203375545881646
+        }
+      },
+      {
+        "params": {
+          "L": 3,
+          "K": 2,
+          "theta": 8
+        },
+        "verdict": "NO-ADVANTAGE",
+        "capped": false,
+        "conditions": {
+          "positiveMeanDelta": false,
+          "relativeReductionAtLeast10Percent": false,
+          "winsAtLeast20of30": false,
+          "recoveryFaster": false
+        },
+        "aggregate": {
+          "nSeeds": 30,
+          "meanLossD": 44.856384838474206,
+          "meanLossA": 44.856384838474206,
+          "meanLossDelta": 0,
+          "relativeReduction": 0,
+          "wins": 0,
+          "meanRecoveryLagD": 2.925,
+          "meanRecoveryLagA": 2.925,
+          "meanTotalServedD": 1491.143615161526,
+          "meanTotalServedA": 1491.143615161526,
+          "meanTotalServedF": 1536,
+          "meanSentAlertsA": 0,
+          "meanDroppedAlertsA": 0,
+          "meanAlertPeriodsA": 0,
+          "maxSentInPeriod": 0,
+          "meanLossFractionCapacityD": 0.029203375545881646
+        }
+      },
+      {
+        "params": {
+          "L": 3,
+          "K": 4,
+          "theta": 4
+        },
+        "verdict": "GO-CELL",
+        "capped": false,
+        "conditions": {
+          "positiveMeanDelta": true,
+          "relativeReductionAtLeast10Percent": true,
+          "winsAtLeast20of30": true,
+          "recoveryFaster": true
+        },
+        "aggregate": {
+          "nSeeds": 30,
+          "meanLossD": 44.856384838474206,
+          "meanLossA": 1.0872504537700933,
+          "meanLossDelta": 43.76913438470411,
+          "relativeReduction": 0.9757615229652314,
+          "wins": 30,
+          "meanRecoveryLagD": 2.925,
+          "meanRecoveryLagA": 0.11666666666666667,
+          "meanTotalServedD": 1491.143615161526,
+          "meanTotalServedA": 1534.9127495462299,
+          "meanTotalServedF": 1536,
+          "meanSentAlertsA": 45.766666666666666,
+          "meanDroppedAlertsA": 1.5,
+          "meanAlertPeriodsA": 18.8,
+          "maxSentInPeriod": 4,
+          "meanLossFractionCapacityD": 0.029203375545881646
+        }
+      },
+      {
+        "params": {
+          "L": 3,
+          "K": 4,
+          "theta": 6
+        },
+        "verdict": "GO-CELL",
+        "capped": false,
+        "conditions": {
+          "positiveMeanDelta": true,
+          "relativeReductionAtLeast10Percent": true,
+          "winsAtLeast20of30": true,
+          "recoveryFaster": true
+        },
+        "aggregate": {
+          "nSeeds": 30,
+          "meanLossD": 44.856384838474206,
+          "meanLossA": 21.966872420370905,
+          "meanLossDelta": 22.8895124181033,
+          "relativeReduction": 0.5102843775869899,
+          "wins": 30,
+          "meanRecoveryLagD": 2.925,
+          "meanRecoveryLagA": 1.3,
+          "meanTotalServedD": 1491.143615161526,
+          "meanTotalServedA": 1514.033127579629,
+          "meanTotalServedF": 1536,
+          "meanSentAlertsA": 23.433333333333334,
+          "meanDroppedAlertsA": 0,
+          "meanAlertPeriodsA": 14.733333333333333,
+          "maxSentInPeriod": 4,
+          "meanLossFractionCapacityD": 0.029203375545881646
+        }
+      },
+      {
+        "params": {
+          "L": 3,
+          "K": 4,
+          "theta": 8
+        },
+        "verdict": "NO-ADVANTAGE",
+        "capped": false,
+        "conditions": {
+          "positiveMeanDelta": false,
+          "relativeReductionAtLeast10Percent": false,
+          "winsAtLeast20of30": false,
+          "recoveryFaster": false
+        },
+        "aggregate": {
+          "nSeeds": 30,
+          "meanLossD": 44.856384838474206,
+          "meanLossA": 44.856384838474206,
+          "meanLossDelta": 0,
+          "relativeReduction": 0,
+          "wins": 0,
+          "meanRecoveryLagD": 2.925,
+          "meanRecoveryLagA": 2.925,
+          "meanTotalServedD": 1491.143615161526,
+          "meanTotalServedA": 1491.143615161526,
+          "meanTotalServedF": 1536,
+          "meanSentAlertsA": 0,
+          "meanDroppedAlertsA": 0,
+          "meanAlertPeriodsA": 0,
+          "maxSentInPeriod": 0,
+          "meanLossFractionCapacityD": 0.029203375545881646
+        }
+      }
+    ]
+  },
+  "counts": {
+    "CAPPED": 18,
+    "GO": 12,
+    "NO_ADVANTAGE": 6
+  },
+  "hypotheses": {
+    "h1_all_L0_capped_nine": true,
+    "h2_theta8_no_go_no_alerts_A_equals_D": true,
+    "h3_main_theta4or6_at_least8of12_GO": true,
+    "h4_main_theta8_all_non_GO": true,
+    "default_L2K2theta4_GO": true
+  },
+  "verdict": "GRID03-COMPLETE"
+}

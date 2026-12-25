@@ -159,6 +159,17 @@ for (const name of [
   'results-control-loop-02.json', 'unit-test-control-loop-02.log',
 ]) putFile('c06b-control-loop-02/' + name, join(workspace, 'research-blackboard', 'c06b', name));
 putFile('c06b-control-loop-02/RESULT.md', join(workspace, 'research-blackboard', 'C06B-CONTROL-LOOP-02-RESULT.md'));
+for (const name of ['README.md', 'HERITAGE-EXEC-01-CHARTER.md']) {
+  putFile('heritage-exec/' + name, join(workspace, 'research-heritage-exec', name));
+}
+for (const name of [
+  'CALG01-PREREG.md', 'CALG01-RESULT.md', 'CALG02-GRID-PREREG.md', 'CALG02-GRID-RESULT.md',
+  'CALG03-GRID-PREREG.md', 'CALG03-GRID-RESULT.md',
+  'sim.mjs', 'sim.test.mjs', 'run-pilot.mjs', 'run-grid.mjs', 'run-grid-03.mjs',
+  'replica-calg01.mjs', 'make-visual-report.py',
+  'results.json', 'results-grid.json', 'results-grid-03.json', 'replica-calg01-check.json',
+  'test-output.txt', 'execution-check.txt',
+]) putFile('heritage-exec/calg01/' + name, join(workspace, 'research-heritage-exec', 'calg01', name));
 // Optional small evidence directory.
 const evidenceDir = join(root, 'evidence');
 if (existsSync(evidenceDir)) {

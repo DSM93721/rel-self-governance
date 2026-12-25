@@ -1,6 +1,6 @@
 {
   "schema": "rel.publish-manifest/v1",
-  "generated_at": "2026-12-25T11:21:43.166Z",
+  "generated_at": "2026-12-25T11:42:09.372Z",
   "repository": "DSM93721/rel-self-governance",
   "files": [
     {
@@ -235,8 +235,8 @@
     },
     {
       "path": "brief.json",
-      "bytes": 3587,
-      "sha256": "8410e3bb070dbf6455c87d1149e297ae81d001c61bc504ca5106094361eaccb4"
+      "bytes": 3599,
+      "sha256": "590f60b2a51e6e1b3105a63235ca9b512452b060e57c92c33490f35b5c20393f"
     },
     {
       "path": "C02A-VARIETY-LATTICE.md",
@@ -839,14 +839,119 @@
       "sha256": "da25cc457d2d5b64ee5f6b7d0ce01ee20a2ecf2dd8e67df4557b9da5137976ac"
     },
     {
+      "path": "heritage-exec/calg01/CALG01-PREREG.md",
+      "bytes": 5307,
+      "sha256": "dc17790ea4c14280c3a5aa64f42a0911175e511a5581a1faa070ff0f1ac75b4d"
+    },
+    {
+      "path": "heritage-exec/calg01/CALG01-RESULT.md",
+      "bytes": 4723,
+      "sha256": "46c6bcee5a7eb73844842f6c4b811eacbe072f5e58492f482eab04f629a46c4e"
+    },
+    {
+      "path": "heritage-exec/calg01/CALG02-GRID-PREREG.md",
+      "bytes": 3693,
+      "sha256": "2369a3e147c960297ab978c847d276d31ab3fd90dc04420525bd0044287359c1"
+    },
+    {
+      "path": "heritage-exec/calg01/CALG02-GRID-RESULT.md",
+      "bytes": 3489,
+      "sha256": "3e1a29ae08933b4a5a867a8ebebc65b84233f5b1b8269ce6ff0fbfc51baa6194"
+    },
+    {
+      "path": "heritage-exec/calg01/CALG03-GRID-PREREG.md",
+      "bytes": 1802,
+      "sha256": "d21f6bbbc005409239cdbdd30a0f0ff8447162b78f08a94cf05b746cd4d75a7c"
+    },
+    {
+      "path": "heritage-exec/calg01/CALG03-GRID-RESULT.md",
+      "bytes": 3327,
+      "sha256": "2a49358e1b0c0a205843e048e3cd46d0f94bb1f0f977978342b63a9855775938"
+    },
+    {
+      "path": "heritage-exec/calg01/execution-check.txt",
+      "bytes": 1340,
+      "sha256": "0dfcc3d86976db97957df90f60ffca4f19b422d326d176ab53030f539fba2fbf"
+    },
+    {
+      "path": "heritage-exec/calg01/make-visual-report.py",
+      "bytes": 7256,
+      "sha256": "56856cc1aa185382a3325b6d6f16ec3088c4d151c0986c3d757db4667e1e0d8a"
+    },
+    {
+      "path": "heritage-exec/calg01/replica-calg01-check.json",
+      "bytes": 848,
+      "sha256": "c7197e9f82a1d8e8ee528dffc33d8efc56ed26cd415574f4519fca11d429e5d1"
+    },
+    {
+      "path": "heritage-exec/calg01/replica-calg01.mjs",
+      "bytes": 6753,
+      "sha256": "6eac347f2beef6d0328ca993a286e7a92848a29d9ff798b7b2e375befb3d7e8e"
+    },
+    {
+      "path": "heritage-exec/calg01/results-grid-03.json",
+      "bytes": 37140,
+      "sha256": "45683db98d8fc5c26c0eb57abf08b7db52f01f7accc02d004e31f7a1dc7e4d52"
+    },
+    {
+      "path": "heritage-exec/calg01/results-grid.json",
+      "bytes": 37225,
+      "sha256": "b0a653a56695745f322baaed7bc7c2be17ef041d2ebb026dbc1eb53ac60f5396"
+    },
+    {
+      "path": "heritage-exec/calg01/results.json",
+      "bytes": 2947065,
+      "sha256": "3e00ed51f13507d2f5ae2d0ac4937a6932694c69c6f63cf3feb94a371a97ddbc"
+    },
+    {
+      "path": "heritage-exec/calg01/run-grid-03.mjs",
+      "bytes": 4748,
+      "sha256": "57c8d6b58df55e6737236c9bd5941407bdd8781913e9445ad4944c28b9ca97db"
+    },
+    {
+      "path": "heritage-exec/calg01/run-grid.mjs",
+      "bytes": 4602,
+      "sha256": "5726f42d42e7f9d06735893fca8d14a36cff6675429c818fa6b56b2cc5d7e2ba"
+    },
+    {
+      "path": "heritage-exec/calg01/run-pilot.mjs",
+      "bytes": 629,
+      "sha256": "19610814f9cc6c357d31f96ea10df66dc047535460e24eb9044625e72ef10c09"
+    },
+    {
+      "path": "heritage-exec/calg01/sim.mjs",
+      "bytes": 6947,
+      "sha256": "a06646cb5ac8911c7ce4b3c847f62bf253119d92693606415cdd206a7858700e"
+    },
+    {
+      "path": "heritage-exec/calg01/sim.test.mjs",
+      "bytes": 4268,
+      "sha256": "5ae296777c2261388fc18afde350b2439a3fc9acaa2b6956916427048e3379db"
+    },
+    {
+      "path": "heritage-exec/calg01/test-output.txt",
+      "bytes": 1504,
+      "sha256": "c416efe5817edbc5e6a131c42e98ecfc97aba299236b28530a3b6626665ce3be"
+    },
+    {
+      "path": "heritage-exec/HERITAGE-EXEC-01-CHARTER.md",
+      "bytes": 4891,
+      "sha256": "5916daf4569437d13a291441808e50bc79115ed3060650c9947326ade577cf14"
+    },
+    {
+      "path": "heritage-exec/README.md",
+      "bytes": 3454,
+      "sha256": "bf03e808352dcf341403656cf9475cb400a81f0d9a7ee13f32c57fd5fc5cb391"
+    },
+    {
       "path": "index.html",
-      "bytes": 40232,
-      "sha256": "0fd8c07f919a687cdab44d62610efec362e651d53d2ae4c8e0ddcb1b3bf9e783"
+      "bytes": 41259,
+      "sha256": "efc8f82f63d64f1f7f2a9c44ed987766d091aa0fb08bb409eac6b97c100c712f"
     },
     {
       "path": "LAB.md",
-      "bytes": 81812,
-      "sha256": "7f7cf1dd0abe20f0e2970f50797af0ce684fcb37ea392fcbdb75db41c9e51bd7"
+      "bytes": 92000,
+      "sha256": "46931e71acb7a3ee54556b0717acf3136fdb206049fea409833d5769c8f528ea"
     },
     {
       "path": "MIRROR-PROTOCOL.md",
@@ -1345,8 +1450,8 @@
     },
     {
       "path": "README.md",
-      "bytes": 1320,
-      "sha256": "706bba9482e5439069c4aaa3afe8dade91cb2b7d89ba5bfa924d613d2180e7cf"
+      "bytes": 1333,
+      "sha256": "a0753289d6b9935310e0f773a1aa11a2d533245f526a1628f961f9212d0af5a6"
     },
     {
       "path": "REL-SYNTHESIS.md",
@@ -1360,13 +1465,13 @@
     },
     {
       "path": "state.json",
-      "bytes": 21221,
-      "sha256": "7e460cee19a82425d5cc4b613849e53fcc8596cee8ceba62369105b062af454f"
+      "bytes": 21950,
+      "sha256": "018f55f8c9e687c58b59c9c2d47e796c618f65c461c0b4839ecc340a2767eea9"
     },
     {
       "path": "tools/build-site.mjs",
-      "bytes": 28660,
-      "sha256": "6bad115ee0ec5aa0b723675c56ed4ca3f7f1a01d78d66459688fcd639d0628aa"
+      "bytes": 29348,
+      "sha256": "31b370ecd50aac6141df587837c1c7043e1bfca1b21d70f2c939b066e6766565"
     },
     {
       "path": "tools/gh-net.mjs",

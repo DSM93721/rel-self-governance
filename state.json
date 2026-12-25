@@ -1,7 +1,7 @@
 {
   "schema": "rel.self-mirror/v1",
-  "revision": 58,
-  "updated_at": "2026-12-25T19:21:25.260+08:00",
+  "revision": 59,
+  "updated_at": "2026-12-25T19:40:39.066+08:00",
   "repo": {
     "owner": "DSM93721",
     "name": "rel-self-governance",
@@ -29,10 +29,10 @@
     ]
   },
   "goal": "检验自反执行闭环（REL）是否能在长程受约束任务上，相对提示词-only、映照-only 与固定外部闸门，带来可重复的约束保持/任务成功增量且成本可接受；任一对照追平即降级或停止主张。",
-  "stage": "C06B-CL01-02 settled-only SUPPORTED-02 (18/18) — pivot to executable cybernetics heritage; 主目标 blocked",
-  "current_round": 82,
+  "stage": "Executable cybernetics heritage CALG-01/03 evidence uploaded — next DSH plugin/local-model application; 主目标 blocked",
+  "current_round": 93,
   "status": "blocked",
-  "focus": "H78–H82：H77 first-cross REFUTED 保留。新预注册 C06B-CL01-02 只加默认关闭的 tool-control.settledOnly:true（dsh-superop 0.6.0）：贡献子未 turn/end 时先 tree.defer，等两子结算后 emit。无 LLM control tests 24/24、config 6/6；单次 E2E exit0/32.873s，真实 defer 1 次（worker-b 晚 25ms 才结束），defer→emit 836ms；emit step4 measured85113=rootBefore29163+worker-a27975+worker-b27975；root+任一子57138<60000；trigger3→inject4 lag1、ACK4 lag0；8/8 completed、0重复、1 alarm/ACK、sidecar ended 两子；18/18 checks。全新独立复核确认 SUPPORTED-CONTROL-LOOP-02（仅该变体单跑）。非及时熔断/未结子可无限延迟，不主张 REL/H4/质量/成本。主目标仍 blocked；下一方向转可执行遗产（Cybersyn+OGAS）。",
+  "focus": "H83–H92 可执行控制论遗产：CALG-01 在 L2/K2/θ4、seeds1..30 为 GO-CALG-01（D meanLoss30.229→A5.299，减82.47%，30/30胜，恢复1.617→0.225期，F=0；独立 replica pass、mismatches0、630字段）。CALG-02 首版网格因分类断言/标签冲突 INVALID-GRID 保留（18 CAPPED/12 GO/6 NO-ADVANTAGE）；CALG-03 新 seeds31..60、修正分类为 GRID03-COMPLETE（18/12/6；L2/3 θ4/6 12/12 GO，θ8 6/6无信号 A=D；L0 D=F CAPPED；L1 D损失<1%容量 CAPPED）。只是人为小世界机制试点，不是历史复原/经济/LLM能力律；可视化已本地生成。下一步把这些机制翻译到 DSH 插件/本机模型（例外优先、有限优先级、延迟/预算/稳定性），尚未写应用代码。前段 H77 REFUTED 与 H78 settledOnly SUPPORTED-02 保留；主目标仍 blocked。",
   "hypotheses": [
     {
       "id": "H1",
@@ -67,7 +67,7 @@
     }
   ],
   "next_actions": [
-    "转向 G-HERITAGE-EXEC-01（可执行控制论遗产）：不再加文献引用计数；把 Cybersyn（algedonic 越级告警、递归自治、聚合监测）与 OGAS（分层计划、延迟/缺报/冲突反馈）的核心机制做成小确定性模拟器，并预注册与集中/本地/无告警基线的反事实比较；先立机制/来源/判据，再决定是否用 LLM 代理。",
+    "遗产研究包已上传：下一步写 DSH 插件/本机模型应用设计（CALG 的机制翻译：例外优先的运行时状态/预算/延迟告警，有限优先级与去抖，局部代理自治 vs 中央协调，先做无 LLM 的可观测原型/预注册，不把 CALG-01 GO 写成已部署功能或 LLM 增益）。",
     "C06B-CL01 已整组 REFUTED，不重跑同题/不改 cap 追绿；若另做新预注册，须先明确 alarm measured 是触发时快照还是两子最终汇总（或把 inject 推迟到两子完成后），并保留本次失败。C06b v4 成本差仍未预注册复现。",
     "C06b 完整对照：需要带质量/异步/成本惩罚且自然语言 prompt-only 确实失败的任务；v3 只是无消息下界，不可外推黑板一般增益。",
     "C03b/C07b/C01c：先找有区分力任务（H2/H3、C12d、C01c 30题已天花板）；不因信度达标自动开跑。",
@@ -439,6 +439,22 @@
     {
       "label": "C06B-CL01-02 机读结果、原始证据哈希与检查明细",
       "path": "c06b-control-loop-02/results-control-loop-02.json"
+    },
+    {
+      "label": "可执行控制论遗产章程：Cybersyn 异常上浮/递归监测与 OGAS 延迟反馈的机制边界",
+      "path": "heritage-exec/HERITAGE-EXEC-01-CHARTER.md"
+    },
+    {
+      "label": "CALG-01 结果：L2/K2/θ4、30 seeds，D 30.229→A 5.299（-82.47%，30/30），仅机制信号",
+      "path": "heritage-exec/calg01/CALG01-RESULT.md"
+    },
+    {
+      "label": "CALG-02 网格：INVALID-GRID 原样保留（分类断言 9 写 12；θ8 与 CAPPED 优先级冲突）",
+      "path": "heritage-exec/calg01/CALG02-GRID-RESULT.md"
+    },
+    {
+      "label": "CALG-03 外样本网格：seeds31..60 修正分类 GRID03-COMPLETE（18 CAPPED/12 GO/6 NO-ADV）",
+      "path": "heritage-exec/calg01/CALG03-GRID-RESULT.md"
     }
   ],
   "route": [

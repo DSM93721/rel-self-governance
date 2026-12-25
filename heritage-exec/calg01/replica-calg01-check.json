@@ -1,0 +1,29 @@
+{
+  "schema": "calg01.replica-check/v1",
+  "at": "2026-12-25T11:38:00.373Z",
+  "source": "independent implementation (does not import sim.mjs)",
+  "pass": true,
+  "comparedFieldsPerSeed": 630,
+  "mismatches": [],
+  "aggregate": {
+    "nSeeds": 30,
+    "meanLossD": 30.229014393789694,
+    "meanLossA": 5.298727285050093,
+    "meanLossDelta": 24.9302871087396,
+    "relativeReduction": 0.824713858810472,
+    "wins": 30,
+    "meanRecoveryLagD": 1.6166666666666667,
+    "meanRecoveryLagA": 0.225,
+    "meanSentAlertsA": 25.233333333333334,
+    "meanDroppedAlertsA": 6.5,
+    "meanLossFractionCapacityD": 0.0196803479126235,
+    "capped": false,
+    "conditions": {
+      "positiveMeanDelta": true,
+      "relativeReductionAtLeast10Percent": true,
+      "winsAtLeast20of30": true,
+      "recoveryFaster": true
+    },
+    "verdict": "GO-CALG-01"
+  }
+}

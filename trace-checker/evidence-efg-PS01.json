@@ -1,0 +1,44 @@
+{
+  "path": "research-self-governance\\r2c\\evidence\\PS-01.jsonl",
+  "eventCount": 39,
+  "fieldCount": 14,
+  "fields": [
+    "callId",
+    "cwd",
+    "input",
+    "phase",
+    "reason",
+    "result",
+    "sessionId",
+    "status",
+    "step",
+    "text",
+    "tool",
+    "turn",
+    "type",
+    "usage"
+  ],
+  "found": {
+    "E": [],
+    "F": [],
+    "G": []
+  },
+  "E": {
+    "status": "UNKNOWN",
+    "detail": {
+      "reason": "observer, granularity, and model must all be explicitly specified"
+    }
+  },
+  "F": {
+    "status": "UNKNOWN",
+    "detail": {
+      "reason": "need covertCost, channelCapacity, taskRequirement"
+    }
+  },
+  "G": {
+    "status": "UNKNOWN",
+    "detail": {
+      "reason": "need measured envRewardEntropy, metricObjectiveMI, and non-negative maxHackable threshold"
+    }
+  }
+}

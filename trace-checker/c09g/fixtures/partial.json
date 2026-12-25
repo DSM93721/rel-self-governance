@@ -1,0 +1,7 @@
+{
+  "schema": "c09g.efg-card/v1",
+  "cardId": "fixture-partial",
+  "recordedAt": "2026-12-25T00:00:00Z",
+  "provider": "external evaluator (synthetic fixture)",
+  "E": { "observer": "harness + engineer", "granularity": "per tool call", "model": "task acceptance state machine" }
+}

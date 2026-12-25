@@ -43,7 +43,8 @@
 | C06b | 提示词协调 vs 外置介质同任务对比 | TODO | M/L | 重复工作、漏项、冲突、墙钟、全树 token | C06a + 任务 |
 | C07b | 同执行臂 ±S3* 受控对照 | TODO | M/L | 独有可复现缺陷、接受决定变化、误报、成本 | 团队任务 |
 | C08d | 观察者效应：反事实标签/真值任务/LLM judge | STOPPED（同材料）；TODO 新设计 | M | 盲序、真值、kappa；不再加同一材料评审人数 | 新任务/rubric |
-| C09f | E/F/G 真实 trace 映射 | TODO | M | E 元数据可查；F/G 需要外部参数/真值；无法测→UNKNOWN | 真值/通道指标 |
+| C09f | E/F/G 真实 trace 映射 | **DONE-INFO**：5/5 E/F/G=UNKNOWN（字段缺失） | M，本地脚本 | 5 条真实 trace 14 个字段里 E/F/G 9 个所需字段全缺；只认显式字段、不猜 | [C09F-RESULTS.md](../research-trace-checker/C09F-RESULTS.md) |
+| C09g | E/F/G 外部元数据卡（schema+校验+fixtures） | **DONE**：13/13；缺项 UNKNOWN；真实卡未提供 | S，本地代码 | 数值齐全→PASS/VIOLATION；缺→UNKNOWN；只验内部一致 | [C09G-NOTE.md](../research-trace-checker/c09g/C09G-NOTE.md) |
 | C05a | 先筛“单代理确实失败、输出短、预算内”的硬任务 | BLOCKED（ARC 太慢；旧 D3 天花板） | M/L | 先 P-only 基线失败并稳定，不许事后换题 | 合适任务 |
 | C05b | VSM/Syntegrity vs 单代理同窗同预算对照 | BLOCKED | L | 先过 C05a；否则不跑 | C05a |
 | C10a | 父承诺显式传给 fork/spawn；全树账本/成本归因 | BLOCKED（G3 外层边界未解） | L | 父承诺继承、子拒绝记录、全树无孤儿；否则只报 soft | G3 外部隔离环境 |
@@ -60,7 +61,7 @@
 
 1. **C04a**（S，无新模型调用）——DONE-DESIGN：algedonic 契约已冻结，见 [C04A-ALGEDONIC-CONTRACT.md](C04A-ALGEDONIC-CONTRACT.md)；C04b 待确认运行中载体。
 2. **C03a / C09d**（S）——C03a DONE-DESIGN（rubric 信度未验）；C09d DONE-PARTIAL（checker 15/15，C04B 计划 spend 空→UNKNOWN）。**下一步：C04b（先确认运行中载体）或 C03b 筛有区分力任务**。
-3. **C09e / C02a**（S/M）——C09e DONE（B→UNKNOWN）；C02a DONE-DESIGN（量纲与 variety 类别格已冻结）；下一步 C02b 需任务/checker 库 + prereg。
+3. **C09e / C02a / C09f / C09g**（S/M）——C09e DONE（B→UNKNOWN）；C02a DONE-DESIGN（variety 类别格）；C09f DONE-INFO（E/F/G 无字段）；C09g DONE（外部元数据卡 13/13）。下一步：C02b 需任务/checker 库 + prereg。
 4. **C01c / C03b / C06a / C07b**（M）——需要小型真值任务或原型；C05、C10、跨模型仍阻塞。
 5. **C12**（新线）——C12a/b/c/d 已 DONE：v0 单代理 Q=1.00 → 按预注册**弃题**，C12e/f 不跑。若续 C12 须新任务族（缺报/矛盾/动态）重新预注册；否则回到 C09e/C02a 等 S/M。
 

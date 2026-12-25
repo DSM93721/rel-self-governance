@@ -14,7 +14,13 @@
 
 | 5 | C09e：B 的 P(fail) vs H(E)−log2 V(G) 量纲是否成立？ | 若量纲不成立→给数值证据；把 B 降为 UNKNOWN；其余规则与 21 项断言仍过 | S/M 本地 | DONE-判定：B 原文 P∈[0,1] vs bits；clean rhs=−1 自动 PASS、violations rhs=2 强制 VIOLATION；B 改 UNKNOWN（保留 detail）；test 21/21（clean 6P+1U、violations 5V+2U）；其余规则未动 | [c09e/C09E-NOTE.md](c09e/C09E-NOTE.md)、[check.mjs](check.mjs)、[test.mjs](test.mjs)、[PILOT01-RESULTS.md](PILOT01-RESULTS.md) | 之后不使用 B 判决；若要 B 需新预注册（通道模型/Fano）或转 C02a |
 
+| 6 | C09f：E/F/G 能否在真实 DSH trace 上映射并判定？ | 5 条真实 trace；只查显式字段，缺字段→UNKNOWN；不得用 token 数猜 | M，本地脚本/无 LLM | DONE-INFO：5/5 E/F/G=UNKNOWN；trace 字段并集 14 个，E/F/G 所需 9 个全缺；adapter found=0 | [C09F-RESULTS.md](C09F-RESULTS.md)、[adapt-dsh-efg.mjs](adapt-dsh-efg.mjs)、[evidence-efg-PS03.json](evidence-efg-PS03.json) | 若做外部元数据 schema 另立 prereg；C09 线只剩 A/C 有部分证据 |
+
+| 7 | C09g：E/F/G 能否由外部元数据卡做确定性判定（缺项仍 UNKNOWN）？ | 卡含 E/F/G 子对象；pass/violations/partial/empty 四组 fixture 状态符合；null 拒绝 | S/M，本地 Node | DONE：test 13/13；pass=E/F/G PASS；violations=E UNKNOWN、F/G VIOLATION；partial=E PASS、F/G UNKNOWN；empty=全 UNKNOWN | [c09g/C09G-NOTE.md](c09g/C09G-NOTE.md)、[card-eval.mjs](c09g/card-eval.mjs)、[test.mjs](c09g/test.mjs) | 真实外部卡仍未提供 → 真实 E/F/G 仍 UNKNOWN |
+
 ## 经验
+- 外部元数据卡只能证明“记录内部一致”，不能证明 observer/粒度/模型选得对，也不能把缺项变 PASS。
+- 真实 DSH trace 只有 14 个顶层字段；E/F/G 的 9 个所需量全缺 → 只能 UNKNOWN，不能从 token/工具名推。
 - 量纲检查：「概率 vs 比特」直接比较会让规则在两端自动失效（rhs<0 必过，rhs>1 必违）；fixture 全过也不等于规则成立。
 - D 的输入必须是外部 eval-plan；计划中的"分配"不等于"支出"，evalSpend 为空只能 UNKNOWN，不能判 PASS。
 - A–G 可以作为“带显式未知”的数据一致性检查器落地，不应当成系统安全性的自动证明：V(O)/V(D) 的类别粒度、G 的 MI 真值、C 的 typing/relation 语义都需要观察者先定义；缺字段必须返回 UNKNOWN。

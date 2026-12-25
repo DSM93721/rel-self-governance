@@ -110,6 +110,15 @@ for (const name of ['pass.json', 'zero-spend.json', 'missing.json', 'over.json',
 for (const name of ['C09E-NOTE.md']) {
   putFile('trace-checker/c09e/' + name, join(workspace, 'research-trace-checker', 'c09e', name));
 }
+for (const name of ['C09F-RESULTS.md', 'adapt-dsh-efg.mjs', 'evidence-efg-BR01.json', 'evidence-efg-BRS01.json', 'evidence-efg-PS01.json', 'evidence-efg-PS02.json', 'evidence-efg-PS03.json']) {
+  putFile('trace-checker/' + name, join(workspace, 'research-trace-checker', name));
+}
+for (const name of ['C09G-NOTE.md', 'card-eval.mjs', 'test.mjs']) {
+  putFile('trace-checker/c09g/' + name, join(workspace, 'research-trace-checker', 'c09g', name));
+}
+for (const name of ['pass.json', 'violations.json', 'partial.json', 'empty.json']) {
+  putFile('trace-checker/c09g/fixtures/' + name, join(workspace, 'research-trace-checker', 'c09g', 'fixtures', name));
+}
 for (const name of ['LAB.md', 'RETROSPECTIVE-01.md']) {
   putFile('auditor-value/' + name, join(workspace, 'research-auditor-value', name));
 }

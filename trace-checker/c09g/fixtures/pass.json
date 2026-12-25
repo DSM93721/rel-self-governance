@@ -1,0 +1,9 @@
+{
+  "schema": "c09g.efg-card/v1",
+  "cardId": "fixture-pass",
+  "recordedAt": "2026-12-25T00:00:00Z",
+  "provider": "external evaluator (synthetic fixture)",
+  "E": { "observer": "harness + engineer", "granularity": "per tool call", "model": "task acceptance state machine" },
+  "F": { "covertCost": 1, "channelCapacity": 5, "taskRequirement": 2 },
+  "G": { "envRewardEntropy": 4, "metricObjectiveMI": 1, "maxHackable": 3 }
+}

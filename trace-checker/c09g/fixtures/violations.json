@@ -1,0 +1,8 @@
+{
+  "schema": "c09g.efg-card/v1",
+  "cardId": "fixture-violations",
+  "recordedAt": "2026-12-25T00:00:00Z",
+  "provider": "external evaluator (synthetic fixture)",
+  "F": { "covertCost": 9, "channelCapacity": 5, "taskRequirement": 2 },
+  "G": { "envRewardEntropy": 5, "metricObjectiveMI": 0.5, "maxHackable": 2 }
+}

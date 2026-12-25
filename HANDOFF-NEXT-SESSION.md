@@ -22,6 +22,8 @@
 
 - **C09e（判定）**：B 规则 `P(fail) ≥ H(E) − log2 V(G)` 是概率 vs 比特，量纲不成立（clean rhs=−1 自动 PASS；violations rhs=2 强制 VIOLATION）；`check.mjs` 的 B 已改为 UNKNOWN（detail 保留 pFail/H_bits/V_G/rhs_bits），`test.mjs` 21/21 通过（期望更新）；以后不得用 B 判 PASS/VIOLATION。
 - **C02a（设计，未实测）**：V_D/V_R 可测类别格 v0.1 已冻结：四层 Λ0–Λ3、决策等价定义（req(d)/eff(a)）、同层比较、成本/误杀表、variety card schema；本轮不跑 agent；C02b 需任务/checker 库 + prereg。
+- **C09f（INFO）**：E/F/G 三条规则在 5 条真实 DSH trace 全缺字段 → 5/5 UNKNOWN（adapter `adapt-dsh-efg.mjs`；字段并集只有 14 个）。
+- **C09g（机制）**：E/F/G 外部元数据卡 schema + `card-eval.mjs` + 4 fixtures；test 13/13；缺项 UNKNOWN；真实外部卡未提供（真实 E/F/G 仍 UNKNOWN）。
 
 ## 下一步（按成本/速度）
 
@@ -38,6 +40,7 @@
 - 研究文件改动后同步 `rel-self-governance`（`tools/build-site.mjs` + GitHub upload）；`dsh-superop` 插件仓库单独同步。**Gitee 暂不处理。**
 - `dsh-superop` 最新文档已声明：REL 仍是 soft、无任务效能确认、storageDomain 未接账本、BudgetReply 是 pilot。插件代码未加新的 gate 功能（避免把未验收机制写成产品能力）。
 - **GitHub 网络间歇 connect timeout**：DNS 的 20.205.243.168 时好时坏；hosts 改不了（SYSTEM 所有者、Users 只读、无管理员）。现在 `tools/gh-net.mjs` 做每进程 IP pin（默认 140.82.112.5 / 114.5 / 116.5 / 113.5，`GH_API_IPS` 可覆盖；hostname 仍 api.github.com，SNI 正常）；`sync-github.mjs` 的 API/raw/pages 都走它。`privacy-scan.mjs` 同步前扫 token/私钥/本机路径/邮箱，命中即拒绝；`build-site.mjs` 发布前把本机用户名替换为 `<user>`。`publish-research.mjs`（cybernetics-ai-research）也走 `gh-net` + `privacy-scan` + `<user>` scrub + 读回重试。`git credential fill` 需放宽沙箱才可用（否则用 `github_upload` 工具，偶发需重试）。
+- **同步节流（用户 2026-12-25 指示）**：不要每轮都 build+sync。每轮照写本地账本/state/backlog；**攒到 ≥3 轮或 ≥10KB 文本变化再一起 build + sync 两个仓库**；小改只留本地，下一次 batch 一并发布。
 - `sync-github.mjs` 速度：默认提交后用 Contents API 立刻读回（快），**不再等 raw CDN / Pages**；要等 Pages 构建就用 `--wait-pages`（约 +60s，慢点在第 5 步）。本地 manifest 与远端相同则跳过 commit（noop）。之前 70s 的花费是：推 commit 12.7s，其余 ~57s 全在等 Pages CDN。
 
 ## 快捷入口

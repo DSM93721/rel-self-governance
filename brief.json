@@ -1,11 +1,11 @@
 {
   "schema": "rel.self-mirror-brief/v1",
-  "revision": 47,
-  "updated_at": "2026-12-25T13:54:11+08:00",
+  "revision": 49,
+  "updated_at": "2026-12-25T14:00:34+08:00",
   "stage": "C07",
-  "current_round": 50,
+  "current_round": 52,
   "goal": "检验自反执行闭环（REL）是否能在长程受约束任务上，相对提示词-only、映照-only 与固定外部闸门，带来可重复的约束保持/任务成功增量且成本可接受；任一对照追平即降级或停止主张。",
-  "focus": "C02a 设计完成：V_D/V_R 可测类别格 v0.1（Λ0–Λ3、决策等价、同层比较、成本/误杀表、variety card）；本轮不跑 agent。C09e 已判定 B 量纲不成立并改 UNKNOWN；C12d 弃题（Q=1.0）。下一步 C02b 需任务/checker 库 + prereg。",
+  "focus": "C09g DONE：E/F/G 外部元数据卡 schema + card-eval.mjs + 4 fixtures，test 13/13；缺项 UNKNOWN；真实外部卡未提供。C09f INFO：真实 trace 5/5 E/F/G UNKNOWN；C02a DESIGN；C09e B→UNKNOWN；C12d 弃题。下一步：C02b（任务/checker 库）、C04b。",
   "hypotheses": [
     {
       "id": "H1",
@@ -29,17 +29,17 @@
     "REL 主线暂挂：G3 仍需独立低权限账户或容器/VM；在到位前不宣称外层不可写或强自控；R4 未放行。",
     "G3：构造被试不可写的独立受限 profile/OS 边界并做越权改写实测；G4 还剩 fork 语义，若迁移 storageDomain 必须用 per-record 或跨进程锁，不能把单写者快照当多写账本。",
     "G6：仅在主张更强递归控制前补完整子代理/工作流树归因；续读用 brief.json 或 read-mirror --brief，写入后仍从 GitHub 读回校验（暂不管 Gitee）。",
-    "C02a 已 DONE-DESIGN（V_D/V_R 类别格）。下一步：C02b 需任务/checker 库 + prereg；或 C04b（需 alarm_emit/运行中载体）；C12 如续须新任务族重新预注册。"
+    "C09g 已 DONE（外部元数据卡，13/13）。下一步：C02b 需任务/checker 库 + prereg；或 C04b（需 alarm_emit/运行中载体）；C12 如续须新任务族重新预注册。"
   ],
   "evidence": [
-    "trace-checker/c09d/C09D-RESULTS.md",
-    "C12-OGAS-MINI-REPLICATION.md",
     "ogas/C12A-MAPPING-PREREG.md",
     "ogas/C12B-HERITAGE.md",
     "ogas/RESULTS-C12C.md",
     "ogas/C12D-RESULTS.md",
     "trace-checker/c09e/C09E-NOTE.md",
-    "C02A-VARIETY-LATTICE.md"
+    "C02A-VARIETY-LATTICE.md",
+    "trace-checker/C09F-RESULTS.md",
+    "trace-checker/c09g/C09G-NOTE.md"
   ],
   "full_state": "state.json"
 }

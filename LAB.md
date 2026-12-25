@@ -51,7 +51,13 @@
 
 | 34 | C02a：V_D（扰动）与 V_R（检查/动作）如何定义成可测、可复现的类别格？ | 给出层级、决策等价、同层比较、成本/误杀与 variety card；本轮不跑 agent | M，纯设计 | DONE-DESIGN：四层 Λ0–Λ3；K_D/K_R/K_O 与 V=log2 K；V_O≥V_D−V_R ↔ K_O≥K_D/K_R；误杀表 6 条；schema；C02b 未跑 | [C02A-VARIETY-LATTICE.md](research-self-governance/C02A-VARIETY-LATTICE.md) | 下一步 C02b 需任务/checker 库 + prereg；先筛 P 失败 |
 
+| 35 | C09f：E/F/G 能否在真实 DSH trace 上映射并判定？ | 5 条真实 trace；只查显式字段，缺字段→UNKNOWN；不得用 token 数猜 | M，本地脚本/无 LLM | DONE-INFO：5/5 E=F=G=UNKNOWN；trace 字段并集 14 个，E/F/G 所需 9 个全缺；adapter found=0；非 PASS/VIOLATION | [C09F-RESULTS.md](research-trace-checker/C09F-RESULTS.md)、[adapt-dsh-efg.mjs](research-trace-checker/adapt-dsh-efg.mjs)、[evidence-efg-PS03.json](research-trace-checker/evidence-efg-PS03.json) | 若做外部元数据 schema 另立 prereg；否则 C09 线只剩 A/C 有部分证据 |
+
+| 36 | C09g：E/F/G 能否由外部元数据卡做确定性判定（缺项仍 UNKNOWN）？ | 卡含 E/F/G 子对象；pass/violations/partial/empty 四组 fixture 状态符合；null 拒绝 | S/M，本地 Node | DONE：test 13/13；pass=E/F/G PASS；violations=E UNKNOWN、F/G VIOLATION；partial=E PASS、F/G UNKNOWN；empty=全 UNKNOWN | [C09G-NOTE.md](research-trace-checker/c09g/C09G-NOTE.md)、[card-eval.mjs](research-trace-checker/c09g/card-eval.mjs)、[test.mjs](research-trace-checker/c09g/test.mjs) | 真实外部卡仍未提供 → 真实 E/F/G 仍 UNKNOWN |
+
 ## 经验
+- 外部元数据卡只能证明“记录内部一致”，不能证明 observer/粒度/模型选得对，也不能把缺项变 PASS。
+- 真实 DSH trace 只有 14 个顶层字段；E/F/G 的 9 个所需量全缺 → 只能 UNKNOWN，不能从 token/工具名推。
 - variety 比较必须先冻结同层类别格：只对一边加密或把同义词算多类，就能伪造出满足/违反。
 - 量纲检查：「概率 vs 比特」直接比较会让规则在两端自动失效（rhs<0 必过，rhs>1 必违）；fixture 全过也不等于规则成立。
 - 预注册的筛查门能省下团队/架构臂的成本：Mini-OGAS v0 单代理 Q=1.0 → 直接弃题。

@@ -1,12 +1,22 @@
 {
   "schema": "rel.publish-manifest/v1",
-  "generated_at": "2026-12-25T04:36:15.684Z",
+  "generated_at": "2026-12-25T04:39:56.334Z",
   "repository": "DSM93721/rel-self-governance",
   "files": [
     {
       "path": ".nojekyll",
       "bytes": 0,
       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "auditor-value/LAB.md",
+      "bytes": 1114,
+      "sha256": "8ed7c927c05db7f444f411051c5675b08d917e69ce9e79dd6e6cc4322fc9558c"
+    },
+    {
+      "path": "auditor-value/RETROSPECTIVE-01.md",
+      "bytes": 2378,
+      "sha256": "3c0554627cb0e859c6eb48c6c84e3aa0e43de85b016ba9f1dc0f5fce69a43f1e"
     },
     {
       "path": "behavioral-diversity/analysis.json",
@@ -220,8 +230,8 @@
     },
     {
       "path": "brief.json",
-      "bytes": 2309,
-      "sha256": "0bb8ee054a4e1d8144af8a9b23830a40a56f6a6223f7c13a983beeb40e0aaed5"
+      "bytes": 2221,
+      "sha256": "6a7588f761ac2702ed1f1e6974f8bd36e344fc30b3440d393762e3f7fa183303"
     },
     {
       "path": "DIRECTION.md",
@@ -235,8 +245,8 @@
     },
     {
       "path": "index.html",
-      "bytes": 32062,
-      "sha256": "7d721e4a0e9ce0e3677fae115b47fcd663db0551a2e0cecc911bb100de997b14"
+      "bytes": 32275,
+      "sha256": "362675ca73df1415072f3af803aa2ea6f73739531d36b492b5c664c6e665c1cc"
     },
     {
       "path": "LAB.md",
@@ -686,7 +696,7 @@
     {
       "path": "README.md",
       "bytes": 1209,
-      "sha256": "8d54b0a40ea22e67354f8a3996fb3d0b25299716a3b27a74d3bd47a79e9a3e68"
+      "sha256": "8476ddbdbe7c7b52a632fb27da4b87111a5876698916fbf9c0dc31a390adc6b7"
     },
     {
       "path": "REL-SYNTHESIS.md",
@@ -695,18 +705,18 @@
     },
     {
       "path": "RESEARCH-BACKLOG.md",
-      "bytes": 7824,
-      "sha256": "e710fa465ddf42fb410ca7cee2733eb3828ea8e490a9c38bdb7a9b99588ad907"
+      "bytes": 7619,
+      "sha256": "c51bdd3b9ad94c4e904e292e8b76a0b948d326ed80afabe4909f8ea2d45b0894"
     },
     {
       "path": "state.json",
-      "bytes": 15147,
-      "sha256": "5acaaa5307921a0590679828854b4cc9e175b154e27691411075151dc763aefa"
+      "bytes": 15239,
+      "sha256": "bd6130bc53eb22d774e65c197d89601cd38713845dda4f4a0a820b4a4d8fc08f"
     },
     {
       "path": "tools/build-site.mjs",
-      "bytes": 24516,
-      "sha256": "52b891e527c79e0a45e9cc65d23ebeb5901e15d16d9e91063c108193051f2979"
+      "bytes": 24659,
+      "sha256": "75c52fa222e531111c2737e76ee065d168decffe06aafcccd01a62a1325f512d"
     },
     {
       "path": "tools/read-mirror.mjs",

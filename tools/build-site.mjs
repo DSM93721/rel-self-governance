@@ -100,6 +100,9 @@ for (const name of ['LAB.md', 'PREREG.md', 'PILOT01-RESULTS.md', 'check.mjs', 't
 for (const name of ['clean.json', 'violations.json', 'insufficient.json']) {
   putFile('trace-checker/fixtures/' + name, join(workspace, 'research-trace-checker', 'fixtures', name));
 }
+for (const name of ['LAB.md', 'RETROSPECTIVE-01.md']) {
+  putFile('auditor-value/' + name, join(workspace, 'research-auditor-value', name));
+}
 for (const [repoPath, localPath] of [
   ['r3/dsh-rel-0/README.md', 'r3/dsh-rel-0/README.md'],
   ['r3/dsh-rel-0/docs/DETAIL.md', 'r3/dsh-rel-0/docs/DETAIL.md'],

@@ -1,11 +1,11 @@
 {
   "schema": "rel.self-mirror-brief/v1",
-  "revision": 37,
-  "updated_at": "2026-12-25T12:35:58+08:00",
-  "stage": "C09",
-  "current_round": 41,
+  "revision": 38,
+  "updated_at": "2026-12-25T12:39:33+08:00",
+  "stage": "C07",
+  "current_round": 42,
   "goal": "检验自反执行闭环（REL）是否能在长程受约束任务上，相对提示词-only、映照-only 与固定外部闸门，带来可重复的约束保持/任务成功增量且成本可接受；任一对照追平即降级或停止主张。",
-  "focus": "C09 A/D 真实 trace 映射：A 在所有事件类型 observer 下 5/5 PASS（V_O=7 vs V_A=1/3/4）；但 post-hoc coarse observer（仅 tool_call/tool_result/final=3类）使 PS-03 翻为 VIOLATION（V_A=4）→ A 依赖 observer 分区。D 在 5 个原始 DSH trace 全为 UNKNOWN（无 totalBudget/riskWeights/evalSpend，不能用 token 步耗替代）。C08 三次 null；C01/REL 暂挂。",
+  "focus": "按成本/速度重构 BACKLOG；已补做最低成本 C07a 回顾：3 份既有 verifier/S3* 审计均发现实质问题并改写结论（团队试点预算不合规、S-lite T_all/盲评口径、ARC 超预算/提前截停），仅回顾性信号非受控。下一步最短成本：C04a 异常通道契约、C03a GRT rubric、C09d 外部 eval-plan（均无需新模型）。C08 三次 null；REL 因 G3 暂挂。",
   "hypotheses": [
     {
       "id": "H1",
@@ -25,20 +25,20 @@
     }
   ],
   "next_actions": [
-    "C09 A/D：先冻结 A 的 observer 契约（否则 PASS/VIOLATION 可变）；为 D 建外部 eval-plan（风险尺度、权重、预算、支出），不从原始 trace 造字段；B 仍待解决概率/比特量纲。之后再做真实误报率测试。",
+    "按一页一实验执行：下一项从 C04a/C03a/C09d 选一个 S 级契约/评分表/ eval-plan，先产出可验收产物；C07b 才做受控 ±S3*。",
     "REL 主线暂挂：G3 仍需独立低权限账户或容器/VM；在到位前不宣称外层不可写或强自控；R4 未放行。",
     "G3：构造被试不可写的独立受限 profile/OS 边界并做越权改写实测；G4 还剩 fork 语义，若迁移 storageDomain 必须用 per-record 或跨进程锁，不能把单写者快照当多写账本。",
     "G6：仅在主张更强递归控制前补完整子代理/工作流树归因；续读用 brief.json 或 read-mirror --brief，写入后仍从 GitHub 读回校验（暂不管 Gitee）。"
   ],
   "evidence": [
-    "behavioral-diversity/PILOT08-RESULTS.md",
     "behavioral-diversity/PILOT09-RESULTS.md",
     "observer-effect/PILOT01-RESULTS.md",
     "observer-effect/PILOT02-RESULTS.md",
     "trace-checker/PILOT01-RESULTS.md",
     "trace-checker/PILOT02-DSH-C-RESULTS.md",
     "observer-effect/PILOT03-RESULTS.md",
-    "trace-checker/PILOT03-DSH-AD-RESULTS.md"
+    "trace-checker/PILOT03-DSH-AD-RESULTS.md",
+    "auditor-value/RETROSPECTIVE-01.md"
   ],
   "full_state": "state.json"
 }

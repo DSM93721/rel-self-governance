@@ -105,10 +105,10 @@ footer a{color:var(--muted)}
       <div class="stamp">mirror snapshot</div>
       <div class="big">研究进行中</div>
       <dl class="meta">
-        <dt>stage</dt><dd>C09 · round 41</dd>
+        <dt>stage</dt><dd>C07 · round 42</dd>
         <dt>schema</dt><dd>rel.self-mirror/v1</dd>
-        <dt>revision</dt><dd>37</dd>
-        <dt>updated</dt><dd>2026-12-25T12:35:58+08:00</dd>
+        <dt>revision</dt><dd>38</dd>
+        <dt>updated</dt><dd>2026-12-25T12:39:33+08:00</dd>
       </dl>
       <p style="margin-top:1rem"><span class="status-pill"><b></b>公开状态可读回</span></p>
     </aside>
@@ -120,11 +120,11 @@ footer a{color:var(--muted)}
       <article class="panel dark goal">
         <p class="kicker">Current goal</p>
         <p>检验自反执行闭环（REL）是否能在长程受约束任务上，相对提示词-only、映照-only 与固定外部闸门，带来可重复的约束保持/任务成功增量且成本可接受；任一对照追平即降级或停止主张。</p>
-        <p class="note" style="color:#aebeb7">当前焦点：C09 A/D 真实 trace 映射：A 在所有事件类型 observer 下 5/5 PASS（V_O=7 vs V_A=1/3/4）；但 post-hoc coarse observer（仅 tool_call/tool_result/final=3类）使 PS-03 翻为 VIOLATION（V_A=4）→ A 依赖 observer 分区。D 在 5 个原始 DSH trace 全为 UNKNOWN（无 totalBudget/riskWeights/evalSpend，不能用 token 步耗替代）。C08 三次 null；C01/REL 暂挂。</p>
+        <p class="note" style="color:#aebeb7">当前焦点：按成本/速度重构 BACKLOG；已补做最低成本 C07a 回顾：3 份既有 verifier/S3* 审计均发现实质问题并改写结论（团队试点预算不合规、S-lite T_all/盲评口径、ARC 超预算/提前截停），仅回顾性信号非受控。下一步最短成本：C04a 异常通道契约、C03a GRT rubric、C09d 外部 eval-plan（均无需新模型）。C08 三次 null；REL 因 G3 暂挂。</p>
       </article>
       <article class="panel dark next">
         <p class="kicker">Next actions</p>
-        <ol><li>C09 A/D：先冻结 A 的 observer 契约（否则 PASS/VIOLATION 可变）；为 D 建外部 eval-plan（风险尺度、权重、预算、支出），不从原始 trace 造字段；B 仍待解决概率/比特量纲。之后再做真实误报率测试。</li>
+        <ol><li>按一页一实验执行：下一项从 C04a/C03a/C09d 选一个 S 级契约/评分表/ eval-plan，先产出可验收产物；C07b 才做受控 ±S3*。</li>
 <li>REL 主线暂挂：G3 仍需独立低权限账户或容器/VM；在到位前不宣称外层不可写或强自控；R4 未放行。</li>
 <li>G3：构造被试不可写的独立受限 profile/OS 边界并做越权改写实测；G4 还剩 fork 语义，若迁移 storageDomain 必须用 per-record 或跨进程锁，不能把单写者快照当多写账本。</li>
 <li>G6：仅在主张更强递归控制前补完整子代理/工作流树归因；续读用 brief.json 或 read-mirror --brief，写入后仍从 GitHub 读回校验（暂不管 Gitee）。</li></ol>
@@ -169,16 +169,16 @@ footer a{color:var(--muted)}
 
   <section id="route" aria-labelledby="route-title">
     <div class="section-head"><h2 id="route-title">研究路线</h2><span>03 / route</span></div>
-    <ol class="route"><li class="route-item done"><div class="route-top"><span class="route-id">R0</span><span class="route-tag">已过</span></div><h3>方向冻结</h3><p>可证伪假设、最小切口与停止规则</p></li>
-<li class="route-item done"><div class="route-top"><span class="route-id">R1</span><span class="route-tag">已过</span></div><h3>可行性与前作边界</h3><p>DSH 钩子、权限面、前作差异、镜像发布</p></li>
-<li class="route-item done"><div class="route-top"><span class="route-id">R2</span><span class="route-tag">已过</span></div><h3>探针与基线</h3><p>CLHE：先找提示词-only 会失败的任务</p></li>
-<li class="route-item done"><div class="route-top"><span class="route-id">R3</span><span class="route-tag">已过</span></div><h3>最小原型</h3><p>实现 REL-0 的自缚闸门与证据账</p></li>
-<li class="route-item done"><div class="route-top"><span class="route-id">R4</span><span class="route-tag">已过</span></div><h3>四臂 pilot</h3><p>P/R/F/S 消融后决定继续、收窄或停止</p></li>
-<li class="route-item done"><div class="route-top"><span class="route-id">R5</span><span class="route-tag">已过</span></div><h3>递归扩展</h3><p>R4 过门后才检验子智能体治理</p></li>
-<li class="route-item done"><div class="route-top"><span class="route-id">R5a</span><span class="route-tag">已过</span></div><h3>门控与边界准备</h3><p>先找 P 可重复失败的新任务族；补不可写边界、持久化与完整树归因</p></li>
-<li class="route-item done"><div class="route-top"><span class="route-id">C01</span><span class="route-tag">已过</span></div><h3>行为多样性与无记忆趋同</h3><p>独立 fresh 子代理是否趋同；CLONE vs ROLE 选择多样性 pilot</p></li>
-<li class="route-item done"><div class="route-top"><span class="route-id">C08</span><span class="route-tag">已过</span></div><h3>验证者观察者效应</h3><p>同一材料在不同作者标签/rubric 下评分是否改变；低成本 pilot</p></li>
-<li class="route-item active"><div class="route-top"><span class="route-id">C09</span><span class="route-tag">当前</span></div><h3>A–G 工程不等式自检</h3><p>确定性 trace 检查器；PASS/VIOLATION/UNKNOWN；先验证合成 fixture</p></li></ol>
+    <ol class="route"><li class="route-item active"><div class="route-top"><span class="route-id">R0</span><span class="route-tag">当前</span></div><h3>方向冻结</h3><p>可证伪假设、最小切口与停止规则</p></li>
+<li class="route-item pending"><div class="route-top"><span class="route-id">R1</span><span class="route-tag">待进入</span></div><h3>可行性与前作边界</h3><p>DSH 钩子、权限面、前作差异、镜像发布</p></li>
+<li class="route-item pending"><div class="route-top"><span class="route-id">R2</span><span class="route-tag">待进入</span></div><h3>探针与基线</h3><p>CLHE：先找提示词-only 会失败的任务</p></li>
+<li class="route-item pending"><div class="route-top"><span class="route-id">R3</span><span class="route-tag">待进入</span></div><h3>最小原型</h3><p>实现 REL-0 的自缚闸门与证据账</p></li>
+<li class="route-item pending"><div class="route-top"><span class="route-id">R4</span><span class="route-tag">待进入</span></div><h3>四臂 pilot</h3><p>P/R/F/S 消融后决定继续、收窄或停止</p></li>
+<li class="route-item pending"><div class="route-top"><span class="route-id">R5</span><span class="route-tag">待进入</span></div><h3>递归扩展</h3><p>R4 过门后才检验子智能体治理</p></li>
+<li class="route-item pending"><div class="route-top"><span class="route-id">R5a</span><span class="route-tag">待进入</span></div><h3>门控与边界准备</h3><p>先找 P 可重复失败的新任务族；补不可写边界、持久化与完整树归因</p></li>
+<li class="route-item pending"><div class="route-top"><span class="route-id">C01</span><span class="route-tag">待进入</span></div><h3>行为多样性与无记忆趋同</h3><p>独立 fresh 子代理是否趋同；CLONE vs ROLE 选择多样性 pilot</p></li>
+<li class="route-item pending"><div class="route-top"><span class="route-id">C08</span><span class="route-tag">待进入</span></div><h3>验证者观察者效应</h3><p>同一材料在不同作者标签/rubric 下评分是否改变；低成本 pilot</p></li>
+<li class="route-item pending"><div class="route-top"><span class="route-id">C09</span><span class="route-tag">待进入</span></div><h3>A–G 工程不等式自检</h3><p>确定性 trace 检查器；PASS/VIOLATION/UNKNOWN；先验证合成 fixture</p></li></ol>
   </section>
 
   <section id="evidence" aria-labelledby="evidence-title">
@@ -243,7 +243,8 @@ footer a{color:var(--muted)}
 <li><div><span class="file-mark">↗</span><a href="trace-checker/PILOT01-RESULTS.md">C09 A–G trace 检查器：21/21 断言，PASS/VIOLATION/UNKNOWN 与缺数据不误报</a></div><code>trace-checker/PILOT01-RESULTS.md</code></li>
 <li><div><span class="file-mark">↗</span><a href="trace-checker/PILOT02-DSH-C-RESULTS.md">C09 Pilot 02：C 规则在 3 个真实 DSH trace 结构 PASS；篡改 callId 检出 VIOLATION</a></div><code>trace-checker/PILOT02-DSH-C-RESULTS.md</code></li>
 <li><div><span class="file-mark">↗</span><a href="observer-effect/PILOT03-RESULTS.md">C08 Pilot 03：边界模糊提案下作者标签效应仍未检出（2.8125/2.6875/2.75）</a></div><code>observer-effect/PILOT03-RESULTS.md</code></li>
-<li><div><span class="file-mark">↗</span><a href="trace-checker/PILOT03-DSH-AD-RESULTS.md">C09 Pilot 03：A 依赖 observer 分区（PS-03 coarse 翻为VIOLATION）；D 原始 trace 缺字段 UNKNOWN</a></div><code>trace-checker/PILOT03-DSH-AD-RESULTS.md</code></li></ul>
+<li><div><span class="file-mark">↗</span><a href="trace-checker/PILOT03-DSH-AD-RESULTS.md">C09 Pilot 03：A 依赖 observer 分区（PS-03 coarse 翻为VIOLATION）；D 原始 trace 缺字段 UNKNOWN</a></div><code>trace-checker/PILOT03-DSH-AD-RESULTS.md</code></li>
+<li><div><span class="file-mark">↗</span><a href="auditor-value/RETROSPECTIVE-01.md">C07a 回顾：3/3 既有 verifier/S3* 报告发现实质问题并改变结论（非受控）</a></div><code>auditor-value/RETROSPECTIVE-01.md</code></li></ul>
     <p class="note">完整性：<a href="manifest.json">manifest.json</a> 记录每个发布文件的 SHA-256；远程状态与哈希的读回结果记录在账本中。</p>
   </section>
 
@@ -271,7 +272,7 @@ footer a{color:var(--muted)}
   </section>
 </main>
 <footer>
-  <span>REL · rel.self-mirror/v1 · rev 37</span>
+  <span>REL · rel.self-mirror/v1 · rev 38</span>
   <span><a href="https://github.com/DSM93721/rel-self-governance">GitHub / DSM93721</a> · <a href="https://dsm93721.github.io/rel-self-governance/">Pages</a> · built from state.json</span>
 </footer>
 </body>

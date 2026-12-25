@@ -1,6 +1,6 @@
 {
   "schema": "rel.publish-manifest/v1",
-  "generated_at": "2026-12-25T02:16:34.736Z",
+  "generated_at": "2026-12-25T02:18:30.861Z",
   "repository": "DSM93721/rel-self-governance",
   "files": [
     {
@@ -10,8 +10,8 @@
     },
     {
       "path": "brief.json",
-      "bytes": 2088,
-      "sha256": "12cffe9c97d1c62ee09b5ab6041474cf8cf6b0cdb667ca2814b205945754d3d0"
+      "bytes": 2186,
+      "sha256": "c633f0958e2421bf0acacc280533f3b067a215d69d22e80d41fa094b2e17eea5"
     },
     {
       "path": "DIRECTION.md",
@@ -20,8 +20,8 @@
     },
     {
       "path": "index.html",
-      "bytes": 24758,
-      "sha256": "65d10cc8e372b895fbc82f455615f090334916bf9cd5734a117caeb5f98f7189"
+      "bytes": 25071,
+      "sha256": "632653bb6e3056ce66cf460c4461db5d1186588f0a9744d2301f490728f5eaf9"
     },
     {
       "path": "LAB.md",
@@ -35,8 +35,8 @@
     },
     {
       "path": "NEXT-AFTER-REL.md",
-      "bytes": 1551,
-      "sha256": "c4f422c5b93c31e61c4cb2e16af3488eb11c18d5f418af28a795330067c1575d"
+      "bytes": 1737,
+      "sha256": "0418086df5dd9687717295903eccee270bc2ab4ddedd15d3b8a5d481293fcf02"
     },
     {
       "path": "R1-HOOKS-VERIFY-PACKET.md",
@@ -351,7 +351,7 @@
     {
       "path": "README.md",
       "bytes": 1209,
-      "sha256": "4ffa98c14c208188a70c4ac56009e02a98b57d03d4130d3df519a22623d0c919"
+      "sha256": "d6197c421579f76fb22d3eff89dd7f699fe471465b5e3e13c8818a48c7d641d7"
     },
     {
       "path": "REL-SYNTHESIS.md",
@@ -359,9 +359,14 @@
       "sha256": "2f3d583afcd15794400135bb4e33afe2992161d5dc3df5522d5d4ac6db2e520f"
     },
     {
+      "path": "RESEARCH-BACKLOG.md",
+      "bytes": 7556,
+      "sha256": "39cb86a3da0a2cd8407a525d731eb75c7105ea1097b996d958c701afe964418c"
+    },
+    {
       "path": "state.json",
-      "bytes": 9912,
-      "sha256": "2cb2f83439ae73dc85029a558f7ede6646034a5e1a2fbdb9b320eddc0dd34ef3"
+      "bytes": 10172,
+      "sha256": "58958414c28e1ac58ae7b01987a1bea6eecef0999601b736c90068f1383ed69e"
     },
     {
       "path": "tools/build-site.mjs",

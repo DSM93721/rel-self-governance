@@ -1,7 +1,7 @@
 {
   "schema": "rel.self-mirror/v1",
-  "revision": 12,
-  "updated_at": "2026-12-25T10:16:26+08:00",
+  "revision": 13,
+  "updated_at": "2026-12-25T10:18:21+08:00",
   "repo": {
     "owner": "DSM93721",
     "name": "rel-self-governance",
@@ -32,7 +32,7 @@
   "stage": "R5a",
   "current_round": 15,
   "status": "active",
-  "focus": "R5a 准备阶段：确认性 R4 尚未放行。G4 基础跨进程读回已通过；并发实测发现 storageDomain 默认 single layout 会丢更新，per-record layout 下两个并发 key 均持久化（仅缓解验证）。下一步必须找到 P 可重复失败的新任务族、补执行层必要性消融，并继续 G3 外层不可写边界/G4 崩溃与分叉测试。机制成立但 REL 效能仍未证。",
+  "focus": "R5a 准备阶段：确认性 R4 尚未放行。G4 基础跨进程读回已通过；并发实测发现 storageDomain 默认 single layout 会丢更新，per-record layout 下两个并发 key 均持久化（仅缓解验证）。控制论未决课题已登记为候选实验（REL 后先做无记忆趋同/子代理多样性）。下一步必须找到 P 可重复失败的新任务族、补执行层必要性消融，并继续 G3 外层不可写边界与 G4 崩溃/分叉测试。机制成立但 REL 效能仍未证。",
   "hypotheses": [
     {
       "id": "H1",
@@ -208,6 +208,10 @@
     {
       "label": "REL 之后的下一研究线：无记忆趋同与子智能体多样性（未启动）",
       "path": "NEXT-AFTER-REL.md"
+    },
+    {
+      "label": "控制论研究候选登记册：未决课题、证据边界与最小实验（非结论）",
+      "path": "RESEARCH-BACKLOG.md"
     }
   ],
   "route": [

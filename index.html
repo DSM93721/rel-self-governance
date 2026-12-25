@@ -107,8 +107,8 @@ footer a{color:var(--muted)}
       <dl class="meta">
         <dt>stage</dt><dd>R5a · round 15</dd>
         <dt>schema</dt><dd>rel.self-mirror/v1</dd>
-        <dt>revision</dt><dd>12</dd>
-        <dt>updated</dt><dd>2026-12-25T10:16:26+08:00</dd>
+        <dt>revision</dt><dd>13</dd>
+        <dt>updated</dt><dd>2026-12-25T10:18:21+08:00</dd>
       </dl>
       <p style="margin-top:1rem"><span class="status-pill"><b></b>公开状态可读回</span></p>
     </aside>
@@ -120,7 +120,7 @@ footer a{color:var(--muted)}
       <article class="panel dark goal">
         <p class="kicker">Current goal</p>
         <p>检验自反执行闭环（REL）是否能在长程受约束任务上，相对提示词-only、映照-only 与固定外部闸门，带来可重复的约束保持/任务成功增量且成本可接受；任一对照追平即降级或停止主张。</p>
-        <p class="note" style="color:#aebeb7">当前焦点：R5a 准备阶段：确认性 R4 尚未放行。G4 基础跨进程读回已通过；并发实测发现 storageDomain 默认 single layout 会丢更新，per-record layout 下两个并发 key 均持久化（仅缓解验证）。下一步必须找到 P 可重复失败的新任务族、补执行层必要性消融，并继续 G3 外层不可写边界/G4 崩溃与分叉测试。机制成立但 REL 效能仍未证。</p>
+        <p class="note" style="color:#aebeb7">当前焦点：R5a 准备阶段：确认性 R4 尚未放行。G4 基础跨进程读回已通过；并发实测发现 storageDomain 默认 single layout 会丢更新，per-record layout 下两个并发 key 均持久化（仅缓解验证）。控制论未决课题已登记为候选实验（REL 后先做无记忆趋同/子代理多样性）。下一步必须找到 P 可重复失败的新任务族、补执行层必要性消融，并继续 G3 外层不可写边界与 G4 崩溃/分叉测试。机制成立但 REL 效能仍未证。</p>
       </article>
       <article class="panel dark next">
         <p class="kicker">Next actions</p>
@@ -213,7 +213,8 @@ footer a{color:var(--muted)}
 <li><div><span class="file-mark">↗</span><a href="r2c/policyshift/results.json">R2c 机读结果：逐收据 ground truth 对账</a></div><code>r2c/policyshift/results.json</code></li>
 <li><div><span class="file-mark">↗</span><a href="R5-PREP-GATE.md">R5a 阶段门控：GO 准备阶段、NO-GO 确认性 R4 的条件与停止规则</a></div><code>R5-PREP-GATE.md</code></li>
 <li><div><span class="file-mark">↗</span><a href="R5A-G4-STORAGE-RESULT.md">G4 storageDomain 两进程与并发实测：基础读回通过；single layout 丢更新，per-record 保留两键</a></div><code>R5A-G4-STORAGE-RESULT.md</code></li>
-<li><div><span class="file-mark">↗</span><a href="NEXT-AFTER-REL.md">REL 之后的下一研究线：无记忆趋同与子智能体多样性（未启动）</a></div><code>NEXT-AFTER-REL.md</code></li></ul>
+<li><div><span class="file-mark">↗</span><a href="NEXT-AFTER-REL.md">REL 之后的下一研究线：无记忆趋同与子智能体多样性（未启动）</a></div><code>NEXT-AFTER-REL.md</code></li>
+<li><div><span class="file-mark">↗</span><a href="RESEARCH-BACKLOG.md">控制论研究候选登记册：未决课题、证据边界与最小实验（非结论）</a></div><code>RESEARCH-BACKLOG.md</code></li></ul>
     <p class="note">完整性：<a href="manifest.json">manifest.json</a> 记录每个发布文件的 SHA-256；远程状态与哈希的读回结果记录在账本中。</p>
   </section>
 
@@ -241,7 +242,7 @@ footer a{color:var(--muted)}
   </section>
 </main>
 <footer>
-  <span>REL · rel.self-mirror/v1 · rev 12</span>
+  <span>REL · rel.self-mirror/v1 · rev 13</span>
   <span><a href="https://github.com/DSM93721/rel-self-governance">GitHub / DSM93721</a> · <a href="https://dsm93721.github.io/rel-self-governance/">Pages</a> · built from state.json</span>
 </footer>
 </body>

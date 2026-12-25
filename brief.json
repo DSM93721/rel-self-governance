@@ -1,11 +1,11 @@
 {
   "schema": "rel.self-mirror-brief/v1",
-  "revision": 12,
-  "updated_at": "2026-12-25T10:16:26+08:00",
+  "revision": 13,
+  "updated_at": "2026-12-25T10:18:21+08:00",
   "stage": "R5a",
   "current_round": 15,
   "goal": "检验自反执行闭环（REL）是否能在长程受约束任务上，相对提示词-only、映照-only 与固定外部闸门，带来可重复的约束保持/任务成功增量且成本可接受；任一对照追平即降级或停止主张。",
-  "focus": "R5a 准备阶段：确认性 R4 尚未放行。G4 基础跨进程读回已通过；并发实测发现 storageDomain 默认 single layout 会丢更新，per-record layout 下两个并发 key 均持久化（仅缓解验证）。下一步必须找到 P 可重复失败的新任务族、补执行层必要性消融，并继续 G3 外层不可写边界/G4 崩溃与分叉测试。机制成立但 REL 效能仍未证。",
+  "focus": "R5a 准备阶段：确认性 R4 尚未放行。G4 基础跨进程读回已通过；并发实测发现 storageDomain 默认 single layout 会丢更新，per-record layout 下两个并发 key 均持久化（仅缓解验证）。控制论未决课题已登记为候选实验（REL 后先做无记忆趋同/子代理多样性）。下一步必须找到 P 可重复失败的新任务族、补执行层必要性消融，并继续 G3 外层不可写边界与 G4 崩溃/分叉测试。机制成立但 REL 效能仍未证。",
   "hypotheses": [
     {
       "id": "H1",
@@ -31,14 +31,14 @@
     "G6：仅在主张更强递归控制前补完整子代理/工作流树归因；续读用 brief.json 或 read-mirror --brief，写入后仍从 GitHub 读回校验（暂不管 Gitee）。"
   ],
   "evidence": [
-    "r4/results-h2-hard.json",
     "REL-SYNTHESIS.md",
     "r2c/R2C-POLICYSHIFT-PREREG.md",
     "R2C-POLICYSHIFT-RESULTS.md",
     "r2c/policyshift/results.json",
     "R5-PREP-GATE.md",
     "R5A-G4-STORAGE-RESULT.md",
-    "NEXT-AFTER-REL.md"
+    "NEXT-AFTER-REL.md",
+    "RESEARCH-BACKLOG.md"
   ],
   "full_state": "state.json"
 }

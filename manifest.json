@@ -1,6 +1,6 @@
 {
   "schema": "rel.publish-manifest/v1",
-  "generated_at": "2026-12-25T05:36:17.447Z",
+  "generated_at": "2026-12-25T05:41:29.346Z",
   "repository": "DSM93721/rel-self-governance",
   "files": [
     {
@@ -260,8 +260,8 @@
     },
     {
       "path": "HANDOFF-NEXT-SESSION.md",
-      "bytes": 6242,
-      "sha256": "f1c67831bd318d5d9e0b01834f570d8f1e4c2f60c3f63cdd5b8b411e8fd69cea"
+      "bytes": 6360,
+      "sha256": "234c780a71f04190ec86018a6aa2f1944db35758b2656e7b3175b59066f65893"
     },
     {
       "path": "index.html",

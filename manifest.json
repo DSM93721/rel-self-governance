@@ -1,6 +1,6 @@
 {
   "schema": "rel.publish-manifest/v1",
-  "generated_at": "2026-12-25T09:53:43.688Z",
+  "generated_at": "2026-12-25T09:56:07.322Z",
   "repository": "DSM93721/rel-self-governance",
   "files": [
     {
@@ -750,8 +750,8 @@
     },
     {
       "path": "LAB.md",
-      "bytes": 72898,
-      "sha256": "a729bc9ad6502d1d4e50e6557a910a8f22a220939e82f6521e771107453a7f5a"
+      "bytes": 72901,
+      "sha256": "ae05e9c30c0a9367abf69b9d7cbc3087fd3defa4c34fca43a4c768886098ebdc"
     },
     {
       "path": "MIRROR-PROTOCOL.md",

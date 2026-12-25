@@ -49,7 +49,10 @@
 
 | 33 | C09e：B 规则 P(fail) ≥ H(E) − log2 V(G) 的"概率 vs 比特"量纲是否成立？ | 若量纲不成立，给出两端自动通过/强制违例的数值证据，并把 B 降为 UNKNOWN 而不静默改判 | S/M，本地分析+改 check.mjs/test | DONE-判定：量纲不成立；clean H=1,VG=4→rhs=−1（自动 PASS）；violations H=2,VG=1→rhs=2（强制 VIOLATION）；B→UNKNOWN（保留 detail）；test 21/21（clean 6P+1U、violations 5V+2U）；其他规则未动 | [C09E-NOTE.md](research-trace-checker/c09e/C09E-NOTE.md)、[check.mjs](research-trace-checker/check.mjs)、[test.mjs](research-trace-checker/test.mjs) | 不再用 B 判 PASS/VIOLATION；要修正须新预注册（Fano 等需通道模型）或转 C02a |
 
+| 34 | C02a：V_D（扰动）与 V_R（检查/动作）如何定义成可测、可复现的类别格？ | 给出层级、决策等价、同层比较、成本/误杀与 variety card；本轮不跑 agent | M，纯设计 | DONE-DESIGN：四层 Λ0–Λ3；K_D/K_R/K_O 与 V=log2 K；V_O≥V_D−V_R ↔ K_O≥K_D/K_R；误杀表 6 条；schema；C02b 未跑 | [C02A-VARIETY-LATTICE.md](research-self-governance/C02A-VARIETY-LATTICE.md) | 下一步 C02b 需任务/checker 库 + prereg；先筛 P 失败 |
+
 ## 经验
+- variety 比较必须先冻结同层类别格：只对一边加密或把同义词算多类，就能伪造出满足/违反。
 - 量纲检查：「概率 vs 比特」直接比较会让规则在两端自动失效（rhs<0 必过，rhs>1 必违）；fixture 全过也不等于规则成立。
 - 预注册的筛查门能省下团队/架构臂的成本：Mini-OGAS v0 单代理 Q=1.0 → 直接弃题。
 - 先把 oracle 和种子钉死，“复现/超越”才有可复算的分母；没有分母就只是叙事。

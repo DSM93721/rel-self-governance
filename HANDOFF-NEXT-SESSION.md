@@ -21,6 +21,7 @@
 - **C12（v0 已弃题）**：C12a 预注册、C12b 存世快查（无工作复现）、C12c Mini-OGAS 模拟器+oracle（worldHash 2c221f…，oracle 114）已 DONE；C12d 单代理筛查 3/3=114，**mean Q=1.00 → 按预注册弃题**（v0 天花板），C12e/f 不跑。若续 C12 须新任务族（缺报/矛盾/动态）重新预注册。
 
 - **C09e（判定）**：B 规则 `P(fail) ≥ H(E) − log2 V(G)` 是概率 vs 比特，量纲不成立（clean rhs=−1 自动 PASS；violations rhs=2 强制 VIOLATION）；`check.mjs` 的 B 已改为 UNKNOWN（detail 保留 pFail/H_bits/V_G/rhs_bits），`test.mjs` 21/21 通过（期望更新）；以后不得用 B 判 PASS/VIOLATION。
+- **C02a（设计，未实测）**：V_D/V_R 可测类别格 v0.1 已冻结：四层 Λ0–Λ3、决策等价定义（req(d)/eff(a)）、同层比较、成本/误杀表、variety card schema；本轮不跑 agent；C02b 需任务/checker 库 + prereg。
 
 ## 下一步（按成本/速度）
 

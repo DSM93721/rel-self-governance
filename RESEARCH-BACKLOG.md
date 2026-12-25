@@ -35,8 +35,8 @@
 | C09e | B 的“概率≥比特”量纲/尺度问题 | **DONE**：量纲不成立 → B 改 UNKNOWN | S/M，理论+数值 | P∈[0,1] vs bits：clean rhs=−1 自动 PASS、violations rhs=2 强制 VIOLATION；B 已改 UNKNOWN（保留 detail）；test 21/21 | [C09E-NOTE.md](../research-trace-checker/c09e/C09E-NOTE.md) |
 | C01c | 真实质量/错误相关的小型有真值任务 | TODO | M/L | 不用 ARC/自造天花板题；至少 20–30 题或真实交付物；测 Q、错误相关、唯有效贡献、成本 | 任务设计 |
 | C01d | 跨模型/不同 evidence/tool 的异质臂 | BLOCKED（本机只有 deepseek-official/deepseek-flash） | M/L | 能接第二 provider 后做同题同预算对照 | 第二模型 |
-| C02a | 定义 V_D（扰动）与 V_R（检查/动作）的可测类别格 | TODO | M | 明确类别粒度、成本与误杀；先不要直接跑 agent | 任务/checker 库 |
-| C02b | V_R<V_D 合成因子实验 | TODO | M/L | 预测残差下降失败；对照 V_R≥V_D | 任务/checker 库 |
+| C02a | 定义 V_D（扰动）与 V_R（检查/动作）的可测类别格 | **DONE-DESIGN** | M，纯设计（不跑 agent） | 四层 Λ0–Λ3、决策等价、同层比较、成本/误杀表、variety card schema；C02b 未跑 | [C02A-VARIETY-LATTICE.md](C02A-VARIETY-LATTICE.md) |
+| C02b | V_R<V_D 合成因子实验 | TODO（C02a 已过；需任务/checker 库+prereg） | M/L | 预测残差下降失败；对照 V_R≥V_D | 任务/checker 库 |
 | C03b | GRT 登记卡 vs 等长控制提示设计 A/B | BLOCKED（先筛有区分力任务） | M | 按 C03a rubric 盲评 + 控制字数；H2/H3 天花板已示无头寸 | C03a + 有区分力任务 |
 | C04b | 注入硬触发/噪声，测到达延迟/漏报/误报 | READY（先确认运行中载体） | M/L | 按 C04a §5：真触发 L≤1 且回执；诱饵 0 误报；漏 1 条即通道无效 | C04a + 事件注入 + `alarm_emit` 载体 |
 | C06a | 最小黑板/认领介质原型（并发写保护） | TODO | M | 任务认领原子性、更新冲突检测、成本记录 | 原型 |
@@ -60,7 +60,7 @@
 
 1. **C04a**（S，无新模型调用）——DONE-DESIGN：algedonic 契约已冻结，见 [C04A-ALGEDONIC-CONTRACT.md](C04A-ALGEDONIC-CONTRACT.md)；C04b 待确认运行中载体。
 2. **C03a / C09d**（S）——C03a DONE-DESIGN（rubric 信度未验）；C09d DONE-PARTIAL（checker 15/15，C04B 计划 spend 空→UNKNOWN）。**下一步：C04b（先确认运行中载体）或 C03b 筛有区分力任务**。
-3. **C09e / C02a**（S/M）——先把“不可测量/量纲问题”定义清楚，再跑真实数据。
+3. **C09e / C02a**（S/M）——C09e DONE（B→UNKNOWN）；C02a DONE-DESIGN（量纲与 variety 类别格已冻结）；下一步 C02b 需任务/checker 库 + prereg。
 4. **C01c / C03b / C06a / C07b**（M）——需要小型真值任务或原型；C05、C10、跨模型仍阻塞。
 5. **C12**（新线）——C12a/b/c/d 已 DONE：v0 单代理 Q=1.00 → 按预注册**弃题**，C12e/f 不跑。若续 C12 须新任务族（缺报/矛盾/动态）重新预注册；否则回到 C09e/C02a 等 S/M。
 

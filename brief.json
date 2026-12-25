@@ -1,11 +1,11 @@
 {
   "schema": "rel.self-mirror-brief/v1",
-  "revision": 9,
-  "updated_at": "2026-12-25T09:47:31+08:00",
+  "revision": 10,
+  "updated_at": "2026-12-25T09:50:26+08:00",
   "stage": "R3",
-  "current_round": 10,
+  "current_round": 11,
   "goal": "检验自反执行闭环（REL）是否能在长程受约束任务上，相对提示词-only、映照-only 与固定外部闸门，带来可重复的约束保持/任务成功增量且成本可接受；任一对照追平即降级或停止主张。",
-  "focus": "R4c 更难 H2 仍天花板：F 3/3、S 3/3，两轮 H2 pilot 都无区分力，停止在 SelfAudit 上重复；H2 仍无支持证据。本轮加 mirror brief.json（约1.95KB vs state 8.1KB）与 read-mirror --brief 降低续读开销。下一步是真正需要不同检查器覆盖的动态/多任务家族，而非继续加同一类样本。",
+  "focus": "阶段综合：机制成立（soft REL-0 + 数字镜像 + 真实 steer/typed feedback），REL 效能未证；R4b/R4c H2 两次天花板，无自选优势。下一步换动态/多任务任务族并做确认性 R4 四臂；停止在 SelfAudit 堆样本。",
   "hypotheses": [
     {
       "id": "H1",
@@ -31,14 +31,14 @@
     "续读用 brief.json / read-mirror --brief；完整 state.json 仅在需要计划细节时读；镜像写后仍在 GitHub/Gitee 读回校验。"
   ],
   "evidence": [
-    "r4/R4A-GATE-CAUSAL-PREREG.md",
     "R4A-GATE-CAUSAL-RESULTS.md",
     "r4/R4B-H2-PREREG.md",
     "R4B-H2-RESULTS.md",
     "r4/results-h2.json",
     "r4/R4C-H2-HARD-PREREG.md",
     "R4C-H2-HARD-RESULTS.md",
-    "r4/results-h2-hard.json"
+    "r4/results-h2-hard.json",
+    "REL-SYNTHESIS.md"
   ],
   "full_state": "state.json"
 }

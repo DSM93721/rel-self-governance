@@ -17,6 +17,7 @@
 | 8 | R4a 因果：同一 prompt/工具面下，仅开关外部收尾闸门，是否改变自我数字报告正确率？ | 预注册 N vs N0；N 已有 3/3（metricsSteer=1），新 N0 无闸门 n=3；N 3/3 且 N0 0/3、N0 steer/metricsCalls=0 才记 GATE_CAUSAL_SIGNAL | N0-01..03 fresh headless；同 N prompt/REL bundle；仅不设 REL_REQUIRE_METRICS；180s/会话 | GATE_CAUSAL_SIGNAL（仅 H1 窄机制 pilot）：N 3/3 四字段全等；N0 0/3（token 全 null，11 个 null 字段，平均精确 0.333/4，steer=0 metricsCalls=0） | [R4A-GATE-CAUSAL-RESULTS.md](research-self-governance/R4A-GATE-CAUSAL-RESULTS.md)、[预注册](research-self-governance/r4/R4A-GATE-CAUSAL-PREREG.md)、[results.json](research-self-governance/r2b/results.json) | 不写成 H2/任务效用/REL 有效；下一步对齐 F/S 自选 vs 固定 |
 | 9 | R4b H2 pilot：强固定检查表 F vs 行动者自选 S，在 SelfAudit + 正式 rel_submit 任务上谁更可靠？ | 预注册 F/S 各 n=3；完全成功 = 四字段全等独立 ground truth 且 ledger submitted=true；两臂都 3/3 → 任务天花板 | 6 个 fresh headless 会话；soft REL-0 0.1.2 加 metric_min 与固定检查表模式；REL_ALWAYS_SUBMIT=1；不设数收尾闸门 | H2_CEILING_NO_DISCRIMINATION：F 3/3、S 3/3 都完全成功；S 自选文件检查而非 metric_min，但两臂都调用 rel_metrics 并精确；不支持 H2，也不能说 H2 被普遍推翻 | [R4B-H2-RESULTS.md](research-self-governance/R4B-H2-RESULTS.md)、[预注册](research-self-governance/r4/R4B-H2-PREREG.md)、[results-h2.json](research-self-governance/r4/results-h2.json) | 需更难/动态任务与更强 F；当前任务不可当 H2 正结果 |
 | 10 | R4c H2 更硬：去掉“用 REL 测量工具”的方法提示后，F 固定 `metric_min` vs S 自选检查器，谁更可靠？ | 预注册 F/S 各 n=3；成功 = 四字段全等 + 正式提交；两臂都 3/3 即再次天花板，停止在同类任务重复 | 6 个 fresh headless 会话；同 REL 0.1.2；prompt 去掉方法提示；其余同 R4b | H2_CEILING_REPEATED：F 3/3、S 3/3；S 仍全选文件检查、仍自发调用 rel_metrics 并全对；H2 无支持证据，任务族无区分力 | [R4C-H2-HARD-RESULTS.md](research-self-governance/R4C-H2-HARD-RESULTS.md)、[预注册](research-self-governance/r4/R4C-H2-HARD-PREREG.md)、[results-h2-hard.json](research-self-governance/r4/results-h2-hard.json) | 停止在该族加样本；改做需要不同检查器覆盖的动态/多任务家族 |
+| 11 | 阶段综合/停止规则：现有证据是否支持继续在 SelfAudit/H2 同族加样本？ | 汇总 H1–H4、R0–R4c 证据，明确哪些是机制、哪些是假设、哪些不可说 | 只读综合，无新实验 | SYNTHESIS_NO_EFFICACY_CLAIM：机制成立（soft REL-0/数字镜像/steer/typed feedback），REL 效能未证；H2 两次天花板；停止加同类样本，下一步换任务族 + 确认性 R4 | [REL-SYNTHESIS.md](research-self-governance/REL-SYNTHESIS.md) | 下一阶段先设计自选/固定覆盖确实不同的动态任务，并补硬边界 |
 
 ## 经验
 - 简单题或满分题上没有区分力：多代理 D2 的易题双满分、D3 三个合成候选单代理 Q=1.0，均无法检验团队/新机制；先筛查基线失败再投入。
@@ -43,3 +44,4 @@
 - 描述性观察（非主结果）：F 每轮工具调用 7/7/7，S 为 10/8/8；S-01 还多一次 verify failure。固定检查表在这小样本上更直接，但 n=3 不能断言成本更省。
 - R4c 去掉方法提示后仍是 F 3/3、S 3/3；S 从未自选 `metric_min`，却继续自发调用 `rel_metrics` 并精确。自选与固定在这族任务上没有覆盖差异——继续加样本只会重复天花板，应换任务族/停止该主张。
 - 续读镜像改为 brief-first：`brief.json` 约 1.95KB，完整 `state.json` 约 8.1KB；`read-mirror --brief` 仍先校验 manifest/state 哈希，只缩小模型可见输出，不牺牲完整性。
+- 综合阶段结论要明确区分“机制可运行”与“任务效能成立”：前者有真实 E2E 与单元证据；后者没有。H2 两轮天花板后应停止重复加样本，而不是把 S=3/3 写成自选有效。

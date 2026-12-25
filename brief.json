@@ -1,11 +1,11 @@
 {
   "schema": "rel.self-mirror-brief/v1",
-  "revision": 22,
-  "updated_at": "2026-12-25T11:04:35+08:00",
-  "stage": "R5a",
-  "current_round": 26,
+  "revision": 23,
+  "updated_at": "2026-12-25T11:08:15+08:00",
+  "stage": "C01",
+  "current_round": 27,
   "goal": "检验自反执行闭环（REL）是否能在长程受约束任务上，相对提示词-only、映照-only 与固定外部闸门，带来可重复的约束保持/任务成功增量且成本可接受；任一对照追平即降级或停止主张。",
-  "focus": "R5a：BudgetReply 已停止加样（H2 天花板）。G4 fork 实测通过：fork 子会话 ID 独立且 ownRecord=null，按 sessionId 的账本不自动继承；全局 domain 可共享。G4 最小持久化/崩溃/重开/fork 均已测；G3 外层不可写边界仍 BLOCKED（本机无独立低权限 principal/容器）。确认性 R4 未放行；下一步仍需外部隔离环境，或改做新任务族的 G1。",
+  "focus": "C01 行为多样性 pilot 01（用户转向，REL 主线因 G3 外部隔离阻塞暂挂，RESULT 未撤）：8 个独立 fresh 子代理、固定 12 项风险清单、各选 top-5。Clone 臂 mean pairwise Jaccard=0.5179（未达预注册0.60）、union 8/12、consensus 2、unique 2；Role 臂 Jaccard=0.2427、union 12/12、consensus 0、unique 6；ΔJaccard=-0.2752、Δunion=+4，出现角色多样性信号。仅单场景 n=4，不是错误相关/质量或“无记忆趋同”的证明；REL 结论不变。",
   "hypotheses": [
     {
       "id": "H1",
@@ -25,19 +25,20 @@
     }
   ],
   "next_actions": [
-    "G3 硬件/OS 前置阻塞：需用户/管理员提供一个独立低权限运行账户或容器/VM（插件/profile/账本后端对被试只读）；在到位前不宣称外层不可写或强自控。可先另建带 subagent_fork 的隔离 profile 做 G4 fork 语义测试；换新任务族前先完成这些硬边界。",
+    "C01 下一步：用同一冻结任务复制到更多场景/新样本，加不同证据/工具/模型臂，测有效缺陷覆盖、错误相关与真实任务质量；不把角色多样性直接写成更准确。",
+    "REL 主线暂挂：G3 仍需独立低权限账户或容器/VM；在到位前不宣称外层不可写或强自控；R4 未放行。",
     "G3：构造被试不可写的独立受限 profile/OS 边界并做越权改写实测；G4 还剩 fork 语义，若迁移 storageDomain 必须用 per-record 或跨进程锁，不能把单写者快照当多写账本。",
     "G6：仅在主张更强递归控制前补完整子代理/工作流树归因；续读用 brief.json 或 read-mirror --brief，写入后仍从 GitHub 读回校验（暂不管 Gitee）。"
   ],
   "evidence": [
-    "R5A-BUDGETAUDIT-P-RESULTS.md",
-    "R5A-BUDGETGATE-R-RESULTS.md",
     "R5A-BUDGETGATE-S-RESULTS.md",
     "R5A-BUDGETREPLY-P-RESULTS.md",
     "R5A-BUDGETREPLY-RF-RESULTS.md",
     "R5A-BUDGETREPLY-S-RESULTS.md",
     "G3-BOUNDARY-FEASIBILITY.md",
-    "R5A-G4-STORAGE-RESULT.md"
+    "R5A-G4-STORAGE-RESULT.md",
+    "behavioral-diversity/PREREG-PILOT-01.md",
+    "behavioral-diversity/PILOT01-RESULTS.md"
   ],
   "full_state": "state.json"
 }

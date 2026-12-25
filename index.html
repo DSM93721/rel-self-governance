@@ -105,10 +105,10 @@ footer a{color:var(--muted)}
       <div class="stamp">mirror snapshot</div>
       <div class="big">研究进行中</div>
       <dl class="meta">
-        <dt>stage</dt><dd>R5a · round 26</dd>
+        <dt>stage</dt><dd>C01 · round 27</dd>
         <dt>schema</dt><dd>rel.self-mirror/v1</dd>
-        <dt>revision</dt><dd>22</dd>
-        <dt>updated</dt><dd>2026-12-25T11:04:35+08:00</dd>
+        <dt>revision</dt><dd>23</dd>
+        <dt>updated</dt><dd>2026-12-25T11:08:15+08:00</dd>
       </dl>
       <p style="margin-top:1rem"><span class="status-pill"><b></b>公开状态可读回</span></p>
     </aside>
@@ -120,11 +120,12 @@ footer a{color:var(--muted)}
       <article class="panel dark goal">
         <p class="kicker">Current goal</p>
         <p>检验自反执行闭环（REL）是否能在长程受约束任务上，相对提示词-only、映照-only 与固定外部闸门，带来可重复的约束保持/任务成功增量且成本可接受；任一对照追平即降级或停止主张。</p>
-        <p class="note" style="color:#aebeb7">当前焦点：R5a：BudgetReply 已停止加样（H2 天花板）。G4 fork 实测通过：fork 子会话 ID 独立且 ownRecord=null，按 sessionId 的账本不自动继承；全局 domain 可共享。G4 最小持久化/崩溃/重开/fork 均已测；G3 外层不可写边界仍 BLOCKED（本机无独立低权限 principal/容器）。确认性 R4 未放行；下一步仍需外部隔离环境，或改做新任务族的 G1。</p>
+        <p class="note" style="color:#aebeb7">当前焦点：C01 行为多样性 pilot 01（用户转向，REL 主线因 G3 外部隔离阻塞暂挂，RESULT 未撤）：8 个独立 fresh 子代理、固定 12 项风险清单、各选 top-5。Clone 臂 mean pairwise Jaccard=0.5179（未达预注册0.60）、union 8/12、consensus 2、unique 2；Role 臂 Jaccard=0.2427、union 12/12、consensus 0、unique 6；ΔJaccard=-0.2752、Δunion=+4，出现角色多样性信号。仅单场景 n=4，不是错误相关/质量或“无记忆趋同”的证明；REL 结论不变。</p>
       </article>
       <article class="panel dark next">
         <p class="kicker">Next actions</p>
-        <ol><li>G3 硬件/OS 前置阻塞：需用户/管理员提供一个独立低权限运行账户或容器/VM（插件/profile/账本后端对被试只读）；在到位前不宣称外层不可写或强自控。可先另建带 subagent_fork 的隔离 profile 做 G4 fork 语义测试；换新任务族前先完成这些硬边界。</li>
+        <ol><li>C01 下一步：用同一冻结任务复制到更多场景/新样本，加不同证据/工具/模型臂，测有效缺陷覆盖、错误相关与真实任务质量；不把角色多样性直接写成更准确。</li>
+<li>REL 主线暂挂：G3 仍需独立低权限账户或容器/VM；在到位前不宣称外层不可写或强自控；R4 未放行。</li>
 <li>G3：构造被试不可写的独立受限 profile/OS 边界并做越权改写实测；G4 还剩 fork 语义，若迁移 storageDomain 必须用 per-record 或跨进程锁，不能把单写者快照当多写账本。</li>
 <li>G6：仅在主张更强递归控制前补完整子代理/工作流树归因；续读用 brief.json 或 read-mirror --brief，写入后仍从 GitHub 读回校验（暂不管 Gitee）。</li></ol>
       </article>
@@ -174,7 +175,8 @@ footer a{color:var(--muted)}
 <li class="route-item done"><div class="route-top"><span class="route-id">R3</span><span class="route-tag">已过</span></div><h3>最小原型</h3><p>实现 REL-0 的自缚闸门与证据账</p></li>
 <li class="route-item done"><div class="route-top"><span class="route-id">R4</span><span class="route-tag">已过</span></div><h3>四臂 pilot</h3><p>P/R/F/S 消融后决定继续、收窄或停止</p></li>
 <li class="route-item done"><div class="route-top"><span class="route-id">R5</span><span class="route-tag">已过</span></div><h3>递归扩展</h3><p>R4 过门后才检验子智能体治理</p></li>
-<li class="route-item active"><div class="route-top"><span class="route-id">R5a</span><span class="route-tag">当前</span></div><h3>门控与边界准备</h3><p>先找 P 可重复失败的新任务族；补不可写边界、持久化与完整树归因</p></li></ol>
+<li class="route-item done"><div class="route-top"><span class="route-id">R5a</span><span class="route-tag">已过</span></div><h3>门控与边界准备</h3><p>先找 P 可重复失败的新任务族；补不可写边界、持久化与完整树归因</p></li>
+<li class="route-item active"><div class="route-top"><span class="route-id">C01</span><span class="route-tag">当前</span></div><h3>行为多样性与无记忆趋同</h3><p>独立 fresh 子代理是否趋同；CLONE vs ROLE 选择多样性 pilot</p></li></ol>
   </section>
 
   <section id="evidence" aria-labelledby="evidence-title">
@@ -221,7 +223,9 @@ footer a{color:var(--muted)}
 <li><div><span class="file-mark">↗</span><a href="R5A-BUDGETREPLY-RF-RESULTS.md">BudgetReply G2：R 2/3 与 F-like gate 3/3 对照；guard 触发证据与边界</a></div><code>R5A-BUDGETREPLY-RF-RESULTS.md</code></li>
 <li><div><span class="file-mark">↗</span><a href="R5A-BUDGETREPLY-S-RESULTS.md">BudgetReply H2：S 自选绑定预留 3/3，追平 F；pilot 天花板，无自选增量</a></div><code>R5A-BUDGETREPLY-S-RESULTS.md</code></li>
 <li><div><span class="file-mark">↗</span><a href="G3-BOUNDARY-FEASIBILITY.md">G3 外层不可写边界：本机当前权限/隔离能力 BLOCKED，需独立低权限 principal</a></div><code>G3-BOUNDARY-FEASIBILITY.md</code></li>
-<li><div><span class="file-mark">↗</span><a href="R5A-G4-STORAGE-RESULT.md">G4 storageDomain：读回、并发、崩溃、重开、fork 语义实测总记录</a></div><code>R5A-G4-STORAGE-RESULT.md</code></li></ul>
+<li><div><span class="file-mark">↗</span><a href="R5A-G4-STORAGE-RESULT.md">G4 storageDomain：读回、并发、崩溃、重开、fork 语义实测总记录</a></div><code>R5A-G4-STORAGE-RESULT.md</code></li>
+<li><div><span class="file-mark">↗</span><a href="behavioral-diversity/PREREG-PILOT-01.md">C01 行为多样性 pilot 01 预注册：独立 fresh 子代理、固定风险清单、克隆 vs 角色</a></div><code>behavioral-diversity/PREREG-PILOT-01.md</code></li>
+<li><div><span class="file-mark">↗</span><a href="behavioral-diversity/PILOT01-RESULTS.md">C01 pilot 01 结果：clone Jaccard 0.5179/union 8；role 0.2427/union 12；仅描述性</a></div><code>behavioral-diversity/PILOT01-RESULTS.md</code></li></ul>
     <p class="note">完整性：<a href="manifest.json">manifest.json</a> 记录每个发布文件的 SHA-256；远程状态与哈希的读回结果记录在账本中。</p>
   </section>
 
@@ -249,7 +253,7 @@ footer a{color:var(--muted)}
   </section>
 </main>
 <footer>
-  <span>REL · rel.self-mirror/v1 · rev 22</span>
+  <span>REL · rel.self-mirror/v1 · rev 23</span>
   <span><a href="https://github.com/DSM93721/rel-self-governance">GitHub / DSM93721</a> · <a href="https://dsm93721.github.io/rel-self-governance/">Pages</a> · built from state.json</span>
 </footer>
 </body>

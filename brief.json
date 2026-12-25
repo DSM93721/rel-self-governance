@@ -1,11 +1,11 @@
 {
   "schema": "rel.self-mirror-brief/v1",
-  "revision": 59,
-  "updated_at": "2026-12-25T19:40:39.066+08:00",
-  "stage": "Executable cybernetics heritage CALG-01/03 evidence uploaded — next DSH plugin/local-model application; 主目标 blocked",
-  "current_round": 93,
+  "revision": 60,
+  "updated_at": "2026-12-25T20:09:34.346+08:00",
+  "stage": "ALGE-DSH Phase 1 released: default-off tool-algedonic row in dsh-superop 0.7.0; Phase0 replay + Phase1B smoke; 主目标 blocked",
+  "current_round": 98,
   "goal": "检验自反执行闭环（REL）是否能在长程受约束任务上，相对提示词-only、映照-only 与固定外部闸门，带来可重复的约束保持/任务成功增量且成本可接受；任一对照追平即降级或停止主张。",
-  "focus": "H83–H92 可执行控制论遗产：CALG-01 在 L2/K2/θ4、seeds1..30 为 GO-CALG-01（D meanLoss30.229→A5.299，减82.47%，30/30胜，恢复1.617→0.225期，F=0；独立 replica pass、mismatches0、630字段）。CALG-02 首版网格因分类断言/标签冲突 INVALID-GRID 保留（18 CAPPED/12 GO/6 NO-ADVANTAGE）；CALG-03 新 seeds31..60、修正分类为 GRID03-COMPLETE（18/12/6；L2/3 θ4/6 12/12 GO，θ8 6/6无信号 A=D；L0 D=F CAPPED；L1 D损失<1%容量 CAPPED）。只是人为小世界机制试点，不是历史复原/经济/LLM能力律；可视化已本地生成。下一步把这些机制翻译到 DSH 插件/本机模型（例外优先、有限优先级、延迟/预算/稳定性），尚未写应用代码。前段 H77 REFUTED 与 H78 settledOnly SUPPORTED-02 保留；主目标仍 blocked。",
+  "focus": "H95–H98：ALGE-DSH Phase0 回放 5 日志目录/35 会话/221 tool calls/117 usage steps。48 个显式 ok:false 全是 claim_task already-claimed；未分类错误连击会在 2 个正常 v4 子会话误触发，fatal 分类后 0；strict 15000 token 阈值在 1 个长 root steps6–10 误触发 5 次，20000 在本语料 0；重复规则 0 触发但无真实正例。Phase1 实现默认关闭 tool-algedonic 行（0.7.0）：可信事件→规则核心→最近 live 父/root→至多 k 条 ALGEDONIC DIGEST→algedonic_ack→JSONL log+单写者 pending/seen/acked sidecar；advisory only。单测 algedonic12/12、control+algedonic36/36。原 Phase1 smoke 因 test patch 漏挂 tool-superop 记 REFUTED 保留；新预注册 Phase1B 只修挂载，10/10 SUPPORTED-PHASE1-MECH（exit0/28.318s，2 相同 sop calls→REPEATED_TOOL_CALL→digest→ACK→ALGE_ACKED）。未证子→父真实E2E、fatal/token E2E、K>1、LLM效率/生产安全。阶段同步三仓并完善 dsh-superop GitHub 描述/topics/README/docs/package keywords。",
   "hypotheses": [
     {
       "id": "H1",
@@ -25,6 +25,7 @@
     }
   ],
   "next_actions": [
+    "ALGE-DSH Phase 1 已发布到 dsh-superop 0.7.0：默认关闭 advisory 插件和搜索元数据已更新；下一合法实验是新预注册的子→父真实 E2E、fatal error streak + already-claimed 诱饵、token spike + 长上下文诱饵；再评估 digest 对 token/上下文/模型质量的影响，不把机制 smoke 写成 LLM 增益。",
     "遗产研究包已上传：下一步写 DSH 插件/本机模型应用设计（CALG 的机制翻译：例外优先的运行时状态/预算/延迟告警，有限优先级与去抖，局部代理自治 vs 中央协调，先做无 LLM 的可观测原型/预注册，不把 CALG-01 GO 写成已部署功能或 LLM 增益）。",
     "C06B-CL01 已整组 REFUTED，不重跑同题/不改 cap 追绿；若另做新预注册，须先明确 alarm measured 是触发时快照还是两子最终汇总（或把 inject 推迟到两子完成后），并保留本次失败。C06b v4 成本差仍未预注册复现。",
     "C06b 完整对照：需要带质量/异步/成本惩罚且自然语言 prompt-only 确实失败的任务；v3 只是无消息下界，不可外推黑板一般增益。",
@@ -34,14 +35,14 @@
     "C05/C10/C01d 需第二模型/受限环境/困难任务；C04b tree monitor 加固已完成（M1–M4），余下真实嵌套孙 E2E、实时来源流、提交动作缺失与多写/崩溃瞬间仍属未测工程扩展；单写者 sidecar 不可当多进程事务。"
   ],
   "evidence": [
-    "c06b-control-loop/results-control-loop.json",
-    "c06b-control-loop-02/C06B-CONTROL-LOOP-02-PREREG.md",
-    "c06b-control-loop-02/RESULT.md",
-    "c06b-control-loop-02/results-control-loop-02.json",
     "heritage-exec/HERITAGE-EXEC-01-CHARTER.md",
     "heritage-exec/calg01/CALG01-RESULT.md",
     "heritage-exec/calg01/CALG02-GRID-RESULT.md",
-    "heritage-exec/calg01/CALG03-GRID-RESULT.md"
+    "heritage-exec/calg01/CALG03-GRID-RESULT.md",
+    "heritage-exec/algodsh/ALGE-DSH-PHASE0-RESULT.md",
+    "heritage-exec/algodsh/ALGE-DSH-PHASE1-RESULT.md",
+    "heritage-exec/algodsh/results-phase1b.json",
+    "heritage-exec/DSH-APPLICATION-NOTE.md"
   ],
   "full_state": "state.json"
 }

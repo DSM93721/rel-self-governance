@@ -1,0 +1,76 @@
+{
+  "schema": "algodsh.phase1.result/v1",
+  "verdict": "REFUTED",
+  "allPass": false,
+  "checks": [
+    {
+      "name": "run exits zero without timeout/spawn error",
+      "ok": true
+    },
+    {
+      "name": "exactly one root session and parsed logs",
+      "ok": true
+    },
+    {
+      "name": "at least two successful sop calls with identical expected math:eval args",
+      "ok": false
+    },
+    {
+      "name": "exactly one REPEATED_TOOL_CALL exception, target root",
+      "ok": false
+    },
+    {
+      "name": "exactly one digest containing that exception id",
+      "ok": false
+    },
+    {
+      "name": "root raw log contains injected digest with exact id",
+      "ok": false
+    },
+    {
+      "name": "exactly one algedonic_ack call with matching id/ACK and successful result",
+      "ok": false
+    },
+    {
+      "name": "exactly one matching ACK log record",
+      "ok": false
+    },
+    {
+      "name": "final contains ALGE_ACKED",
+      "ok": false
+    },
+    {
+      "name": "bundle default keeps tool-algedonic enabled:false",
+      "ok": true
+    }
+  ],
+  "meta": {
+    "schema": "algodsh.phase1.run/v1",
+    "at": "2026-12-25T12:04:24.832Z",
+    "elapsedMs": 25399,
+    "exit": 0,
+    "timedOut": false,
+    "spawnError": null,
+    "preregSha256": "adcfc99ccc3538eb389818cff557b5ab6e9d98cc17fff02e439b67ff7788edbe",
+    "patchSha256": "7bf6f1cbf4451d567383c58046a0569c732ff28cd94f34c222526e24cdba6a0e"
+  },
+  "finalText": "I can't complete the prescribed steps because the `sop` tool is not available in this session. The exposed toolset is: `algedonic_ack`, `apply_patch`, `create_goal`, `edit`, `get_goal`, `glob`, `grep`, `job_kill`, `job_list`, `job_output`, `list_agents`, `pwsh`, `read`, `read_image`, `send_message`, `skill`, `subagent`, `subagent_fork`, `todo_write`, `update_goal`, `wait_agent`, `web_fetch`, `web_search`, `workflow`.\n\nSince no `sop` tool exists, I could not issue the two required `sop` calls, and I have called no tools at all (per your instruction not to use any other tools). Consequently, neither required exact reply applies: two `sop` calls never returned, and no `[ALGEDONIC DIGEST` message appeared. If the `sop` tool is supposed to be registered for this smoke run, it appears to be missing from the session.",
+  "exception": null,
+  "digests": [],
+  "acks": [],
+  "sopCallCount": 0,
+  "ackCall": null,
+  "ackResult": null,
+  "hasDigestMessage": false,
+  "defaultOff": true,
+  "paths": {
+    "evidence": "research-heritage-exec/algodsh/evidence-phase1",
+    "log": null
+  },
+  "sha256": {
+    "prereg": "adcfc99ccc3538eb389818cff557b5ab6e9d98cc17fff02e439b67ff7788edbe",
+    "patch": "7bf6f1cbf4451d567383c58046a0569c732ff28cd94f34c222526e24cdba6a0e",
+    "log": null,
+    "state": null
+  }
+}

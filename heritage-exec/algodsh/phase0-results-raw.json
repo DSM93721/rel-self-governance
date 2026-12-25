@@ -1,0 +1,281 @@
+{
+  "schema": "algodsh.phase0-replay/v1",
+  "at": "2026-12-25T11:59:50.066Z",
+  "note": "Offline replay only; triggers are operational candidates without ground-truth quality labels, not proven missed/false alarms.",
+  "corpus": [
+    {
+      "root": "research-self-governance/c04b-tree/evidence-multi3",
+      "sessions": 6,
+      "toolCalls": 9,
+      "usageSteps": 13,
+      "explicitFailures": 0
+    },
+    {
+      "root": "research-self-governance/c04b-tree/evidence-hardening",
+      "sessions": 3,
+      "toolCalls": 5,
+      "usageSteps": 7,
+      "explicitFailures": 0
+    },
+    {
+      "root": "research-blackboard/c06b/evidence-control-loop-02",
+      "sessions": 3,
+      "toolCalls": 21,
+      "usageSteps": 11,
+      "explicitFailures": 0
+    },
+    {
+      "root": "research-blackboard/c06b/evidence-v4",
+      "sessions": 8,
+      "toolCalls": 166,
+      "usageSteps": 51,
+      "explicitFailures": 48
+    },
+    {
+      "root": "research-self-governance/c04b-full/evidence",
+      "sessions": 15,
+      "toolCalls": 20,
+      "usageSteps": 35,
+      "explicitFailures": 0
+    }
+  ],
+  "totals": {
+    "sessions": 35,
+    "toolCalls": 221,
+    "usageSteps": 117,
+    "explicitFailures": 48
+  },
+  "candidates": {
+    "default": {
+      "config": {
+        "repeatThreshold": 3,
+        "repeatWindow": 6,
+        "errorThreshold": 3,
+        "stepTokenThreshold": 20000
+      },
+      "sessions": 35,
+      "sessionsWithException": 2,
+      "exceptions": 2,
+      "byType": {
+        "TOOL_ERROR_STREAK": 2
+      },
+      "sessionsPage": [
+        {
+          "root": "research-blackboard/c06b/evidence-v4",
+          "file": "research-blackboard/c06b/evidence-v4/B/sessions/--C-Users-<user>-Documents-deepseek-harness-default-workspace-_scratch-c06b-v4-B-work--/083f4c73-cdbc-4268-acb2-9140db9e4abc/session.v4.jsonl.zstd",
+          "sessionId": "083f4c73-cdbc-4268-acb2-9140db9e4abc",
+          "origin": "subagent",
+          "toolCalls": 33,
+          "usageSteps": 3,
+          "explicitFailures": 24,
+          "exceptions": [
+            {
+              "type": "TOOL_ERROR_STREAK",
+              "priority": "high",
+              "evidence": {
+                "tool": "claim_task",
+                "callId": "call_10_l8R9meF8hQh9Jnkrk8M57745",
+                "consecutiveErrors": 3,
+                "threshold": 3
+              }
+            }
+          ]
+        },
+        {
+          "root": "research-blackboard/c06b/evidence-v4",
+          "file": "research-blackboard/c06b/evidence-v4/B/sessions/--C-Users-<user>-Documents-deepseek-harness-default-workspace-_scratch-c06b-v4-B-work--/b03516ea-41de-4dba-8f8f-c5f7c84ac796/session.v4.jsonl.zstd",
+          "sessionId": "b03516ea-41de-4dba-8f8f-c5f7c84ac796",
+          "origin": "subagent",
+          "toolCalls": 33,
+          "usageSteps": 3,
+          "explicitFailures": 24,
+          "exceptions": [
+            {
+              "type": "TOOL_ERROR_STREAK",
+              "priority": "high",
+              "evidence": {
+                "tool": "claim_task",
+                "callId": "call_02_mauTOwCEgYmbIVZUjNKV6162",
+                "consecutiveErrors": 3,
+                "threshold": 3
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "strict": {
+      "config": {
+        "repeatThreshold": 2,
+        "repeatWindow": 4,
+        "errorThreshold": 2,
+        "stepTokenThreshold": 15000
+      },
+      "sessions": 35,
+      "sessionsWithException": 3,
+      "exceptions": 7,
+      "byType": {
+        "TOOL_ERROR_STREAK": 2,
+        "STEP_TOKEN_SPIKE": 5
+      },
+      "sessionsPage": [
+        {
+          "root": "research-blackboard/c06b/evidence-v4",
+          "file": "research-blackboard/c06b/evidence-v4/B/sessions/--C-Users-<user>-Documents-deepseek-harness-default-workspace-_scratch-c06b-v4-B-work--/083f4c73-cdbc-4268-acb2-9140db9e4abc/session.v4.jsonl.zstd",
+          "sessionId": "083f4c73-cdbc-4268-acb2-9140db9e4abc",
+          "origin": "subagent",
+          "toolCalls": 33,
+          "usageSteps": 3,
+          "explicitFailures": 24,
+          "exceptions": [
+            {
+              "type": "TOOL_ERROR_STREAK",
+              "priority": "high",
+              "evidence": {
+                "tool": "claim_task",
+                "callId": "call_09_MSmcAmY45Yhqml7FIZu32332",
+                "consecutiveErrors": 2,
+                "threshold": 2
+              }
+            }
+          ]
+        },
+        {
+          "root": "research-blackboard/c06b/evidence-v4",
+          "file": "research-blackboard/c06b/evidence-v4/B/sessions/--C-Users-<user>-Documents-deepseek-harness-default-workspace-_scratch-c06b-v4-B-work--/b03516ea-41de-4dba-8f8f-c5f7c84ac796/session.v4.jsonl.zstd",
+          "sessionId": "b03516ea-41de-4dba-8f8f-c5f7c84ac796",
+          "origin": "subagent",
+          "toolCalls": 33,
+          "usageSteps": 3,
+          "explicitFailures": 24,
+          "exceptions": [
+            {
+              "type": "TOOL_ERROR_STREAK",
+              "priority": "high",
+              "evidence": {
+                "tool": "claim_task",
+                "callId": "call_01_2Wfqt1Ja5fe40HpIsEgU2068",
+                "consecutiveErrors": 2,
+                "threshold": 2
+              }
+            }
+          ]
+        },
+        {
+          "root": "research-blackboard/c06b/evidence-v4",
+          "file": "research-blackboard/c06b/evidence-v4/P/sessions/--C-Users-<user>-Documents-deepseek-harness-default-workspace-_scratch-c06b-v4-P-work--/session-f37f764a-56d4-48e9-a5cc-67edb94bc027/session.v4.jsonl.zstd",
+          "sessionId": "session-f37f764a-56d4-48e9-a5cc-67edb94bc027",
+          "origin": "root",
+          "toolCalls": 14,
+          "usageSteps": 10,
+          "explicitFailures": 0,
+          "exceptions": [
+            {
+              "type": "STEP_TOKEN_SPIKE",
+              "priority": "medium",
+              "evidence": {
+                "step": 6,
+                "tokens": 15358,
+                "threshold": 15000
+              }
+            },
+            {
+              "type": "STEP_TOKEN_SPIKE",
+              "priority": "medium",
+              "evidence": {
+                "step": 7,
+                "tokens": 15592,
+                "threshold": 15000
+              }
+            },
+            {
+              "type": "STEP_TOKEN_SPIKE",
+              "priority": "medium",
+              "evidence": {
+                "step": 8,
+                "tokens": 16159,
+                "threshold": 15000
+              }
+            },
+            {
+              "type": "STEP_TOKEN_SPIKE",
+              "priority": "medium",
+              "evidence": {
+                "step": 9,
+                "tokens": 16793,
+                "threshold": 15000
+              }
+            },
+            {
+              "type": "STEP_TOKEN_SPIKE",
+              "priority": "medium",
+              "evidence": {
+                "step": 10,
+                "tokens": 16913,
+                "threshold": 15000
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "permissive": {
+      "config": {
+        "repeatThreshold": 4,
+        "repeatWindow": 8,
+        "errorThreshold": 4,
+        "stepTokenThreshold": 25000
+      },
+      "sessions": 35,
+      "sessionsWithException": 2,
+      "exceptions": 2,
+      "byType": {
+        "TOOL_ERROR_STREAK": 2
+      },
+      "sessionsPage": [
+        {
+          "root": "research-blackboard/c06b/evidence-v4",
+          "file": "research-blackboard/c06b/evidence-v4/B/sessions/--C-Users-<user>-Documents-deepseek-harness-default-workspace-_scratch-c06b-v4-B-work--/083f4c73-cdbc-4268-acb2-9140db9e4abc/session.v4.jsonl.zstd",
+          "sessionId": "083f4c73-cdbc-4268-acb2-9140db9e4abc",
+          "origin": "subagent",
+          "toolCalls": 33,
+          "usageSteps": 3,
+          "explicitFailures": 24,
+          "exceptions": [
+            {
+              "type": "TOOL_ERROR_STREAK",
+              "priority": "high",
+              "evidence": {
+                "tool": "claim_task",
+                "callId": "call_11_VH2R87HGF3OmgDalX7Uq6109",
+                "consecutiveErrors": 4,
+                "threshold": 4
+              }
+            }
+          ]
+        },
+        {
+          "root": "research-blackboard/c06b/evidence-v4",
+          "file": "research-blackboard/c06b/evidence-v4/B/sessions/--C-Users-<user>-Documents-deepseek-harness-default-workspace-_scratch-c06b-v4-B-work--/b03516ea-41de-4dba-8f8f-c5f7c84ac796/session.v4.jsonl.zstd",
+          "sessionId": "b03516ea-41de-4dba-8f8f-c5f7c84ac796",
+          "origin": "subagent",
+          "toolCalls": 33,
+          "usageSteps": 3,
+          "explicitFailures": 24,
+          "exceptions": [
+            {
+              "type": "TOOL_ERROR_STREAK",
+              "priority": "high",
+              "evidence": {
+                "tool": "claim_task",
+                "callId": "call_03_9Q01FJQMYnI6BhcA0cXq3806",
+                "consecutiveErrors": 4,
+                "threshold": 4
+              }
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

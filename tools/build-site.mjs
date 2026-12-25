@@ -159,7 +159,7 @@ for (const name of [
   'results-control-loop-02.json', 'unit-test-control-loop-02.log',
 ]) putFile('c06b-control-loop-02/' + name, join(workspace, 'research-blackboard', 'c06b', name));
 putFile('c06b-control-loop-02/RESULT.md', join(workspace, 'research-blackboard', 'C06B-CONTROL-LOOP-02-RESULT.md'));
-for (const name of ['README.md', 'HERITAGE-EXEC-01-CHARTER.md']) {
+for (const name of ['README.md', 'HERITAGE-EXEC-01-CHARTER.md', 'DSH-APPLICATION-NOTE.md']) {
   putFile('heritage-exec/' + name, join(workspace, 'research-heritage-exec', name));
 }
 for (const name of [
@@ -170,6 +170,13 @@ for (const name of [
   'results.json', 'results-grid.json', 'results-grid-03.json', 'replica-calg01-check.json',
   'test-output.txt', 'execution-check.txt',
 ]) putFile('heritage-exec/calg01/' + name, join(workspace, 'research-heritage-exec', 'calg01', name));
+for (const name of [
+  'ALGE-DSH-PHASE0-RESULT.md', 'ALGE-DSH-PHASE1-RESULT.md', 'ALGE-DSH-PHASE1-PREREG.md',
+  'ALGE-DSH-PHASE1B-PREREG.md', 'phase0-replay.mjs', 'phase1-run.mjs', 'phase1b-run.mjs',
+  'algedonic-phase1.patch.yml', 'algedonic-phase1b.patch.yml',
+  'phase0-results.json', 'phase0-results-raw.json', 'results-phase1.json', 'results-phase1b.json',
+  'phase1-release-tests.log',
+]) putFile('heritage-exec/algodsh/' + name, join(workspace, 'research-heritage-exec', 'algodsh', name));
 // Optional small evidence directory.
 const evidenceDir = join(root, 'evidence');
 if (existsSync(evidenceDir)) {

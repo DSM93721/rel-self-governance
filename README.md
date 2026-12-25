@@ -8,10 +8,10 @@
 
 ## 当前
 
-- 阶段：Executable cybernetics heritage CALG-01/03 evidence uploaded — next DSH plugin/local-model application; 主目标 blocked（round 93）
+- 阶段：ALGE-DSH Phase 1 released: default-off tool-algedonic row in dsh-superop 0.7.0; Phase0 replay + Phase1B smoke; 主目标 blocked（round 98）
 - 目标：检验自反执行闭环（REL）是否能在长程受约束任务上，相对提示词-only、映照-only 与固定外部闸门，带来可重复的约束保持/任务成功增量且成本可接受；任一对照追平即降级或停止主张。
 - 假设：0/4 已检验；其余仍为 untested。
-- 状态版本：rel.self-mirror/v1 · revision 59 · updated 2026-12-25T19:40:39.066+08:00
+- 状态版本：rel.self-mirror/v1 · revision 60 · updated 2026-12-25T20:09:34.346+08:00
 
 ## 镜像读回
 

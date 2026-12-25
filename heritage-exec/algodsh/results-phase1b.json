@@ -1,0 +1,131 @@
+{
+  "schema": "algodsh.phase1b.result/v1",
+  "verdict": "SUPPORTED-PHASE1-MECH",
+  "allPass": true,
+  "checks": [
+    {
+      "name": "run exits zero without timeout/spawn error",
+      "ok": true
+    },
+    {
+      "name": "exactly one root session and parsed logs",
+      "ok": true
+    },
+    {
+      "name": "at least two successful sop calls with identical expected math:eval args",
+      "ok": true
+    },
+    {
+      "name": "exactly one REPEATED_TOOL_CALL exception, target root",
+      "ok": true
+    },
+    {
+      "name": "exactly one digest containing that exception id",
+      "ok": true
+    },
+    {
+      "name": "root raw log contains injected digest with exact id",
+      "ok": true
+    },
+    {
+      "name": "exactly one algedonic_ack call with matching id/ACK and successful result",
+      "ok": true
+    },
+    {
+      "name": "exactly one matching ACK log record",
+      "ok": true
+    },
+    {
+      "name": "final contains ALGE_ACKED",
+      "ok": true
+    },
+    {
+      "name": "bundle default keeps tool-algedonic enabled:false",
+      "ok": true
+    }
+  ],
+  "meta": {
+    "schema": "algodsh.phase1b.run/v1",
+    "at": "2026-12-25T12:05:34.322Z",
+    "elapsedMs": 28318,
+    "exit": 0,
+    "timedOut": false,
+    "spawnError": null,
+    "preregSha256": "8ce51fb02873deabe037f37c688bc58b9dda3c94e22cead63286d63b3862d0b4",
+    "patchSha256": "577e29a7bec7a47c50abb23c16fdb70d0476ea6d04094369733b73fd408754eb"
+  },
+  "finalText": "ALGE_ACKED",
+  "exception": {
+    "kind": "exception",
+    "target": "session-89c8a082-dfd9-485d-bfbd-5d6034d0978e",
+    "id": "ALG:REPEATED_TOOL_CALL:e7cba827",
+    "type": "REPEATED_TOOL_CALL",
+    "priority": "medium",
+    "sessionId": "session-89c8a082-dfd9-485d-bfbd-5d6034d0978e",
+    "at": 1798200327179,
+    "evidence": {
+      "tool": "sop",
+      "argsKey": "sop|{\"args\":{\"dp\":0,\"expr\":\"40+2\"},\"op\":\"math:eval\"}",
+      "count": 2,
+      "window": 4,
+      "callIds": [
+        "call_00_X3oMTWAye3OneeMYmtzE0191",
+        "call_01_NB8Xf13P0O6xHFj2iID99401"
+      ],
+      "threshold": 2
+    }
+  },
+  "digests": [
+    {
+      "kind": "digest",
+      "target": "session-89c8a082-dfd9-485d-bfbd-5d6034d0978e",
+      "at": 1798200327287,
+      "ids": [
+        "ALG:REPEATED_TOOL_CALL:e7cba827"
+      ],
+      "text": "[ALGEDONIC DIGEST — advisory only, no automatic action]\n- id=ALG:REPEATED_TOOL_CALL:e7cba827 type=REPEATED_TOOL_CALL priority=medium session=session-89c8a082-dfd9-485d-bfbd-5d6034d0978e observed=2\nUse algedonic_ack with the exact id, decision (ACK/ESCALATE/IGNORE), and reason. "
+    }
+  ],
+  "acks": [
+    {
+      "kind": "ack",
+      "id": "ALG:REPEATED_TOOL_CALL:e7cba827",
+      "decision": "ACK",
+      "reason": "phase1 smoke",
+      "by": "session-89c8a082-dfd9-485d-bfbd-5d6034d0978e",
+      "at": 1798200328263
+    }
+  ],
+  "sopCallCount": 2,
+  "ackCall": {
+    "name": "algedonic_ack",
+    "args": {
+      "id": "ALG:REPEATED_TOOL_CALL:e7cba827",
+      "decision": "ACK",
+      "reason": "phase1 smoke"
+    }
+  },
+  "ackResult": {
+    "ok": true,
+    "record": {
+      "kind": "ack",
+      "id": "ALG:REPEATED_TOOL_CALL:e7cba827",
+      "decision": "ACK",
+      "reason": "phase1 smoke",
+      "by": "session-89c8a082-dfd9-485d-bfbd-5d6034d0978e",
+      "at": 1798200328263
+    }
+  },
+  "hasDigestMessage": true,
+  "defaultOff": true,
+  "paths": {
+    "evidence": "research-heritage-exec/algodsh/evidence-phase1b",
+    "log": "evidence-phase1b/algedonic-log.jsonl"
+  },
+  "sha256": {
+    "prereg": "8ce51fb02873deabe037f37c688bc58b9dda3c94e22cead63286d63b3862d0b4",
+    "patch": "577e29a7bec7a47c50abb23c16fdb70d0476ea6d04094369733b73fd408754eb",
+    "log": "4ddb8a21fa04494e82e350ffd219ea01b946d7bf1c930045bf55f7c93ed5c4aa",
+    "state": "8dbdc25b5ecca40f3ab601e3b1959000abea53303ba8309395be28a453683084"
+  }
+}
